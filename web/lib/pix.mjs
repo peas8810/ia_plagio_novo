@@ -1,0 +1,3 @@
+export function crc16(s){let crc=65535;for(const b of new TextEncoder().encode(s)){crc^=b<<8;for(let i=0;i<8;i++)crc=((crc&32768)?(crc<<1)^4129:crc<<1)&65535}return crc.toString(16).toUpperCase().padStart(4,'0')}
+function tlv(tag,v){const n=new TextEncoder().encode(v).length;if(n>99)throw Error('Campo PIX inválido');return tag+String(n).padStart(2,'0')+v}
+export function pix(txid,key='53275018000162'){if(!/^[A-Za-z0-9]{1,25}$/.test(txid))throw Error('TXID inválido');if(!/^\d{14}$/.test(key))throw Error('Chave inválida');const s=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',key))+tlv('52','0000')+tlv('53','986')+tlv('54','20.00')+tlv('58','BR')+tlv('59','EDITORA UJN')+tlv('60','TEOFILO OTONI')+tlv('62',tlv('05',txid))+'6304';return s+crc16(s)}
