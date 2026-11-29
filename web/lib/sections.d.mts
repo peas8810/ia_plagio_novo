@@ -1,0 +1,1 @@
+export function sections(text:string):{name:string;words:number;diversity:number}[];
