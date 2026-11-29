@@ -1,0 +1,1 @@
+export function crc16(s:string):string;export function pix(txid:string,key?:string):string;
