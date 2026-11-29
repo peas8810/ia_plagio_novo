@@ -1,0 +1,34 @@
+import {analyzeText} from './stats.mjs';
+import {sections} from './sections.mjs';
+import {compare} from './similarity.mjs';
+import {searchWorks} from './discover.ts';
+const url=Deno.env.get('SUPABASE_URL')!,anon=Deno.env.get('SUPABASE_ANON_KEY')!,key=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+async function db(path:string,method='GET',body?:unknown,prefer?:string){const res=await fetch(url+'/rest/v1/'+path,{method,headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...(prefer?{Prefer:prefer}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});if(!res.ok)throw Error('DB_ERROR');return res.status===204?null:res.json()}
+Deno.serve(async(req)=>{
+ if(req.method!=='POST')return reply({error:'Método inválido.'},405);
+ try{
+ const token=req.headers.get('Authorization');if(!token?.startsWith('Bearer '))return reply({error:'Autenticação necessária.'},401);
+ const auth=await fetch(url+'/auth/v1/user',{headers:{apikey:anon,Authorization:token}});if(!auth.ok)return reply({error:'Sessão inválida.'},401);
+ const u=await auth.json();if(!uuid(u.id)||!u.email_confirmed_at)return reply({error:'Confirme seu e-mail.'},403);
+ if(Number(req.headers.get('content-length')||0)>1200000)return reply({error:'Solicitação muito grande.'},413);
+ const raw=await req.text();if(raw.length>1200000)return reply({error:'Solicitação muito grande.'},413);
+ const {op,data}=JSON.parse(raw);const d=data||{};
+ const [cfg]=await db('plagia_runtime_settings?singleton=eq.true&select=payments_enabled,admin_email');
+ const isAdmin=!!cfg?.admin_email&&typeof u.email==='string'&&u.email.toLowerCase()===cfg.admin_email.toLowerCase();
+ if(op==='status')return reply({isAdmin,paymentsEnabled:cfg?.payments_enabled===true});
+ if(op==='history'){const q=new URLSearchParams({user_id:'eq.'+u.id,select:'id,filename,created_at,state,metrics,orders(status)',order:'created_at.desc',limit:'50'});return reply({reports:await db('reports?'+q)})}
+ if(op==='save'){
+ if(d.consent!==true||typeof d.text!=='string'||d.text.trim().length<30||d.text.length>100000||typeof d.filename!=='string'||d.filename.length>250||typeof d.reference!=='string'||d.reference.length>100000||d.query!==undefined&&(typeof d.query!=='string'||d.query.length>180))return reply({error:'Documento ou autorização inválidos.'},400);
+ const day=new Date();day.setUTCHours(0,0,0,0);const recent=await db('reports?'+new URLSearchParams({user_id:'eq.'+u.id,created_at:'gte.'+day.toISOString(),select:'id',limit:'25'}));if(recent.length>=25)return reply({error:'Limite diário de 25 salvamentos atingido.'},429);
+ const discovery=d.query?.trim().length>=3?await searchWorks(d.query.trim()):null;const sources=[...(d.reference.trim()?[{title:'Referência fornecida pelo usuário',text:d.reference}]:[]),...(discovery?.works||[]).filter(w=>w.abstract.trim()).map(w=>({title:w.title,text:w.abstract,doi:w.doi,url:w.url}))];const stats=analyzeText(d.text),m=sources.length?compare(d.text,sources):null;
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(d.text));const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+ const [r]=await db('reports','POST',{user_id:u.id,filename:d.filename,document_sha256:hash,state:'completed',methodology_version:'3.2',metrics:{stats,sections:sections(d.text),comparison:m?{words:m.words,matched:m.matched,percent:m.percent,sourcesCompared:m.sourcesCompared}:null,scope:'local_user_reference_and_retrieved_abstracts',bibliography:discovery?.works.map(({abstract,...w})=>({...w,compared:!!abstract.trim()}))||[],providers:discovery?.providers||[],query:d.query||null},evidence:m?.evidence||[],completed_at:new Date().toISOString()},'return=representation');return reply({id:r.id})}
+ if(op==='report'){if(!uuid(d.id))return reply({error:'Identificador inválido.'},400);const q=new URLSearchParams({id:'eq.'+d.id,user_id:'eq.'+u.id,state:'eq.completed',select:'*,orders!inner(status)','orders.status':'eq.paid'});const [r]=await db('reports?'+q);return r?reply({report:r}):reply({error:'Relatório não encontrado ou pagamento pendente.'},403)}
+ if(op==='order'){if(cfg?.payments_enabled!==true)return reply({error:'Pagamentos desativados na homologação.'},503);if(!uuid(d.reportId))return reply({error:'Relatório inválido.'},400);return reply({order:await db('rpc/plagia_open_order','POST',{p_report:d.reportId,p_user:u.id})})}
+ if(op==='admin-list'){if(!isAdmin)return reply({error:'Acesso administrativo negado.'},403);return reply({orders:await db('orders?select=id,report_id,txid,status,amount_cents,created_at,paid_at,payment_reference,reports(filename)&order=created_at.desc&limit=100')})}
+ if(op==='admin-confirm'){if(!isAdmin)return reply({error:'Acesso administrativo negado.'},403);if(cfg?.payments_enabled!==true)return reply({error:'Pagamentos desativados.'},503);if(d.bankVerified!==true||d.amountCents!==2000||!uuid(d.orderId)||typeof d.reference!=='string'||d.reference.trim().length<8||d.reference.trim().length>120)return reply({error:'Confira a transação no extrato.'},400);const changed=await db('rpc/confirm_plagia_payment','POST',{p_order:d.orderId,p_reference:d.reference.trim(),p_amount:2000});return reply({confirmed:true,alreadyConfirmed:changed===false})}
+ return reply({error:'Operação inválida.'},400);
+ }catch{return reply({error:'Operação indisponível. Verifique os dados e tente novamente.'},503)}
+});
