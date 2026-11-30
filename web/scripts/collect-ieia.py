@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import os
 import re
 import time
 import urllib.parse
@@ -14,7 +15,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 CC = "https://creativecommons.org/licenses/by/4.0/"
-ALLOWED = {"api.crossref.org", "www.ebi.ac.uk", "pmc.ncbi.nlm.nih.gov"}
+ALLOWED = {"api.crossref.org", "www.ebi.ac.uk", "pmc.ncbi.nlm.nih.gov", "api.semanticscholar.org"}
 LANGS = {"pt": "por", "en": "eng", "es": "spa"}
 TERMS = {"pt": "educação saúde ambiente", "en": "health education ecology", "es": "salud educación ambiente"}
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -33,7 +34,10 @@ def fetch(url):
         raise ValueError("unexpected host")
     time.sleep(max(0.0, 1.2 - (time.monotonic() - last_request)))
     last_request = time.monotonic()
-    request = urllib.request.Request(url, headers={"User-Agent": "PlagIA-IEIA-Research/0.2", "Accept": "application/json, application/xml, text/xml"})
+    headers = {"User-Agent": "PlagIA-IEIA-Research/0.2", "Accept": "application/json, application/xml, text/xml"}
+    if p.hostname == "api.semanticscholar.org" and os.getenv("SEMANTIC_SCHOLAR_API_KEY"):
+        headers["x-api-key"] = os.environ["SEMANTIC_SCHOLAR_API_KEY"]
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as r:
         data = r.read(2_000_001)
         if len(data) > 2_000_000:
@@ -66,6 +70,32 @@ def extract_body(node):
     walk(node)
     return "\n\n".join(p for p in paragraphs if p)
 
+def semantic_metadata(doi):
+    try:
+        data = get_json("https://api.semanticscholar.org/graph/v1/paper/" + urllib.parse.quote("DOI:" + doi, safe=":"), {"fields": "paperId,externalIds,year,isOpenAccess,openAccessPdf,fieldsOfStudy"})
+        if norm_doi((data.get("externalIds") or {}).get("DOI")) != doi:
+            return {"status": "doi_mismatch"}
+        return {"status": "resolved", "paperId": data.get("paperId"), "year": data.get("year"), "fieldsOfStudy": data.get("fieldsOfStudy"), "openAccessPdf": data.get("openAccessPdf")}
+    except Exception as exc:
+        return {"status": "unavailable", "error": type(exc).__name__}
+
+def crossref_candidates(lang, code):
+    # Query public metadata; never follow arbitrary publisher PDF links.
+    params = {"filter": "type:journal-article,from-pub-date:2010-01-01,until-pub-date:2019-12-31,has-license:true", "query.bibliographic": TERMS[lang], "rows": 15, "select": "DOI,language,license"}
+    if os.getenv("CROSSREF_MAILTO"):
+        params["mailto"] = os.environ["CROSSREF_MAILTO"]
+    works = get_json("https://api.crossref.org/works", params).get("message", {}).get("items", [])
+    rows = []
+    for w in works:
+        doi = norm_doi(w.get("DOI"))
+        if not doi or (w.get("language") or "").lower().split("-")[0] not in ("", lang):
+            continue
+        if not any(str(x.get("URL", "")).replace("http://", "https://", 1) == CC for x in w.get("license", [])):
+            continue
+        records = get_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search", {"query": 'DOI:"' + doi.replace('"', '') + '" AND OPEN_ACCESS:Y AND IN_EPMC:Y', "format": "json", "pageSize": 3, "resultType": "core"}).get("resultList", {}).get("result", [])
+        rows.extend(x for x in records if norm_doi(x.get("doi")) == doi)
+    return rows
+
 def retrieve(candidate):
     pmcid = candidate.get("pmcid", "")
     doi = norm_doi(candidate.get("doi"))
@@ -78,7 +108,10 @@ def retrieve(candidate):
     if any(RESTRICTED.search(str(x.get("URL", ""))) for x in meta.get("license", [])):
         raise ValueError("Crossref license restriction")
     url = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?" + urllib.parse.urlencode({"verb": "GetRecord", "identifier": "oai:pubmedcentral.nih.gov:" + pmcid[3:], "metadataPrefix": "pmc"})
-    doc = ET.fromstring(fetch(url))
+    raw = fetch(url)
+    if b"<!ENTITY" in raw.upper():
+        raise ValueError("XML entity declaration")
+    doc = ET.fromstring(raw)
     container = next((x for x in doc.iter() if tag(x) == "metadata"), None)
     article = direct(container, "article") if container is not None else None
     if article is None:
@@ -105,7 +138,8 @@ def retrieve(candidate):
     authors = [{k: x.get(k) for k in ("given", "family", "name", "ORCID") if x.get(k)} for x in meta.get("author", [])]
     if not authors or not meta.get("title"):
         raise ValueError("attribution absent")
-    return {"id": doi, "group": doi, "language": language, "label": "human", "labelStatus": "historical_human_candidate", "domain": "scientific", "rightsVerified": False, "license": CC, "licenseStatement": statement, "provenance": url, "doi": doi, "pmcid": pmcid, "title": meta["title"][0], "authors": authors, "publicationYear": year, "bodySha256": hashlib.sha256(text.encode()).hexdigest(), "text": text}
+    s2 = semantic_metadata(doi)
+    return {"semanticScholar": s2, "id": doi, "group": doi, "language": language, "label": "human", "labelStatus": "historical_human_candidate", "domain": "scientific", "rightsVerified": False, "license": CC, "licenseStatement": statement, "provenance": url, "doi": doi, "pmcid": pmcid, "title": meta["title"][0], "authors": authors, "publicationYear": year, "bodySha256": hashlib.sha256(text.encode()).hexdigest(), "text": text}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -120,7 +154,8 @@ def main():
         ap.error("save research text outside the repository")
     counts = {x: 0 for x in LANGS}
     seen, hashes = set(), set()
-    with output.open("x", encoding="utf-8") as f:
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         for lang, code in LANGS.items():
             # Metadata discovery + crosscheck. Actual article language is verified from XML.
             query = 'OPEN_ACCESS:Y AND IN_EPMC:Y AND PUB_YEAR:[2010 TO 2019] AND LANG:' + code + ' AND HAS_DOI:Y AND LICENSE:"cc by"'
@@ -129,6 +164,10 @@ def main():
             except Exception as exc:
                 print(json.dumps({"language": lang, "discoveryError": type(exc).__name__}))
                 continue
+            try:
+                records = crossref_candidates(lang, code) + records
+            except Exception as exc:
+                print(json.dumps({"language": lang, "crossrefDiscoveryError": type(exc).__name__}))
             for candidate in records:
                 if counts[lang] >= args.limit:
                     break
@@ -139,7 +178,7 @@ def main():
                 try:
                     row = retrieve(candidate)
                     actual = row["language"]
-                    if counts[actual] >= args.limit or row["bodySha256"] in hashes:
+                    if actual != lang or counts[actual] >= args.limit or row["bodySha256"] in hashes:
                         continue
                     hashes.add(row["bodySha256"])
                     f.write(json.dumps(row, ensure_ascii=False) + "\n")
