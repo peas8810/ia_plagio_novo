@@ -7,9 +7,9 @@ const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{'
 export async function POST(req:Request){
  try{
  if(process.env.PLAGIA_PAYMENTS_ENABLED!=='true')return reply({error:'Pagamentos temporariamente indisponíveis.'},503);
- const {reportId}=await req.json();
+ const {reportId,termsAccepted,termsVersion}=await req.json();
  if(typeof reportId!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId))return reply({error:'Relatório inválido.'},400);
- const {order}=await edge(req,'order',{reportId});
+ const {order}=await edge(req,'order',{reportId,termsAccepted,termsVersion});
  if(!order||!['pending','review'].includes(order.status)||Number(order.amount_cents)!==2000)return reply({error:'Pedido indisponível ou já pago. Atualize o histórico.'},409);
  const payload=pix(order.txid);
  let image:string|null=null;
