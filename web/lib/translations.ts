@@ -1662,5 +1662,97 @@ export const dictionary:Record<string,[string,string]>={
   " · data ": [
     " · date ",
     " · fecha "
+  ],
+  "IEIA · Indicador de escrita assistida por IA": [
+    "IEIA · AI-assisted writing indicator",
+    "IEIA · Indicador de escritura asistida por IA"
+  ],
+  "Análise experimental de padrões de escrita": [
+    "Experimental writing-pattern analysis",
+    "Análisis experimental de patrones de escritura"
+  ],
+  "Autoria por IA: inconclusiva": [
+    "AI authorship: inconclusive",
+    "Autoría por IA: no concluyente"
+  ],
+  "Ainda não existe um classificador calibrado para este indicador. Os valores abaixo descrevem o texto, não a probabilidade de uso de IA.": [
+    "No calibrated classifier is available for this indicator yet. The values below describe the text, not the probability of AI use.",
+    "Aún no existe un clasificador calibrado para este indicador. Los valores describen el texto, no la probabilidad de uso de IA."
+  ],
+  "Amostra insuficiente: são necessárias pelo menos 300 palavras e 15 frases com três ou mais palavras.": [
+    "Insufficient sample: at least 300 words and 15 sentences of three or more words are required.",
+    "Muestra insuficiente: se requieren al menos 300 palabras y 15 oraciones de tres o más palabras."
+  ],
+  "Palavras consideradas": [
+    "Words considered",
+    "Palabras consideradas"
+  ],
+  "Frases consideradas": [
+    "Sentences considered",
+    "Oraciones consideradas"
+  ],
+  "Extensão média das frases (palavras)": [
+    "Mean sentence length (words)",
+    "Longitud media de las oraciones (palabras)"
+  ],
+  "Variação do comprimento das frases (CV, %)": [
+    "Sentence-length variation (CV, %)",
+    "Variación de longitud de las oraciones (CV, %)"
+  ],
+  "Entropia lexical empírica (bits)": [
+    "Empirical lexical entropy (bits)",
+    "Entropía léxica empírica (bits)"
+  ],
+  "Diversidade lexical por bloco de 100 palavras (%)": [
+    "Lexical diversity per 100-word block (%)",
+    "Diversidad léxica por bloque de 100 palabras (%)"
+  ],
+  "Variação da diversidade entre blocos (p.p.)": [
+    "Lexical diversity variation across blocks (pp)",
+    "Variación de diversidad entre bloques (p. p.)"
+  ],
+  "Repetição de sequências de cinco palavras (%)": [
+    "Repeated five-word sequences (%)",
+    "Repetición de secuencias de cinco palabras (%)"
+  ],
+  "Repetição de aberturas de frases (%)": [
+    "Repeated sentence openings (%)",
+    "Repetición de comienzos de oraciones (%)"
+  ],
+  "Blocos completos de 100 palavras": [
+    "Complete 100-word blocks",
+    "Bloques completos de 100 palabras"
+  ],
+  "Referências bibliográficas excluídas por cabeçalho reconhecido.": [
+    "References excluded using a recognized section heading.",
+    "Referencias bibliográficas excluidas mediante encabezado reconocido."
+  ],
+  "Nenhum cabeçalho de referências reconhecido; a bibliografia pode estar incluída.": [
+    "No references heading recognized; bibliography may be included.",
+    "No se reconoció un encabezado de referencias; la bibliografía puede estar incluida."
+  ],
+  "As métricas não identificam autoria humana ou por IA. Textos acadêmicos, traduções e revisões podem compartilhar os mesmos padrões. Não utilize este indicador como prova de plágio ou infração acadêmica.": [
+    "These metrics do not identify human or AI authorship. Academic texts, translations and edited writing may share the same patterns. Do not use this indicator as evidence of plagiarism or academic misconduct.",
+    "Estas métricas no identifican autoría humana o por IA. Los textos académicos, traducciones y revisiones pueden compartir patrones. No utilice este indicador como prueba de plagio o infracción académica."
+  ],
+  "Cálculo local e descritivo; sem envio adicional a serviços externos.": [
+    "Local descriptive computation; no additional transfer to external services.",
+    "Cálculo local y descriptivo; sin envío adicional a servicios externos."
+  ],
+  "IEIA 0.1 · Experimental, não validado": [
+    "IEIA 0.1 · Experimental, not validated",
+    "IEIA 0.1 · Experimental, no validado"
+  ],
+  "IEIA não calculado na emissão original deste relatório.": [
+    "IEIA was not calculated for the original issuance of this report.",
+    "El IEIA no se calculó en la emisión original de este informe."
+  ],
+  "Como interpretar": [
+    "How to interpret",
+    "Cómo interpretar"
+  ],
+  "A entropia mede a distribuição de palavras, não a perplexidade de um modelo. A variação de frases e a repetição são medidas descritivas, não classificadores de IA.": [
+    "Entropy measures word distribution, not model perplexity. Sentence variation and repetition are descriptive measures, not AI classifiers.",
+    "La entropía mide la distribución de palabras, no la perplejidad de un modelo. La variación de oraciones y la repetición son medidas descriptivas, no clasificadores de IA."
   ]
 };
