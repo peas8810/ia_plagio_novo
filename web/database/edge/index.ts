@@ -18,6 +18,7 @@ Deno.serve(async(req)=>{
  const [cfg]=await db('plagia_runtime_settings?singleton=eq.true&select=payments_enabled,admin_email');
  const isAdmin=!!cfg?.admin_email&&typeof u.email==='string'&&u.email.toLowerCase()===cfg.admin_email.toLowerCase();
  if(op==='status')return reply({isAdmin,paymentsEnabled:cfg?.payments_enabled===true});
+ if(op==='ai-reserve'){if(!isAdmin)return reply({error:'IA liberada apenas para a conta de homologação.'},403);const permitted=await db('rpc/plagia_reserve_ai','POST',{p_user:u.id});return permitted===true?reply({allowed:true}):reply({error:'Limite de cinco análises de IA por dia atingido.'},429)}
  if(op==='history'){const q=new URLSearchParams({user_id:'eq.'+u.id,select:'id,filename,created_at,state,metrics,orders(status)',order:'created_at.desc',limit:'50'});return reply({reports:await db('reports?'+q)})}
  if(op==='save'){
  if(d.consent!==true||typeof d.text!=='string'||d.text.trim().length<30||d.text.length>100000||typeof d.filename!=='string'||d.filename.length>250||typeof d.reference!=='string'||d.reference.length>100000||d.query!==undefined&&(typeof d.query!=='string'||d.query.length>180))return reply({error:'Documento ou autorização inválidos.'},400);
