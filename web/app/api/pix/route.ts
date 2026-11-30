@@ -1,2 +1,20 @@
-import {NextResponse} from 'next/server';import {pix} from '../../../lib/pix.mjs';import {edge,edgeError} from '../../../lib/server-auth';export const runtime='nodejs';
-export async function POST(req:Request){try{if(process.env.PLAGIA_PAYMENTS_ENABLED!=='true')return NextResponse.json({error:'Pagamentos desativados na homologação.'},{status:503});const {order}=await edge(req,'order',await req.json());if(!order||!['pending','review'].includes(order.status)||order.amount_cents!==2000)return NextResponse.json({error:'Pedido indisponível ou já pago.'},{status:409});return NextResponse.json({payload:pix(order.txid),txid:order.txid,amount:2000,status:order.status},{headers:{'Cache-Control':'no-store'}})}catch(e){const a=edgeError(e);return NextResponse.json({error:a.message},{status:a.status})}}
+import {NextResponse} from 'next/server';
+import QRCode from 'qrcode';
+import {pix} from '../../../lib/pix.mjs';
+import {edge,edgeError} from '../../../lib/server-auth';
+export const runtime='nodejs';
+const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'no-store'}});
+export async function POST(req:Request){
+ try{
+ if(process.env.PLAGIA_PAYMENTS_ENABLED!=='true')return reply({error:'Pagamentos desativados na homologação.'},503);
+ const {reportId}=await req.json();
+ if(typeof reportId!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId))return reply({error:'Relatório inválido.'},400);
+ const {order}=await edge(req,'order',{reportId});
+ if(!order||!['pending','review'].includes(order.status)||Number(order.amount_cents)!==2000)return reply({error:'Pedido indisponível ou já pago. Atualize o histórico.'},409);
+ const payload=pix(order.txid);
+ let image:string|null=null;
+ try{image=await QRCode.toDataURL(payload,{width:320,margin:4,errorCorrectionLevel:'M'});}catch{console.warn('PLAGIA_PIX_IMAGE_FAILED')}
+ console.info('PLAGIA_PIX_PAYLOAD_READY',image?'image_ready':'copy_only');
+ return reply({payload,image,txid:order.txid,amount:2000,status:order.status});
+ }catch(e){const a=edgeError(e);console.warn('PLAGIA_PIX_REQUEST_FAILED',a.status);return reply({error:a.status===401?'Sessão expirada. Entre novamente.':a.message},a.status)}
+}
