@@ -842,5 +842,657 @@ export const dictionary:Record<string,[string,string]>={
   "Referência fornecida pelo usuário": [
     "User-supplied reference",
     "Referencia aportada por el usuario"
+  ],
+  "ÁREA DO PESQUISADOR": [
+    "RESEARCHER AREA",
+    "ÁREA DEL INVESTIGADOR"
+  ],
+  "Meus relatórios": [
+    "My reports",
+    "Mis informes"
+  ],
+  "Entre para salvar análises e acessar seus relatórios. A análise local continua disponível sem cadastro.": [
+    "Sign in to save analyses and access your reports. Local analysis remains available without an account.",
+    "Inicie sesión para guardar análisis y acceder a sus informes. El análisis local sigue disponible sin cuenta."
+  ],
+  "E-mail": [
+    "Email",
+    "Correo electrónico"
+  ],
+  "Senha": [
+    "Password",
+    "Contraseña"
+  ],
+  "Para criar conta, li e aceito os ": [
+    "To create an account, I have read and accept the ",
+    "Para crear una cuenta, he leído y acepto los "
+  ],
+  "Termos de Uso e a Política de Privacidade": [
+    "Terms of Use and Privacy Policy",
+    "Términos de Uso y Política de Privacidad"
+  ],
+  "Entrar": [
+    "Sign in",
+    "Iniciar sesión"
+  ],
+  "Criar conta": [
+    "Create account",
+    "Crear cuenta"
+  ],
+  "Reenviar confirmação": [
+    "Resend confirmation",
+    "Reenviar confirmación"
+  ],
+  "Conta: ": [
+    "Account: ",
+    "Cuenta: "
+  ],
+  "Sair": [
+    "Sign out",
+    "Cerrar sesión"
+  ],
+  "PRÓXIMA ETAPA": [
+    "NEXT STEP",
+    "SIGUIENTE ETAPA"
+  ],
+  "Emitir relatório da análise": [
+    "Issue analysis report",
+    "Emitir informe del análisis"
+  ],
+  "Confira os resultados e prepare a emissão em PDF.": [
+    "Review results and prepare the PDF.",
+    "Revise los resultados y prepare la emisión en PDF."
+  ],
+  " Autorizo o PlagIA a processar o texto e salvar os indicadores, evidências e referências, sem guardar o manuscrito integral.": [
+    " I authorize PlagIA to process the text and save indicators, evidence and references without retaining the full manuscript.",
+    " Autorizo a PlagIA a procesar el texto y guardar indicadores, evidencias y referencias sin almacenar el manuscrito completo."
+  ],
+  "Processando…": [
+    "Processing…",
+    "Procesando…"
+  ],
+  "Preparar relatório completo": [
+    "Prepare full report",
+    "Preparar informe completo"
+  ],
+  "Análise avançada por IA (opcional)": [
+    "Advanced AI analysis (optional)",
+    "Análisis avanzado por IA (opcional)"
+  ],
+  "Análise opcional: uma por dia por cliente, sujeita à disponibilidade diária.": [
+    "Optional analysis: one per customer per day, subject to daily availability.",
+    "Análisis opcional: uno por cliente al día, sujeto a disponibilidad diaria."
+  ],
+  "Compara uma amostra de até 12 blocos de 150 palavras e até dez fontes. A similaridade por cosseno não equivale a percentual de plágio.": [
+    "Compares a sample of up to 12 blocks of 150 words and ten sources. Cosine similarity is not a plagiarism percentage.",
+    "Compara una muestra de hasta 12 bloques de 150 palabras y diez fuentes. La similitud coseno no equivale a un porcentaje de plagio."
+  ],
+  " Autorizo o envio dos trechos e fontes ao provedor de IA para esta análise.": [
+    " I authorize sending excerpts and sources to the AI provider for this analysis.",
+    " Autorizo el envío de fragmentos y fuentes al proveedor de IA para este análisis."
+  ],
+  "Executar análise especializada": [
+    "Run specialized analysis",
+    "Ejecutar análisis especializado"
+  ],
+  "Proximidade semântica": [
+    "Semantic proximity",
+    "Proximidad semántica"
+  ],
+  " blocos analisados · ": [
+    " blocks analyzed · ",
+    " bloques analizados · "
+  ],
+  " · bloco ": [
+    " · block ",
+    " · bloque "
+  ],
+  "Cosseno: ": [
+    "Cosine: ",
+    "Coseno: "
+  ],
+  "Sem fontes textuais para comparar.": [
+    "No textual sources to compare.",
+    "Sin fuentes textuales para comparar."
+  ],
+  "Agentes especializados": [
+    "Specialized agents",
+    "Agentes especializados"
+  ],
+  "Histórico de análises": [
+    "Analysis history",
+    "Historial de análisis"
+  ],
+  "Atualizar histórico": [
+    "Refresh history",
+    "Actualizar historial"
+  ],
+  "Pagamento confirmado": [
+    "Payment confirmed",
+    "Pago confirmado"
+  ],
+  "Relatório liberado por comprovante": [
+    "Report released after receipt review",
+    "Informe liberado por comprobante"
+  ],
+  "Aguardando conferência bancária": [
+    "Awaiting bank verification",
+    "Esperando verificación bancaria"
+  ],
+  "Disponível para emissão": [
+    "Available for issuance",
+    "Disponible para emisión"
+  ],
+  "Similaridade registrada: ": [
+    "Recorded similarity: ",
+    "Similitud registrada: "
+  ],
+  " fontes comparadas · ": [
+    " sources compared · ",
+    " fuentes comparadas · "
+  ],
+  "Fontes registradas para o PDF": [
+    "Sources recorded for PDF",
+    "Fuentes registradas para el PDF"
+  ],
+  "Resumo comparado": [
+    "Abstract compared",
+    "Resumen comparado"
+  ],
+  "Baixar relatório PDF": [
+    "Download PDF report",
+    "Descargar informe PDF"
+  ],
+  "Emitir relatório": [
+    "Issue report",
+    "Emitir informe"
+  ],
+  "Atualizar situação do pagamento": [
+    "Refresh payment status",
+    "Actualizar estado del pago"
+  ],
+  "Fechar": [
+    "Close",
+    "Cerrar"
+  ],
+  "Nenhuma análise salva.": [
+    "No saved analyses.",
+    "Ningún análisis guardado."
+  ],
+  "Administração · conciliação de pagamentos": [
+    "Administration · payment reconciliation",
+    "Administración · conciliación de pagos"
+  ],
+  "Conciliação manual. Confira a transação no extrato bancário antes de confirmar. A lista exibe até 100 pedidos recentes.": [
+    "Manual reconciliation. Check the bank statement before confirming. Up to 100 recent orders are shown.",
+    "Conciliación manual. Compruebe el extracto bancario antes de confirmar. Se muestran hasta 100 pedidos recientes."
+  ],
+  "Consultar pedidos": [
+    "View orders",
+    "Consultar pedidos"
+  ],
+  "Pedidos recentes": [
+    "Recent orders",
+    "Pedidos recientes"
+  ],
+  "Pagos": [
+    "Paid",
+    "Pagados"
+  ],
+  "Pendentes": [
+    "Pending",
+    "Pendientes"
+  ],
+  "Relatório liberado por análise documental; recebimento bancário ainda não confirmado.": [
+    "Report released after document review; bank receipt not yet confirmed.",
+    "Informe liberado por análisis documental; ingreso bancario aún no confirmado."
+  ],
+  "Comprovante recebido": [
+    "Receipt received",
+    "Comprobante recibido"
+  ],
+  "Dados compatíveis": [
+    "Matching data",
+    "Datos compatibles"
+  ],
+  "Dados incompletos ou divergentes": [
+    "Incomplete or inconsistent data",
+    "Datos incompletos o discrepantes"
+  ],
+  " · Emissão automática de teste": [
+    " · Automatic test issuance",
+    " · Emisión automática de prueba"
+  ],
+  "Leitura concluída": [
+    "Reading complete",
+    "Lectura concluida"
+  ],
+  "Em análise": [
+    "Under review",
+    "En revisión"
+  ],
+  "Leitura manual": [
+    "Manual review",
+    "Lectura manual"
+  ],
+  "não identificado": [
+    "not identified",
+    "no identificado"
+  ],
+  "não identificada": [
+    "not identified",
+    "no identificada"
+  ],
+  "Baixar comprovante": [
+    "Download receipt",
+    "Descargar comprobante"
+  ],
+  "Conferir pagamento": [
+    "Verify payment",
+    "Verificar pago"
+  ],
+  "Identificador da transação bancária": [
+    "Bank transaction ID",
+    "Identificador de transacción bancaria"
+  ],
+  " Confirmei no extrato o recebimento de R$ 20,00 para este pedido.": [
+    " I confirmed receipt of BRL 20.00 for this order in the bank statement.",
+    " Confirmé en el extracto el ingreso de BRL 20,00 para este pedido."
+  ],
+  "Registrar confirmação": [
+    "Record confirmation",
+    "Registrar confirmación"
+  ],
+  "Sessão iniciada.": [
+    "Signed in.",
+    "Sesión iniciada."
+  ],
+  "Cadastro recebido. Confira a confirmação do e-mail antes de entrar.": [
+    "Registration received. Confirm your email before signing in.",
+    "Registro recibido. Confirme su correo antes de iniciar sesión."
+  ],
+  "Se o cadastro estiver pendente, enviaremos um novo e-mail de confirmação. Confira a caixa de entrada e o spam.": [
+    "If registration is pending, we will send another confirmation email. Check your inbox and spam folder.",
+    "Si el registro está pendiente, enviaremos otro correo de confirmación. Revise la bandeja de entrada y spam."
+  ],
+  "Relatório preparado. Confira os dados registrados antes de pagar.": [
+    "Report prepared. Review the recorded data before paying.",
+    "Informe preparado. Revise los datos registrados antes de pagar."
+  ],
+  "Pagamento conferido e registrado.": [
+    "Payment verified and recorded.",
+    "Pago verificado y registrado."
+  ],
+  "Serviço indisponível.": [
+    "Service unavailable.",
+    "Servicio no disponible."
+  ],
+  "Falha na operação.": [
+    "Operation failed.",
+    "Error en la operación."
+  ],
+  "PASSO 1 · PAGAMENTO": [
+    "STEP 1 · PAYMENT",
+    "PASO 1 · PAGO"
+  ],
+  "Pague com PIX": [
+    "Pay with PIX",
+    "Pague con PIX"
+  ],
+  "O PDF custa R$ 20,00, em pagamento único. Será liberado após a conferência do recebimento.": [
+    "The PDF costs BRL 20.00 as a one-time payment. It is released after payment verification.",
+    "El PDF cuesta BRL 20,00 en un pago único. Se libera tras verificar el ingreso."
+  ],
+  "Li e aceito os ": [
+    "I have read and accept the ",
+    "He leído y acepto los "
+  ],
+  " e desejo emitir este relatório.": [
+    " and wish to issue this report.",
+    " y deseo emitir este informe."
+  ],
+  "Preparando seu QR Code…": [
+    "Preparing your QR code…",
+    "Preparando su código QR…"
+  ],
+  "Tentar novamente": [
+    "Try again",
+    "Intentar de nuevo"
+  ],
+  "QR Code PIX de R$ 20,00": [
+    "BRL 20.00 PIX QR code",
+    "Código QR PIX de BRL 20,00"
+  ],
+  "Use o PIX copia e cola.": [
+    "Use the PIX copy-and-paste code.",
+    "Use el código PIX para copiar y pegar."
+  ],
+  "Escaneie ou copie o código": [
+    "Scan or copy the code",
+    "Escanee o copie el código"
+  ],
+  "Abra o aplicativo do seu banco e escolha pagar com PIX. Confira o valor e o titular da chave antes de pagar.": [
+    "Open your banking app and choose PIX. Verify the amount and recipient before paying.",
+    "Abra su aplicación bancaria y elija PIX. Verifique el importe y el destinatario antes de pagar."
+  ],
+  "Código copiado": [
+    "Code copied",
+    "Código copiado"
+  ],
+  "Copiar código PIX": [
+    "Copy PIX code",
+    "Copiar código PIX"
+  ],
+  "Mostrar código copia e cola": [
+    "Show copy-and-paste code",
+    "Mostrar código para copiar y pegar"
+  ],
+  "PIX copia e cola": [
+    "PIX copy-and-paste code",
+    "Código PIX para copiar y pegar"
+  ],
+  "Não foi possível preparar o PIX.": [
+    "Could not prepare PIX.",
+    "No se pudo preparar el PIX."
+  ],
+  "Código PIX não recebido.": [
+    "PIX code not received.",
+    "Código PIX no recibido."
+  ],
+  "Imagem indisponível. Use o código PIX copia e cola abaixo.": [
+    "Image unavailable. Use the PIX copy-and-paste code below.",
+    "Imagen no disponible. Use el código PIX para copiar y pegar."
+  ],
+  "Falha ao gerar PIX.": [
+    "Failed to generate PIX.",
+    "Error al generar PIX."
+  ],
+  "Copie manualmente o código na caixa abaixo.": [
+    "Copy the code manually from the box below.",
+    "Copie manualmente el código del cuadro de abajo."
+  ],
+  "PASSO 3 · RELATÓRIO": [
+    "STEP 3 · REPORT",
+    "PASO 3 · INFORME"
+  ],
+  "Seu relatório está disponível": [
+    "Your report is available",
+    "Su informe está disponible"
+  ],
+  "Seu relatório está pronto para download.": [
+    "Your report is ready to download.",
+    "Su informe está listo para descargar."
+  ],
+  "PASSO 2 · COMPROVANTE": [
+    "STEP 2 · RECEIPT",
+    "PASO 2 · COMPROBANTE"
+  ],
+  "Já fez o PIX? Envie o comprovante": [
+    "Already paid by PIX? Upload your receipt",
+    "¿Ya pagó por PIX? Envíe el comprobante"
+  ],
+  "No aplicativo do seu banco, abra o comprovante do pagamento e salve o PDF ou tire uma foto. Depois, escolha o arquivo aqui.": [
+    "Open the receipt in your banking app, save the PDF or take a photo, then select the file here.",
+    "Abra el comprobante en su aplicación bancaria, guarde el PDF o tome una foto y seleccione el archivo aquí."
+  ],
+  "Comprovante recebido.": [
+    "Receipt received.",
+    "Comprobante recibido."
+  ],
+  "Leitura automática concluída.": [
+    "Automatic reading completed.",
+    "Lectura automática concluida."
+  ],
+  "Em análise.": [
+    "Under review.",
+    "En revisión."
+  ],
+  "A equipe fará a leitura manual.": [
+    "Our team will review it manually.",
+    "El equipo lo revisará manualmente."
+  ],
+  " Os dados são compatíveis. Aguarde a confirmação bancária.": [
+    " The data match. Await bank verification.",
+    " Los datos coinciden. Espere la verificación bancaria."
+  ],
+  " Se algum dado estiver ilegível, envie o comprovante original do banco ou aguarde a conferência.": [
+    " If any data are unreadable, upload the original bank receipt or await review.",
+    " Si algún dato es ilegible, envíe el comprobante original del banco o espere la revisión."
+  ],
+  "Escolher comprovante": [
+    "Select receipt",
+    "Seleccionar comprobante"
+  ],
+  "PDF, JPG ou PNG · até 2 MB · somente o comprovante, sem extrato bancário.": [
+    "PDF, JPG or PNG · up to 2 MB · receipt only, no bank statement.",
+    "PDF, JPG o PNG · hasta 2 MB · solo el comprobante, sin extracto bancario."
+  ],
+  " Autorizo a leitura do comprovante por IA (OpenAI) e seu armazenamento privado para conferir o pagamento.": [
+    " I authorize AI (OpenAI) reading and private storage of the receipt for payment verification.",
+    " Autorizo la lectura por IA (OpenAI) y el almacenamiento privado del comprobante para verificar el pago."
+  ],
+  "Enviando e lendo…": [
+    "Uploading and reading…",
+    "Enviando y leyendo…"
+  ],
+  "Enviar comprovante": [
+    "Upload receipt",
+    "Enviar comprobante"
+  ],
+  "Após a conferência do recebimento, seu PDF ficará disponível no histórico. Não faça outro PIX se já pagou.": [
+    "After payment verification, your PDF will be available in your history. Do not pay again if you have already paid.",
+    "Tras verificar el ingreso, su PDF estará disponible en el historial. No vuelva a pagar si ya pagó."
+  ],
+  "O arquivo deve ter até 2 MB.": [
+    "The file must be no larger than 2 MB.",
+    "El archivo debe tener hasta 2 MB."
+  ],
+  "Escolha PDF, JPG ou PNG.": [
+    "Choose PDF, JPG or PNG.",
+    "Elija PDF, JPG o PNG."
+  ],
+  "Não foi possível ler o arquivo.": [
+    "Could not read the file.",
+    "No se pudo leer el archivo."
+  ],
+  "Não foi possível enviar.": [
+    "Upload failed.",
+    "No se pudo enviar."
+  ],
+  "Relatório ainda indisponível. Atualize a situação.": [
+    "Report not yet available. Refresh status.",
+    "Informe aún no disponible. Actualice el estado."
+  ],
+  "Falha ao baixar.": [
+    "Download failed.",
+    "Error de descarga."
+  ],
+  "VALIDAÇÃO PÚBLICA": [
+    "PUBLIC VERIFICATION",
+    "VALIDACIÓN PÚBLICA"
+  ],
+  "Autenticidade do relatório": [
+    "Report authenticity",
+    "Autenticidad del informe"
+  ],
+  "Escaneie o QR Code do relatório ou informe seu código de validação.": [
+    "Scan the report QR code or enter its verification code.",
+    "Escanee el código QR del informe o introduzca su código de validación."
+  ],
+  "Código de validação": [
+    "Verification code",
+    "Código de validación"
+  ],
+  "Código impresso no relatório": [
+    "Code printed on the report",
+    "Código impreso en el informe"
+  ],
+  "✓ Registro autêntico localizado": [
+    "✓ Authentic record found",
+    "✓ Registro auténtico localizado"
+  ],
+  "Código não localizado ou revogado": [
+    "Code not found or revoked",
+    "Código no localizado o revocado"
+  ],
+  "Registro oficial de emissão da System UJN International.": [
+    "Official issuance record of System UJN International.",
+    "Registro oficial de emisión de System UJN International."
+  ],
+  "Código": [
+    "Code",
+    "Código"
+  ],
+  "Emissão": [
+    "Issuance",
+    "Emisión"
+  ],
+  "Não informado": [
+    "Not provided",
+    "No indicado"
+  ],
+  "Similaridade registrada": [
+    "Recorded similarity",
+    "Similitud registrada"
+  ],
+  "Palavras analisadas": [
+    "Words analyzed",
+    "Palabras analizadas"
+  ],
+  "Compare estes dados com o relatório. A consulta confirma o registro de emissão, não a integridade byte a byte do PDF, a autoria do manuscrito ou ausência de plágio. O documento e dados pessoais não são exibidos.": [
+    "Compare these data with the report. Verification confirms the issuance record, not byte-for-byte PDF integrity, manuscript authorship or absence of plagiarism. Documents and personal data are not shown.",
+    "Compare estos datos con el informe. La consulta confirma el registro de emisión, no la integridad byte a byte del PDF, la autoría ni la ausencia de plagio. No se muestran el documento ni datos personales."
+  ],
+  "Consulta indisponível.": [
+    "Verification unavailable.",
+    "Consulta no disponible."
+  ],
+  "Voltar à plataforma": [
+    "Back to platform",
+    "Volver a la plataforma"
+  ],
+  "Voltar ao PlagIA": [
+    "Back to PlagIA",
+    "Volver a PlagIA"
+  ],
+  "DOCUMENTOS INSTITUCIONAIS · VERSÃO 1.0": [
+    "INSTITUTIONAL DOCUMENTS · VERSION 1.0",
+    "DOCUMENTOS INSTITUCIONALES · VERSIÓN 1.0"
+  ],
+  "Termos de uso e política de privacidade": [
+    "Terms of Use and Privacy Policy",
+    "Términos de Uso y Política de Privacidad"
+  ],
+  "Versão de 30/11/2026.": [
+    "Version dated November 30, 2026.",
+    "Versión del 30/11/2026."
+  ],
+  "Atendimento: ": [
+    "Support: ",
+    "Atención: "
+  ],
+  "documental": [
+    "Document review",
+    "Documental"
+  ],
+  "estatístico": [
+    "Statistical",
+    "Estadístico"
+  ],
+  "bibliográfico": [
+    "Bibliographic",
+    "Bibliográfico"
+  ],
+  "similaridade": [
+    "Similarity",
+    "Similitud"
+  ],
+  "integridade": [
+    "Integrity",
+    "Integridad"
+  ],
+  "Indisponível": [
+    "Unavailable",
+    "No disponible"
+  ],
+  "Relatório disponível.": [
+    "Report available.",
+    "Informe disponible."
+  ],
+  "Este comprovante já foi recebido. Consulte a situação.": [
+    "This receipt has already been received. Check the status.",
+    "Este comprobante ya fue recibido. Consulte el estado."
+  ],
+  "Comprovante aprovado. Seu relatório está disponível.": [
+    "Receipt approved. Your report is available.",
+    "Comprobante aprobado. Su informe está disponible."
+  ],
+  "Dados compatíveis. Aguardando confirmação bancária.": [
+    "Matching data. Awaiting bank verification.",
+    "Datos compatibles. Esperando confirmación bancaria."
+  ],
+  "Não foi possível validar todos os dados do comprovante. A equipe poderá conferir; não faça outro PIX.": [
+    "Not all receipt data could be verified. Our team can review it; do not pay again.",
+    "No se pudieron validar todos los datos. El equipo puede revisarlos; no vuelva a pagar."
+  ],
+  "Entre na sua conta.": [
+    "Sign in to your account.",
+    "Inicie sesión en su cuenta."
+  ],
+  "Autenticação necessária.": [
+    "Authentication required.",
+    "Autenticación necesaria."
+  ],
+  "Sessão inválida.": [
+    "Invalid session.",
+    "Sesión inválida."
+  ],
+  "Confirme seu e-mail.": [
+    "Confirm your email.",
+    "Confirme su correo."
+  ],
+  "E-mail ou senha incorretos.": [
+    "Incorrect email or password.",
+    "Correo o contraseña incorrectos."
+  ],
+  "Seu cadastro existe, mas o e-mail ainda não está confirmado. Use Reenviar confirmação.": [
+    "Your account exists but your email is not confirmed. Use Resend confirmation.",
+    "Su cuenta existe, pero su correo no está confirmado. Use Reenviar confirmación."
+  ],
+  "Confira o e-mail e a senha (mínimo 10 caracteres).": [
+    "Check your email and password (at least 10 characters).",
+    "Compruebe el correo y la contraseña (mínimo 10 caracteres)."
+  ],
+  "Leia e aceite os Termos de Uso e a Política de Privacidade para criar sua conta.": [
+    "Read and accept the Terms of Use and Privacy Policy to create your account.",
+    "Lea y acepte los Términos de Uso y la Política de Privacidad para crear su cuenta."
+  ],
+  "Limite de análises avançadas atingido. Tente novamente amanhã.": [
+    "Advanced analysis limit reached. Try again tomorrow.",
+    "Límite de análisis avanzado alcanzado. Inténtelo mañana."
+  ],
+  "Não foi possível preparar o pedido. Confira se aceitou os termos e se o limite diário foi atingido.": [
+    "Could not prepare the order. Check terms acceptance and the daily limit.",
+    "No se pudo preparar el pedido. Compruebe la aceptación de términos y el límite diario."
+  ],
+  "Relatório não encontrado ou pagamento pendente.": [
+    "Report not found or payment pending.",
+    "Informe no encontrado o pago pendiente."
+  ],
+  "Pagamentos temporariamente indisponíveis.": [
+    "Payments temporarily unavailable.",
+    "Pagos temporalmente no disponibles."
+  ],
+  "Operação indisponível. Verifique os dados e tente novamente.": [
+    "Operation unavailable. Check the data and try again.",
+    "Operación no disponible. Compruebe los datos e inténtelo de nuevo."
+  ],
+  "Análise avançada temporariamente indisponível.": [
+    "Advanced analysis temporarily unavailable.",
+    "Análisis avanzado temporalmente no disponible."
+  ],
+  "Dados ou consentimento inválidos.": [
+    "Invalid data or consent.",
+    "Datos o consentimiento no válidos."
   ]
 };
