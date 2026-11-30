@@ -520,7 +520,7 @@ export const dictionary:Record<string,[string,string]>={
     "Mediana"
   ],
   "Média": [
-    "Mean",
+    "Medium",
     "Media"
   ],
   "3º quartil": [
@@ -1494,5 +1494,161 @@ export const dictionary:Record<string,[string,string]>={
   "Dados ou consentimento inválidos.": [
     "Invalid data or consent.",
     "Datos o consentimiento no válidos."
+  ],
+  "Relatório técnico de integridade textual": [
+    "Technical report on textual integrity",
+    "Informe técnico de integridad textual"
+  ],
+  "Documento: ": [
+    "Document: ",
+    "Documento: "
+  ],
+  "Identificador: ": [
+    "Identifier: ",
+    "Identificador: "
+  ],
+  "Análise registrada em: ": [
+    "Analysis recorded on: ",
+    "Análisis registrado el: "
+  ],
+  "SHA-256 do texto extraído: ": [
+    "SHA-256 of extracted text: ",
+    "SHA-256 del texto extraído: "
+  ],
+  "Metodologia: ": [
+    "Methodology: ",
+    "Metodología: "
+  ],
+  "01. Indicadores documentais": [
+    "01. Document indicators",
+    "01. Indicadores documentales"
+  ],
+  "Caracteres": [
+    "Characters",
+    "Caracteres"
+  ],
+  "Parágrafos": [
+    "Paragraphs",
+    "Párrafos"
+  ],
+  "Repetições de cinco palavras": [
+    "Five-word repetitions",
+    "Repeticiones de cinco palabras"
+  ],
+  "Não calculado": [
+    "Not calculated",
+    "No calculado"
+  ],
+  "02. Estrutura identificada": [
+    "02. Identified structure",
+    "02. Estructura identificada"
+  ],
+  " palavras": [
+    " words",
+    " palabras"
+  ],
+  "03. Similaridade textual": [
+    "03. Textual similarity",
+    "03. Similitud textual"
+  ],
+  "Baixa": [
+    "Low",
+    "Baja"
+  ],
+  "Alta": [
+    "High",
+    "Alta"
+  ],
+  "Similaridade textual observada: ": [
+    "Observed textual similarity: ",
+    "Similitud textual observada: "
+  ],
+  " palavras | ": [
+    " words | ",
+    " palabras | "
+  ],
+  " fonte(s) comparada(s).": [
+    " source(s) compared.",
+    " fuente(s) comparada(s)."
+  ],
+  " palavras; adicionais quase literais: ": [
+    " words; additional near-exact matches: ",
+    " palabras; coincidencias casi literales adicionales: "
+  ],
+  "Faixas operacionais: baixa < 10%; média de 10% a menos de 25%; alta >= 25%.": [
+    "Operational bands: low < 10%; medium 10% to below 25%; high >= 25%.",
+    "Intervalos operativos: baja < 10%; media del 10% a menos del 25%; alta >= 25%."
+  ],
+  "Inconclusiva: nenhuma fonte textual comparada neste registro.": [
+    "Inconclusive: no textual source compared in this record.",
+    "No concluyente: no se compararon fuentes textuales en este registro."
+  ],
+  "Palavras correspondentes: ": [
+    "Matching words: ",
+    "Palabras coincidentes: "
+  ],
+  "Quase literal | ": [
+    "Near-exact | ",
+    "Casi literal | "
+  ],
+  "Fonte: ": [
+    "Source: ",
+    "Fuente: "
+  ],
+  "04. Referências pesquisadas": [
+    "04. References retrieved",
+    "04. Referencias recuperadas"
+  ],
+  "Termos de pesquisa: ": [
+    "Search terms: ",
+    "Términos de búsqueda: "
+  ],
+  "Resumo e trecho do corpo em acesso aberto comparados": [
+    "Abstract and open-access body excerpt compared",
+    "Resumen y fragmento del texto abierto comparados"
+  ],
+  "Correspondência individual: ": [
+    "Individual source match: ",
+    "Coincidencia individual: "
+  ],
+  "05. Limitações e metodologia": [
+    "05. Limitations and methodology",
+    "05. Limitaciones y metodología"
+  ],
+  "Sequências exatas de oito palavras e janelas de 12 palavras com 11 correspondências na mesma ordem. Contam-se somente posições iguais, sem duplicidade. Corpus: referências fornecidas, resumos e trechos de corpo de artigos de acesso aberto quando disponíveis. Não equivale a busca exaustiva nem inclui parecer de IA. Similaridade não comprova plágio.": [
+    "Exact sequences of eight words and 12-word windows with 11 matches in the same order. Only matching positions are counted, without duplication. Corpus: supplied references, abstracts and open-access body excerpts when available. This is not an exhaustive search and does not include AI opinions. Similarity does not prove plagiarism.",
+    "Secuencias exactas de ocho palabras y ventanas de 12 palabras con 11 coincidencias en el mismo orden. Solo se cuentan posiciones coincidentes, sin duplicación. Corpus: referencias aportadas, resúmenes y fragmentos de artículos abiertos cuando estén disponibles. No equivale a una búsqueda exhaustiva ni incluye dictámenes de IA. La similitud no demuestra plagio."
+  ],
+  "Correspondências de oito palavras consecutivas; cobertura calculada pela união das posições. Corpus limitado às referências fornecidas e aos resumos recuperados. Não equivale a busca exaustiva nem inclui parecer de IA. Similaridade não demonstra plágio.": [
+    "Matches of eight consecutive words; coverage calculated by the union of positions. Corpus limited to supplied references and retrieved abstracts. This is not an exhaustive search and does not include AI opinions. Similarity does not prove plagiarism.",
+    "Coincidencias de ocho palabras consecutivas; cobertura calculada por la unión de posiciones. Corpus limitado a referencias aportadas y resúmenes recuperados. No equivale a una búsqueda exhaustiva ni incluye dictámenes de IA. La similitud no demuestra plagio."
+  ],
+  "06. Validação de autenticidade": [
+    "06. Authenticity verification",
+    "06. Validación de autenticidad"
+  ],
+  "Registro oficial PlagIA | System UJN International": [
+    "Official PlagIA record | System UJN International",
+    "Registro oficial PlagIA | System UJN International"
+  ],
+  "Código de validação: ": [
+    "Verification code: ",
+    "Código de validación: "
+  ],
+  "Registro emitido em: ": [
+    "Record issued on: ",
+    "Registro emitido el: "
+  ],
+  "Escaneie o QR Code ou acesse o endereço abaixo.": [
+    "Scan the QR code or open the address below.",
+    "Escanee el código QR o acceda a la dirección siguiente."
+  ],
+  "A consulta comprova a existência do registro emitido e permite comparar seus indicadores. Não certifica ausência de plágio nem garante que uma cópia do PDF não tenha sido alterada.": [
+    "Verification confirms the issuance record exists and allows comparison of its indicators. It does not certify absence of plagiarism or guarantee that a PDF copy has not been altered.",
+    "La consulta confirma la existencia del registro emitido y permite comparar sus indicadores. No certifica ausencia de plagio ni garantiza que una copia del PDF no haya sido alterada."
+  ],
+  "Os dados pessoais e o manuscrito permanecem privados.": [
+    "Personal data and the manuscript remain private.",
+    "Los datos personales y el manuscrito permanecen privados."
   ]
 };
