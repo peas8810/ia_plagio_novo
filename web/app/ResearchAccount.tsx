@@ -1,5 +1,5 @@
 'use client';
-import {useState,useEffect} from 'react';
+import {useState} from 'react';
 import PixCheckout from './PixCheckout';
 type Work={title:string;abstract:string;doi:string;url:string};
 type History={id:string;filename:string;created_at:string;state:string;orders?:{status:string}[]|{status:string}};
@@ -12,7 +12,6 @@ async function request(path:string,method='GET',body?:unknown,auth=token){const 
 async function run(fn:()=>Promise<void>){setBusy(true);setMessage('');try{await fn()}catch(e){setMessage(e instanceof Error?e.message:'Falha na operação.')}finally{setBusy(false)}}
 async function refresh(auth=token){const d=await (await request('history','GET',undefined,auth)).json();setHistory(d.reports)}
 async function login(mode:string){await run(async()=>{const d=await (await request('account','POST',{mode,email,password},'')).json();setPassword('');if(d.token){setToken(d.token);setIsAdmin(d.isAdmin===true);setMessage('Sessão iniciada.');await refresh(d.token)}else setMessage('Cadastro recebido. Confira a confirmação do e-mail antes de entrar.')})}
-useEffect(()=>{const p=new URLSearchParams(window.location.hash.slice(1));if(p.has('access_token')||p.has('error_code')||p.has('error')){const failed=p.has('error_code')||p.has('error');window.history.replaceState(null,'',window.location.pathname+window.location.search);setMessage(failed?'O link de confirmação está inválido ou expirado. Solicite um novo.':'Retorno da confirmação recebido. Entre com seu e-mail e sua senha.')}},[]);
 async function resend(){await run(async()=>{await request('account','POST',{mode:'resend',email},'');setMessage('Se o cadastro estiver pendente, enviaremos um novo e-mail de confirmação. Confira a caixa de entrada e o spam.')})}
 async function save(){await run(async()=>{await request('history','POST',{text,filename:filename||'Manuscrito inserido',reference,query:query||undefined,consent:storeConsent});await refresh();setMessage('Análise salva. A pesquisa é recalculada no servidor, e os resultados podem variar conforme as bases. O parecer de IA ainda não integra este registro.')})}
 async function analyzeAI(){await run(async()=>{setAi(null);const sources=[...(reference.trim()?[{title:'Referência fornecida pelo usuário',text:reference.slice(0,20000)}]:[]),...works.filter(w=>w.abstract.trim()).map(w=>({title:w.title.slice(0,500),text:w.abstract.slice(0,20000)}))].slice(0,10);setAi(await (await request('ai','POST',{text,sources,consent})).json())})}
