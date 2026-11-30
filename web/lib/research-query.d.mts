@@ -1,0 +1,1 @@
+export function researchQuery(text:string):string;
