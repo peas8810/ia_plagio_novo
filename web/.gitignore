@@ -1,0 +1,7 @@
+.open-next/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+node_modules/
+.next/
