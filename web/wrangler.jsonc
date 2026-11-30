@@ -14,10 +14,12 @@
     "enabled": true
   },
   "vars": {
-    "PLAGIA_AI_ENABLED": "false",
-    "PLAGIA_PAYMENTS_ENABLED": "false",
+    "PLAGIA_AI_ENABLED": "true",
+    "PLAGIA_PAYMENTS_ENABLED": "true",
     "PLAGIA_CHAT_MODEL": "gpt-5-mini",
     "PLAGIA_EMBEDDING_MODEL": "text-embedding-3-small"
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false
 }
