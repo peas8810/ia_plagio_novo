@@ -30,6 +30,7 @@
   ],
   "exclude": [
     "node_modules",
-    "database/edge"
+    "database/edge",
+    "database/brain-contact-edge"
   ]
 }
