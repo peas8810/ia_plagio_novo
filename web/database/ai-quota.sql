@@ -1,0 +1,7 @@
+create table public.plagia_ai_usage(user_id uuid not null references auth.users(id) on delete cascade, day date not null, requests integer not null default 0 check(requests between 0 and 5), primary key(user_id,day));
+alter table public.plagia_ai_usage enable row level security;
+revoke all on public.plagia_ai_usage from anon,authenticated;grant all on public.plagia_ai_usage to service_role;
+create or replace function public.plagia_reserve_ai(p_user uuid) returns boolean language plpgsql security invoker set search_path='' as $$ declare n integer;begin
+if not exists(select 1 from public.plagia_runtime_settings s join auth.users u on lower(u.email)=lower(s.admin_email) where s.singleton and u.id=p_user and u.email_confirmed_at is not null) then return false;end if;
+insert into public.plagia_ai_usage(user_id,day,requests) values(p_user,(now() at time zone 'UTC')::date,1) on conflict(user_id,day) do update set requests=public.plagia_ai_usage.requests+1 where public.plagia_ai_usage.requests<5 returning requests into n;return n is not null;end $$;
+revoke all on function public.plagia_reserve_ai(uuid) from public,anon,authenticated;grant execute on function public.plagia_reserve_ai(uuid) to service_role;
