@@ -1,0 +1,6 @@
+// Synthetic smoke test: no manuscript, customer data, or credentials printed.
+const key=process.env.OPENAI_API_KEY;
+if(!key)throw Error('AI_SMOKE: OPENAI_API_KEY missing');
+async function call(path,body){const response=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});if(!response.ok){console.error('AI_SMOKE '+path+' HTTP '+response.status);throw Error('Provider rejected synthetic test')}return response.json()}
+const e=await call('embeddings',{model:process.env.PLAGIA_EMBEDDING_MODEL,input:['Texto fictício de teste científico.','Documento fictício para homologação.']});if(e.data?.length!==2||!e.data.every(x=>Array.isArray(x.embedding)&&x.embedding.length>0))throw Error('AI_SMOKE invalid embeddings');console.log('AI_SMOKE embeddings PASS');
+const c=await call('chat/completions',{model:process.env.PLAGIA_CHAT_MODEL,messages:[{role:'user',content:'Responda apenas: teste concluído.'}],max_completion_tokens:250,reasoning_effort:'minimal',store:false});if(!c.choices?.[0]?.message?.content?.trim())throw Error('AI_SMOKE empty response');console.log('AI_SMOKE chat PASS');
