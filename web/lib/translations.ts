@@ -1754,5 +1754,45 @@ export const dictionary:Record<string,[string,string]>={
   "A entropia mede a distribuição de palavras, não a perplexidade de um modelo. A variação de frases e a repetição são medidas descritivas, não classificadores de IA.": [
     "Entropy measures word distribution, not model perplexity. Sentence variation and repetition are descriptive measures, not AI classifiers.",
     "La entropía mide la distribución de palabras, no la perplejidad de un modelo. La variación de oraciones y la repetición son medidas descriptivas, no clasificadores de IA."
+  ],
+  "WhatsApp (obrigatório para cadastro)": [
+    "WhatsApp (required for registration)",
+    "WhatsApp (obligatorio para el registro)"
+  ],
+  "Informe o número com código internacional, incluindo + e DDD quando aplicável.": [
+    "Enter the international number, including + and area code where applicable.",
+    "Introduzca el número internacional, incluido + y el código de área cuando corresponda."
+  ],
+  "Estou ciente de que meu contato será registrado no Brain UJN para acompanhamento e atendimento do PlagIA. Isso não autoriza campanhas de marketing.": [
+    "I understand my contact will be recorded in Brain UJN for PlagIA follow-up and support. This does not authorize marketing campaigns.",
+    "Entiendo que mi contacto se registrará en Brain UJN para seguimiento y asistencia de PlagIA. Esto no autoriza campañas de marketing."
+  ],
+  "Contato WhatsApp": [
+    "WhatsApp contact",
+    "Contacto de WhatsApp"
+  ],
+  "Contato salvo e sincronizado com o Brain.": [
+    "Contact saved and synchronized with Brain.",
+    "Contacto guardado y sincronizado con Brain."
+  ],
+  "Contato salvo. Sincronização com o Brain pendente.": [
+    "Contact saved. Brain synchronization pending.",
+    "Contacto guardado. Sincronización con Brain pendiente."
+  ],
+  "Complete seu cadastro com o WhatsApp.": [
+    "Complete your registration with WhatsApp.",
+    "Complete su registro con WhatsApp."
+  ],
+  "Salvar contato": [
+    "Save contact",
+    "Guardar contacto"
+  ],
+  "Informe o WhatsApp com código internacional e confirme a ciência sobre o acompanhamento.": [
+    "Enter your WhatsApp number with international code and acknowledge the follow-up notice.",
+    "Introduzca su WhatsApp con código internacional y confirme que conoce el aviso de seguimiento."
+  ],
+  "Não foi possível salvar o contato.": [
+    "Could not save contact.",
+    "No se pudo guardar el contacto."
   ]
 };
