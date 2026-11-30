@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {compare} from '../lib/similarity.mjs';
+const text='pesquisadores avaliaram propriedades mecânicas mediante ensaios laboratoriais controlados utilizando materiais poliméricos reciclados';
+test('one replacement: count eleven matching positions, not replaced token',()=>{const src=text.replace('mediante','através');const r=compare(text,[{title:'Fonte real de teste',text:src}]);assert.equal(r.words,12);assert.equal(r.matched,11);assert.equal(r.nearAdditional,11);assert.equal(r.literalMatched,0);assert.equal(r.evidence[0].examples[0].kind,'near_literal')});
+test('two replacements separated: no invented similarity',()=>{const src=text.replace('mediante','através').replace('utilizando','empregando');assert.equal(compare(text,[{title:'Fonte teste',text:src}]).matched,0)});
+test('same thematic terms reordered do not inflate percentage',()=>{const src='materiais poliméricos pesquisadores ensaios reciclados avaliaram utilizando propriedades controlados mecânicas laboratoriais mediante';assert.equal(compare(text,[{title:'Fonte teste',text:src}]).matched,0)});
+test('literal and near overlap counted only once',()=>{const r=compare(text,[{title:'A',text:text.replace('mediante','através')},{title:'B',text}]);assert.equal(r.matched,12);assert.equal(r.literalMatched,12);assert.equal(r.nearAdditional,0);assert.equal(r.percent,100)});
+test('short sources do not count as compared',()=>{assert.equal(compare(text,[{title:'short',text:'um dois tres'}]).sourcesCompared,0)});
