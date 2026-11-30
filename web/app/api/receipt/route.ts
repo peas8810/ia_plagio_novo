@@ -17,9 +17,9 @@ const signature=mime==='application/pdf'?bytes.subarray(0,5).toString()==='%PDF-
 if(mime==='application/pdf'){try{const pdf=await PDFDocument.load(bytes);if(pdf.getPageCount()>3)return reply({error:'Envie apenas o comprovante, com até três páginas.'},400)}catch{return reply({error:'PDF inválido ou protegido. Envie uma foto do comprovante.'},400)}}
 const sha=createHash('sha256').update(bytes).digest('hex');
 const {receipt}=await edge(req,'receipt-submit',{reportId,mime,file,sha});
-if(!receipt.new)return reply({received:true,status:receipt.status,message:'Este comprovante já foi recebido. Aguarde a conferência.'});
+if(!receipt.new){const current=await edge(req,'receipt-status',{reportId});return reply({received:true,status:receipt.status,validation:current.receipt?.validation,released:current.released,message:current.released?'Relatório disponível.':'Este comprovante já foi recebido. Consulte a situação.'})}
 let status='unreadable',extracted={};
 try{extracted=await readReceipt(mime,file);status='read'}catch{console.warn('PLAGIA_RECEIPT_OCR_UNAVAILABLE')}
-await edge(req,'receipt-finish',{id:receipt.id,status,extracted});
-return reply({received:true,status,message:status==='read'?'Comprovante recebido e lido. Aguarde a confirmação do recebimento.':'Comprovante recebido. A equipe fará a conferência manual.'});
+const {validation}=await edge(req,'receipt-finish',{id:receipt.id,status,extracted});
+return reply({received:true,status,validation,released:validation?.released===true,message:validation?.released?'Comprovante aprovado para emissão no teste. Seu relatório está disponível.':validation?.document_consistent?'Dados compatíveis. Aguardando confirmação bancária.':'Não foi possível validar todos os dados do comprovante. A equipe poderá conferir; não faça outro PIX.'});
 }catch(e){const a=edgeError(e);return reply({error:a.message},a.status)}}
