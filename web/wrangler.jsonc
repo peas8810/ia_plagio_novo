@@ -18,5 +18,6 @@
     "PLAGIA_PAYMENTS_ENABLED": "false",
     "PLAGIA_CHAT_MODEL": "gpt-5-mini",
     "PLAGIA_EMBEDDING_MODEL": "text-embedding-3-small"
-  }
+  },
+  "keep_vars": true
 }
