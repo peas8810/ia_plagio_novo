@@ -520,7 +520,7 @@ export const dictionary:Record<string,[string,string]>={
     "Mediana"
   ],
   "Média": [
-    "Medium",
+    "Mean",
     "Media"
   ],
   "3º quartil": [
@@ -1650,5 +1650,17 @@ export const dictionary:Record<string,[string,string]>={
   "Os dados pessoais e o manuscrito permanecem privados.": [
     "Personal data and the manuscript remain private.",
     "Los datos personales y el manuscrito permanecen privados."
+  ],
+  "Dados informados na triagem (não verificados pelo banco; confira o extrato): valor ": [
+    "Data from receipt screening (not bank-verified; check the statement): amount ",
+    "Datos de la revisión (no verificados por el banco; compruebe el extracto): importe "
+  ],
+  " · situação ": [
+    " · status ",
+    " · estado "
+  ],
+  " · data ": [
+    " · date ",
+    " · fecha "
   ]
 };
