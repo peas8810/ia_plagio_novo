@@ -6,7 +6,7 @@ export const runtime='nodejs';
 const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(req:Request){
  try{
- if(process.env.PLAGIA_PAYMENTS_ENABLED!=='true')return reply({error:'Pagamentos desativados na homologação.'},503);
+ if(process.env.PLAGIA_PAYMENTS_ENABLED!=='true')return reply({error:'Pagamentos temporariamente indisponíveis.'},503);
  const {reportId}=await req.json();
  if(typeof reportId!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId))return reply({error:'Relatório inválido.'},400);
  const {order}=await edge(req,'order',{reportId});
