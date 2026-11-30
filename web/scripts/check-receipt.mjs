@@ -1,0 +1,6 @@
+import ts from 'typescript';import {PDFDocument,StandardFonts} from 'pdf-lib';import {readFile,writeFile,unlink} from 'node:fs/promises';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
+const path=resolve('lib/.receipt-smoke-'+process.pid+'.mjs');
+try{const source=(await readFile('lib/receipt-ocr.ts','utf8')).replace("import 'server-only';",'');await writeFile(path,ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText);
+const {readReceipt}=await import(pathToFileURL(path).href);const doc=await PDFDocument.create();const p=doc.addPage([595,400]);const f=await doc.embedFont(StandardFonts.Helvetica);
+['TESTE FICTICIO - SEM VALIDADE FINANCEIRA','Comprovante PIX simulado','Valor: R$ 20,00','Recebedor: Empresa Ficticia','CNPJ do recebedor: 00.000.000/0000-00','Situacao simulada: pagamento concluido'].forEach((t,i)=>p.drawText(t,{x:40,y:340-i*40,size:15,font:f}));const result=await readReceipt('application/pdf',Buffer.from(await doc.save()).toString('base64'));assert.equal(result.amount_cents,2000);assert.equal(result.payment_status,'completed');console.log('RECEIPT_OCR_SMOKE PDF amount and status PASS');
+}finally{await unlink(path).catch(()=>{})}
