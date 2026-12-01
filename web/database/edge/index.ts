@@ -16,9 +16,13 @@ Deno.serve(async(req)=>{
  if(Number(req.headers.get('content-length')||0)>3000000)return reply({error:'Solicitação muito grande.'},413);
  const raw=await req.text();if(raw.length>3000000)return reply({error:'Solicitação muito grande.'},413);
  const {op,data}=JSON.parse(raw);const d=data||{};
- const [cfg]=await db('plagia_runtime_settings?singleton=eq.true&select=payments_enabled,admin_email,receipt_auto_release_enabled,public_checkout_enabled');
+ const [cfg]=await db('plagia_runtime_settings?singleton=eq.true&select=payments_enabled,admin_email,receipt_auto_release_enabled,public_checkout_enabled,registry_admin_email');
  const isAdmin=!!cfg?.admin_email&&typeof u.email==='string'&&u.email.toLowerCase()===cfg.admin_email.toLowerCase();
- if(op==='status')return reply({isAdmin,paymentsEnabled:cfg?.payments_enabled===true});
+ const isRegistryAdmin=typeof u.email==='string'&&!u.is_anonymous&&u.email.toLowerCase()===cfg?.registry_admin_email?.toLowerCase();
+ const profileComplete=typeof u.user_metadata?.plagia_whatsapp==='string'&&/^\+[1-9][0-9]{7,14}$/.test(u.user_metadata.plagia_whatsapp)&&u.user_metadata?.plagia_contact_notice==='2026-11-30-v1';
+ if(op==='registry-list'){if(!isRegistryAdmin)return reply({error:'Acesso administrativo negado.'},403);const offset=d.offset??0;if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)return reply({error:'Página inválida.'},400);return reply(await db('rpc/plagia_registry_list','POST',{p_actor:u.id,p_offset:offset}))}
+ if(['save','order','ai-reserve'].includes(op)&&!isAdmin&&!isRegistryAdmin&&!profileComplete)return reply({error:'Complete seu cadastro com o WhatsApp.'},403);
+ if(op==='status')return reply({isAdmin,isRegistryAdmin,profileComplete,paymentsEnabled:cfg?.payments_enabled===true});
  if(op==='ai-reserve'){if(!isAdmin&&!cfg?.public_checkout_enabled)return reply({error:'Análise avançada temporariamente indisponível.'},403);const permitted=await db('rpc/plagia_reserve_ai','POST',{p_user:u.id});return permitted===true?reply({allowed:true}):reply({error:'Limite de análises avançadas atingido. Tente novamente amanhã.'},429)}
  if(op==='history'){const q=new URLSearchParams({user_id:'eq.'+u.id,select:'id,filename,created_at,state,metrics,orders(status,receipt_release_at)',order:'created_at.desc',limit:'50'});return reply({reports:await db('reports?'+q)})}
  if(op==='save'){
