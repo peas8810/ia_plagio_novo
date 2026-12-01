@@ -1902,5 +1902,145 @@ export const dictionary:Record<string,[string,string]>={
   "Origem inválida.": [
     "Invalid origin.",
     "Origen no válido."
+  ],
+  "Gestão geral do PlagIA": [
+    "PlagIA general management",
+    "Gestión general de PlagIA"
+  ],
+  "Visão consolidada de todos os usuários, análises registradas, emissões e pagamentos.": [
+    "Consolidated view of all users, saved analyses, issuances and payments.",
+    "Vista consolidada de todos los usuarios, análisis registrados, emisiones y pagos."
+  ],
+  "Atualizar painel": [
+    "Refresh dashboard",
+    "Actualizar panel"
+  ],
+  "Conciliação de pagamentos": [
+    "Payment reconciliation",
+    "Conciliación de pagos"
+  ],
+  "Análises salvas": [
+    "Saved analyses",
+    "Análisis guardados"
+  ],
+  "Registros de emissão ativos": [
+    "Active issuance records",
+    "Registros de emisión activos"
+  ],
+  "Pedidos pagos": [
+    "Paid orders",
+    "Pedidos pagados"
+  ],
+  "Pedidos pendentes": [
+    "Pending orders",
+    "Pedidos pendientes"
+  ],
+  "Receita confirmada": [
+    "Confirmed revenue",
+    "Ingresos confirmados"
+  ],
+  "Receita confirmada no mês": [
+    "Confirmed revenue this month",
+    "Ingresos confirmados del mes"
+  ],
+  "Em conferência bancária": [
+    "Awaiting bank verification",
+    "En verificación bancaria"
+  ],
+  "Consultas avançadas hoje (UTC)": [
+    "Advanced requests today (UTC)",
+    "Consultas avanzadas hoy (UTC)"
+  ],
+  "A receita considera apenas pedidos com pagamento bancário confirmado. Registros de emissão não equivalem a pagamentos confirmados.": [
+    "Revenue counts only bank-confirmed payments. Issuance records do not equal confirmed payments.",
+    "Los ingresos solo incluyen pagos bancarios confirmados. Los registros de emisión no equivalen a pagos confirmados."
+  ],
+  "Pagamentos": [
+    "Payments",
+    "Pagos"
+  ],
+  "Ativo": [
+    "Active",
+    "Activo"
+  ],
+  "Inativo": [
+    "Inactive",
+    "Inactivo"
+  ],
+  "Emissão comercial": [
+    "Commercial issuance",
+    "Emisión comercial"
+  ],
+  "Relatórios e pedidos": [
+    "Reports and orders",
+    "Informes y pedidos"
+  ],
+  "Usuários e contatos": [
+    "Users and contacts",
+    "Usuarios y contactos"
+  ],
+  "Pesquisar em todos os relatórios": [
+    "Search all reports",
+    "Buscar en todos los informes"
+  ],
+  "E-mail, WhatsApp, documento ou TXID": [
+    "Email, WhatsApp, document or TXID",
+    "Correo, WhatsApp, documento o TXID"
+  ],
+  "Situação": [
+    "Status",
+    "Estado"
+  ],
+  "Todos": [
+    "All",
+    "Todos"
+  ],
+  "Emitidos": [
+    "Issued",
+    "Emitidos"
+  ],
+  "Sem pedido": [
+    "No order",
+    "Sin pedido"
+  ],
+  "Pesquisar": [
+    "Search",
+    "Buscar"
+  ],
+  "Documento": [
+    "Document",
+    "Documento"
+  ],
+  "Pagamento": [
+    "Payment",
+    "Pago"
+  ],
+  "Ações": [
+    "Actions",
+    "Acciones"
+  ],
+  "Cancelado": [
+    "Cancelled",
+    "Cancelado"
+  ],
+  "Reembolsado": [
+    "Refunded",
+    "Reembolsado"
+  ],
+  "Revogado": [
+    "Revoked",
+    "Revocado"
+  ],
+  "Não emitido": [
+    "Not issued",
+    "No emitido"
+  ],
+  "Nenhum relatório localizado.": [
+    "No report found.",
+    "No se encontró ningún informe."
+  ],
+  "Relatório ainda não emitido ou revogado.": [
+    "Report not yet issued or revoked.",
+    "Informe aún no emitido o revocado."
   ]
 };
