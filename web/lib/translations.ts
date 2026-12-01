@@ -1794,5 +1794,113 @@ export const dictionary:Record<string,[string,string]>={
   "Não foi possível salvar o contato.": [
     "Could not save contact.",
     "No se pudo guardar el contacto."
+  ],
+  "ADMINISTRAÇÃO · PLAGIA": [
+    "ADMINISTRATION · PLAGIA",
+    "ADMINISTRACIÓN · PLAGIA"
+  ],
+  "Painel de cadastros": [
+    "Registration dashboard",
+    "Panel de registros"
+  ],
+  "Painel administrativo": [
+    "Administration dashboard",
+    "Panel administrativo"
+  ],
+  "Usuários cadastrados e acompanhamento de contatos. Números informados não foram verificados por WhatsApp.": [
+    "Registered users and contact follow-up. Submitted numbers have not been verified via WhatsApp.",
+    "Usuarios registrados y seguimiento de contactos. Los números informados no han sido verificados por WhatsApp."
+  ],
+  "Atualizar cadastros": [
+    "Refresh registrations",
+    "Actualizar registros"
+  ],
+  "Total de cadastros": [
+    "Total registrations",
+    "Total de registros"
+  ],
+  "E-mails confirmados": [
+    "Confirmed emails",
+    "Correos confirmados"
+  ],
+  "Com WhatsApp": [
+    "With WhatsApp",
+    "Con WhatsApp"
+  ],
+  "Contas Google": [
+    "Google accounts",
+    "Cuentas Google"
+  ],
+  "Filtrar nesta página": [
+    "Filter this page",
+    "Filtrar esta página"
+  ],
+  "E-mail ou WhatsApp": [
+    "Email or WhatsApp",
+    "Correo o WhatsApp"
+  ],
+  "Cadastro": [
+    "Registration",
+    "Registro"
+  ],
+  "Confirmação do e-mail": [
+    "Email confirmation",
+    "Confirmación del correo"
+  ],
+  "Último acesso": [
+    "Last sign-in",
+    "Último acceso"
+  ],
+  "Forma de cadastro": [
+    "Registration method",
+    "Método de registro"
+  ],
+  "Pendente": [
+    "Pending",
+    "Pendiente"
+  ],
+  "Anterior": [
+    "Previous",
+    "Anterior"
+  ],
+  "Próxima": [
+    "Next",
+    "Siguiente"
+  ],
+  "Entrar com Google": [
+    "Sign in with Google",
+    "Iniciar sesión con Google"
+  ],
+  "Ou entre com e-mail e senha. Após entrar com Google, complete o WhatsApp e aceite os termos.": [
+    "Or sign in with email and password. After signing in with Google, complete your WhatsApp number and accept the terms.",
+    "O inicie sesión con correo y contraseña. Después de entrar con Google, complete su WhatsApp y acepte los términos."
+  ],
+  "Sessão Google expirada. Entre novamente.": [
+    "Google session expired. Sign in again.",
+    "Sesión Google caducada. Inicie sesión de nuevo."
+  ],
+  "Não foi possível concluir o login Google. Entre novamente.": [
+    "Could not complete Google sign-in. Try again.",
+    "No se pudo completar el acceso con Google. Inténtelo de nuevo."
+  ],
+  "Login Google ainda não habilitado no Supabase.": [
+    "Google sign-in is not yet enabled in Supabase.",
+    "El acceso con Google aún no está habilitado en Supabase."
+  ],
+  "Login Google temporariamente indisponível.": [
+    "Google sign-in temporarily unavailable.",
+    "Acceso con Google temporalmente no disponible."
+  ],
+  "Acesso administrativo negado.": [
+    "Administrative access denied.",
+    "Acceso administrativo denegado."
+  ],
+  "Página inválida.": [
+    "Invalid page.",
+    "Página no válida."
+  ],
+  "Origem inválida.": [
+    "Invalid origin.",
+    "Origen no válido."
   ]
 };
