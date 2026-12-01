@@ -107,15 +107,15 @@ export const dictionary:Record<string,[string,string]>={
     "Document statistics · Textual evidence",
     "Estadísticas documentales · Evidencias textuales"
   ],
-  "01 &nbsp; Metodologia transparente": [
+  "01 · Metodologia transparente": [
     "01 · Transparent methodology",
     "01 · Metodología transparente"
   ],
-  "02 &nbsp; Privacidade documental": [
+  "02 · Privacidade documental": [
     "02 · Document privacy",
     "02 · Privacidad documental"
   ],
-  "03 &nbsp; Interpretação responsável": [
+  "03 · Interpretação responsável": [
     "03 · Responsible interpretation",
     "03 · Interpretación responsable"
   ],
