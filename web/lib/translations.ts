@@ -2042,5 +2042,9 @@ export const dictionary:Record<string,[string,string]>={
   "Relatório ainda não emitido ou revogado.": [
     "Report not yet issued or revoked.",
     "Informe aún no emitido o revocado."
+  ],
+  "Conciliação manual. Confira a transação no extrato bancário antes de confirmar. A lista exibe 50 pedidos por página.": [
+    "Manual reconciliation. Check the bank statement before confirming. The list shows 50 orders per page.",
+    "Conciliación manual. Compruebe la transacción en el extracto bancario antes de confirmar. Se muestran 50 pedidos por página."
   ]
 };
