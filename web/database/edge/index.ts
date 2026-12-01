@@ -19,10 +19,13 @@ Deno.serve(async(req)=>{
  const [cfg]=await db('plagia_runtime_settings?singleton=eq.true&select=payments_enabled,admin_email,receipt_auto_release_enabled,public_checkout_enabled,registry_admin_email');
  const isAdmin=!!cfg?.admin_email&&typeof u.email==='string'&&u.email.toLowerCase()===cfg.admin_email.toLowerCase();
  const isRegistryAdmin=typeof u.email==='string'&&!u.is_anonymous&&u.email.toLowerCase()===cfg?.registry_admin_email?.toLowerCase();
+ const canManagePayments=isAdmin||isRegistryAdmin;
  const profileComplete=typeof u.user_metadata?.plagia_whatsapp==='string'&&/^\+[1-9][0-9]{7,14}$/.test(u.user_metadata.plagia_whatsapp)&&u.user_metadata?.plagia_contact_notice==='2026-11-30-v1';
  if(op==='registry-list'){if(!isRegistryAdmin)return reply({error:'Acesso administrativo negado.'},403);const offset=d.offset??0;if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)return reply({error:'Página inválida.'},400);return reply(await db('rpc/plagia_registry_list','POST',{p_actor:u.id,p_offset:offset}))}
  if(['save','order','ai-reserve'].includes(op)&&!isAdmin&&!isRegistryAdmin&&!profileComplete)return reply({error:'Complete seu cadastro com o WhatsApp.'},403);
- if(op==='status')return reply({isAdmin,isRegistryAdmin,profileComplete,paymentsEnabled:cfg?.payments_enabled===true});
+ if(op==='management'){if(!isRegistryAdmin)return reply({error:'Acesso administrativo negado.'},403);const offset=d.offset??0,search=d.search??'',filter=d.filter??'all';if(!Number.isSafeInteger(offset)||offset<0||offset>1000000||typeof search!=='string'||search.length>150||!['all','issued','paid','pending','no_order'].includes(filter))return reply({error:'Página inválida.'},400);return reply(await db('rpc/plagia_management','POST',{p_actor:u.id,p_offset:offset,p_search:search,p_filter:filter}))}
+ if(op==='admin-existing-report'){if(!isRegistryAdmin)return reply({error:'Acesso administrativo negado.'},403);if(!uuid(d.id))return reply({error:'Identificador inválido.'},400);const report=await db('rpc/plagia_admin_existing_report','POST',{p_actor:u.id,p_report:d.id});return report?reply({report}):reply({error:'Relatório ainda não emitido ou revogado.'},404)}
+ if(op==='status')return reply({isAdmin,isRegistryAdmin,canManagePayments,profileComplete,paymentsEnabled:cfg?.payments_enabled===true});
  if(op==='ai-reserve'){if(!isAdmin&&!cfg?.public_checkout_enabled)return reply({error:'Análise avançada temporariamente indisponível.'},403);const permitted=await db('rpc/plagia_reserve_ai','POST',{p_user:u.id});return permitted===true?reply({allowed:true}):reply({error:'Limite de análises avançadas atingido. Tente novamente amanhã.'},429)}
  if(op==='history'){const q=new URLSearchParams({user_id:'eq.'+u.id,select:'id,filename,created_at,state,metrics,orders(status,receipt_release_at)',order:'created_at.desc',limit:'50'});return reply({reports:await db('reports?'+q)})}
  if(op==='save'){
@@ -54,11 +57,11 @@ Deno.serve(async(req)=>{
  return reply({status:r.status,receipt:latest||null,released:r.status==='paid'||(isAdmin&&cfg?.payments_enabled===true&&cfg?.receipt_auto_release_enabled===true&&r.status==='review'&&!!r.receipt_release_at)});
  }
  if(op==='receipt-file'){
- if(!isAdmin||!uuid(d.id))return reply({error:'Acesso negado.'},403);
+ if(!canManagePayments||!uuid(d.id))return reply({error:'Acesso negado.'},403);
  const [r]=await db('payment_receipts?id=eq.'+d.id+'&select=mime,file_base64');return r?reply(r):reply({error:'Comprovante não encontrado.'},404);
  }
- if(op==='admin-list'){if(!isAdmin)return reply({error:'Acesso administrativo negado.'},403);return reply({orders:await db('orders?select=id,report_id,txid,status,amount_cents,created_at,paid_at,payment_reference,receipt_release_at,reports(filename),payment_receipts(id,status,extracted,created_at,validation)&order=created_at.desc&limit=100')})}
- if(op==='admin-confirm'){if(!isAdmin)return reply({error:'Acesso administrativo negado.'},403);if(cfg?.payments_enabled!==true)return reply({error:'Pagamentos desativados.'},503);if(d.bankVerified!==true||d.amountCents!==2000||!uuid(d.orderId)||typeof d.reference!=='string'||d.reference.trim().length<8||d.reference.trim().length>120)return reply({error:'Confira a transação no extrato.'},400);const changed=await db('rpc/confirm_plagia_payment','POST',{p_order:d.orderId,p_reference:d.reference.trim(),p_amount:2000});return reply({confirmed:true,alreadyConfirmed:changed===false})}
+ if(op==='admin-list'){if(!canManagePayments)return reply({error:'Acesso administrativo negado.'},403);return reply({orders:await db('orders?select=id,report_id,txid,status,amount_cents,created_at,paid_at,payment_reference,receipt_release_at,reports(filename),payment_receipts(id,status,extracted,created_at,validation)&order=created_at.desc&limit=100')})}
+ if(op==='admin-confirm'){if(!canManagePayments)return reply({error:'Acesso administrativo negado.'},403);if(cfg?.payments_enabled!==true)return reply({error:'Pagamentos desativados.'},503);if(d.bankVerified!==true||d.amountCents!==2000||!uuid(d.orderId)||typeof d.reference!=='string'||d.reference.trim().length<8||d.reference.trim().length>120)return reply({error:'Confira a transação no extrato.'},400);const changed=await db('rpc/plagia_admin_confirm_payment','POST',{p_actor:u.id,p_order:d.orderId,p_reference:d.reference.trim(),p_amount:2000});return reply({confirmed:true,alreadyConfirmed:changed===false})}
  return reply({error:'Operação inválida.'},400);
  }catch{return reply({error:'Operação indisponível. Verifique os dados e tente novamente.'},503)}
 });
