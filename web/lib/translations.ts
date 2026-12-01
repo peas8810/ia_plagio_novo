@@ -999,6 +999,10 @@ export const dictionary:Record<string,[string,string]>={
     "Abstract compared",
     "Resumen comparado"
   ],
+  "Emitir relatório PDF": ["Issue PDF report", "Emitir informe PDF"],
+  "Emitir este relatório administrativamente, sem confirmar pagamento?": ["Issue this report administratively without confirming payment?", "¿Emitir este informe administrativamente sin confirmar el pago?"],
+  "Confirme a emissão administrativa.": ["Confirm administrative issuance.", "Confirme la emisión administrativa."],
+  "Análise não concluída ou relatório revogado.": ["Analysis incomplete or report revoked.", "Análisis no concluido o informe revocado."],
   "Baixar relatório PDF": [
     "Download PDF report",
     "Descargar informe PDF"
