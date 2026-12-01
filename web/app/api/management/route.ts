@@ -1,0 +1,5 @@
+import {NextResponse} from 'next/server';
+import {edge,edgeError} from '../../../lib/server-auth';
+import {reportPDF} from '../../../lib/report-pdf';
+import {language} from '../../../lib/language';
+export async function GET(req:Request){try{const q=new URL(req.url).searchParams;const id=q.get('reportId');if(id){const d=await edge(req,'admin-existing-report',{id});const lang=language(q.get('lang'));const pdf=await reportPDF(d.report,lang);return new Response(new Uint8Array(pdf),{headers:{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="PlagIA-'+d.report.id+'-'+lang+'.pdf"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}const offset=Number(q.get('offset')||0);return NextResponse.json(await edge(req,'management',{offset,search:q.get('search')||'',filter:q.get('filter')||'all'}),{headers:{'Cache-Control':'no-store'}})}catch(e){const a=edgeError(e);return NextResponse.json({error:a.message},{status:a.status,headers:{'Cache-Control':'no-store'}})}}
