@@ -1003,6 +1003,13 @@ export const dictionary:Record<string,[string,string]>={
   "Emitir este relatório administrativamente, sem confirmar pagamento?": ["Issue this report administratively without confirming payment?", "¿Emitir este informe administrativamente sin confirmar el pago?"],
   "Confirme a emissão administrativa.": ["Confirm administrative issuance.", "Confirme la emisión administrativa."],
   "Análise não concluída ou relatório revogado.": ["Analysis incomplete or report revoked.", "Análisis no concluido o informe revocado."],
+  "Avisos de movimentação pelo WhatsApp": ["WhatsApp status notifications", "Avisos de movimiento por WhatsApp"],
+  "Receba avisos automáticos sobre suas análises, pedidos, pagamentos e relatórios no número cadastrado. Não inclui marketing. Você pode desativar a qualquer momento.": ["Receive automated updates about your analyses, orders, payments and reports at your registered number. No marketing. You can turn them off at any time.", "Reciba avisos automáticos sobre sus análisis, pedidos, pagos e informes en el número registrado. No incluye marketing. Puede desactivarlos en cualquier momento."],
+  "Autorizo o recebimento de avisos operacionais automáticos pelo WhatsApp.": ["I agree to receive automatic operational updates via WhatsApp.", "Autorizo la recepción de avisos operativos automáticos por WhatsApp."],
+  "Consultar preferência": ["Check preference", "Consultar preferencia"],
+  "Preferência de avisos salva.": ["Notification preference saved.", "Preferencia de avisos guardada."],
+  "Preferência inválida.": ["Invalid preference.", "Preferencia no válida."],
+  "Não foi possível salvar a preferência.": ["Unable to save the preference.", "No fue posible guardar la preferencia."],
   "Baixar relatório PDF": [
     "Download PDF report",
     "Descargar informe PDF"
