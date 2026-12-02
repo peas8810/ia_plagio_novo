@@ -1015,6 +1015,9 @@ export const dictionary:Record<string,[string,string]>={
   "Pagamento já utilizado em outro pedido — não confirmar novamente": ["Payment already used for another order — do not confirm again", "Pago ya utilizado en otro pedido — no confirmar de nuevo"],
   "Este pagamento já foi utilizado em outro pedido. Consulte seu histórico; não faça outro PIX sem verificar.": ["This payment was already used for another order. Check your history before paying again.", "Este pago ya se utilizó para otro pedido. Consulte su historial antes de pagar nuevamente."],
   "O TXID do comprovante corresponde a outro pedido. Confira seu histórico.": ["The receipt TXID belongs to another order. Check your history.", "El TXID del comprobante corresponde a otro pedido. Consulte su historial."],
+  "Comprovante aprovado por análise documental. Seu relatório está disponível.": ["Receipt approved by documentary review. Your report is available.", "Comprobante aprobado por análisis documental. Su informe está disponible."],
+  "Após a aprovação automática do comprovante, seu PDF ficará disponível no histórico. Divergências poderão exigir conferência. Não faça outro PIX se já pagou.": ["After automatic receipt approval, your PDF will be available in your history. Discrepancies may require review. Do not pay again if you have already paid.", "Tras la aprobación automática del comprobante, su PDF estará disponible en el historial. Las discrepancias pueden requerir revisión. No vuelva a pagar si ya ha pagado."],
+  " · Liberação por análise documental": [" · Released by documentary review", " · Liberado por análisis documental"],
   "Baixar relatório PDF": [
     "Download PDF report",
     "Descargar informe PDF"
