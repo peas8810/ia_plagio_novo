@@ -1010,6 +1010,11 @@ export const dictionary:Record<string,[string,string]>={
   "Preferência de avisos salva.": ["Notification preference saved.", "Preferencia de avisos guardada."],
   "Preferência inválida.": ["Invalid preference.", "Preferencia no válida."],
   "Não foi possível salvar a preferência.": ["Unable to save the preference.", "No fue posible guardar la preferencia."],
+  "Pagamento já localizado": ["Payment already located", "Pago ya localizado"],
+  "Este comprovante pertence a um pedido anterior já pago para o mesmo documento. Você pode baixar o relatório original sem pagar novamente.": ["This receipt belongs to an earlier paid order for the same document. Download the original report without paying again.", "Este comprobante corresponde a un pedido anterior ya pagado del mismo documento. Descargue el informe original sin volver a pagar."],
+  "Pagamento já utilizado em outro pedido — não confirmar novamente": ["Payment already used for another order — do not confirm again", "Pago ya utilizado en otro pedido — no confirmar de nuevo"],
+  "Este pagamento já foi utilizado em outro pedido. Consulte seu histórico; não faça outro PIX sem verificar.": ["This payment was already used for another order. Check your history before paying again.", "Este pago ya se utilizó para otro pedido. Consulte su historial antes de pagar nuevamente."],
+  "O TXID do comprovante corresponde a outro pedido. Confira seu histórico.": ["The receipt TXID belongs to another order. Check your history.", "El TXID del comprobante corresponde a otro pedido. Consulte su historial."],
   "Baixar relatório PDF": [
     "Download PDF report",
     "Descargar informe PDF"
