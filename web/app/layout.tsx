@@ -1,3 +1,3 @@
 import type { ReactNode } from 'react'; import './style.css'; import {LanguageProvider} from './LanguageProvider';
-export const metadata = {title:'PlagIA | Integridade científica',description:'Análise transparente de integridade textual. System UJN International.'};
+export const metadata = {title:'PlagIA | Integridade científica',description:'Análise transparente de integridade textual. System UJN International.',icons:{icon:[{url:'/plagio/plagia-icon.svg',type:'image/svg+xml'}],shortcut:'/plagio/plagia-icon.svg'}};
 export default function Layout({children}:{children:ReactNode}){return <html lang="pt-BR"><body><LanguageProvider>{children}</LanguageProvider></body></html>}
