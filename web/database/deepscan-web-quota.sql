@@ -14,7 +14,8 @@ declare today date := (now() at time zone 'UTC')::date;
  global_used integer; user_used integer;
 begin
  if p_user is null or p_monthly_limit is null or p_monthly_limit not between 1 and 1000 then return false; end if;
- if not exists(select 1 from auth.users where id=p_user and email_confirmed_at is not null) then return false; end if;
+ -- p_user is resolved and verified by the authenticated Edge Function.
+ -- service_role does not have SELECT on auth.users; do not broaden its privileges.
  -- Serialize reservations, including the initial creation of each period.
  perform pg_catalog.pg_advisory_xact_lock(715029815);
  select requests into global_used from public.plagia_web_usage where scope='global' and period=month_start;
