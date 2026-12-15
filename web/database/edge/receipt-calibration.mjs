@@ -18,10 +18,16 @@ export function receiptIssues(x,order={}){
  const a=normalizeReceipt(x),issues=[],t=timestamp(a.paid_at);
  if(a.amount_cents===null||(Number.isInteger(order.amount_cents)&&a.amount_cents!==order.amount_cents))issues.push('amount');
  if(!a.recipient_name||!a.recipient_bank||!a.recipient_cnpj)issues.push('recipient_fields');
+ const cnpj=canonical(a.recipient_cnpj),name=canonical(a.recipient_name),bank=canonical(a.recipient_bank);
+ if(a.recipient_cnpj&&/^\d{14}$/.test(cnpj)&&cnpj!=='53275018000162')issues.push('recipient_cnpj');
+ if(a.recipient_name&&!['EDITORAUJN','EDITORAUJNLTDA','EDITORAUNIFIEDJOURNALSNETWORKUJNLTDA','EDITORAUNIFIEDJOURNALSNETWORKLTDA'].includes(name))issues.push('recipient_name');
+ if(a.recipient_bank&&!/^(18236120)?NUPAGAMENTOS(SA)?(IP|INSTITUICAODEPAGAMENTO)?$/.test(bank))issues.push('recipient_bank');
  if(!validE2E(a.transaction_id))issues.push('e2e_format');
  if(t===null)issues.push('date');
  else if(!e2eTimeMatches(a.transaction_id,t))issues.push('e2e_time');
  if(a.txid!==null&&(!validTxid(a.txid)||(order.txid&&a.txid!==order.txid)))issues.push('txid');
+ const created=Date.parse(order.created_at||'');
+ if(t!==null&&Number.isFinite(created)&&(t<created-120000||(a.txid===null&&(t<created||t>created+900000))))issues.push('order_time');
  if(a.payment_status==='unknown')issues.push('status');
  return issues;
 }
