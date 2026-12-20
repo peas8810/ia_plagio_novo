@@ -34,3 +34,77 @@
 
 /* Institutional navy and orange, with semantic risk colors preserved. */
 .preview .status{background:#fff0df;color:#a74700;border-radius:4px}.previewmetrics>div:last-child b{color:#c35400}.preview{border-top-color:#0b3268;border-radius:4px}.previewmetrics div{border-radius:4px}.minichart i{background:#0b3268}.minichart i:nth-child(3n){background:#91afd4}.eyebrow{color:#b75300}.number{color:#b75300}.tabs button.active{border-bottom-color:#ff7900}.secondary:hover{color:#072650}.google-login:hover{color:#072650}input[type=checkbox],input[type=radio],progress{accent-color:#0b3268}select:focus-visible{outline:3px solid #ff7900;outline-offset:3px}
+
+/* PlagIA workspace refresh — retain UJN navy & orange and risk semantics. */
+:root{--plagia-navy:#072650;--plagia-ink:#182d46;--plagia-orange:#ff7900;--plagia-line:#dfe6ef;--plagia-surface:#f6f8fc}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--plagia-surface);color:var(--plagia-ink);font-size:15px}
+.modern-header{position:relative;z-index:2;background:#fff;padding:14px max(4vw,24px);gap:24px;min-height:82px;box-shadow:0 3px 18px #07265008}
+.modern-header .plagia-logo{width:168px}
+.modern-header .main-navigation{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
+.modern-header .navlink,.modern-header nav a{padding:10px 12px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap}
+.modern-header .navlink[aria-current=page],.modern-header .account-nav[aria-current=page]{background:#ecf1fa;color:#0b3268;box-shadow:inset 0 -2px var(--plagia-orange)}
+.modern-header .navlink:hover,.modern-header nav a:hover{background:#f2f5fa;text-decoration:none}
+.header-actions{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.header-actions .account-nav{white-space:nowrap}
+h1,h2,.research-next h3,.pix-heading h3,.receipt-step h3{font-family:inherit;font-weight:700;letter-spacing:-.045em;color:var(--plagia-navy)}
+h1{line-height:1.1;font-size:clamp(40px,4.5vw,65px)}
+h2{line-height:1.2;letter-spacing:-.025em}
+button,.secondary,.language-select select{border-radius:10px;transition:background .15s,border-color .15s}
+button:not(:disabled):active{transform:translateY(1px)}
+.hero{gap:48px;padding:72px 0 54px;min-height:440px}
+.hero h1 span{color:#b75300}
+.hero .lead{font-size:18px;line-height:1.7}
+.preview{border:1px solid var(--plagia-line);border-top:4px solid var(--plagia-orange);background:white;border-radius:20px;padding:28px;box-shadow:0 18px 50px #0726500e}
+.previewmetrics div,.metric{border-radius:12px;background:#f7f9fc;border:1px solid var(--plagia-line)}
+.minichart i{border-radius:5px 5px 0 0}
+.trust{background:#fff;border:1px solid var(--plagia-line);border-radius:12px;padding:16px 22px}
+.steps article{border:1px solid var(--plagia-line);border-radius:16px;background:#fff;padding:22px}
+.steps .number{font-family:inherit;font-weight:700;font-size:23px}
+.panel,.similarity-summary{border-radius:16px;box-shadow:0 5px 20px #07265005}
+.upload{border-radius:14px;background:#f8faff}
+textarea,.field input:not([type=checkbox]):not([type=radio]):not([type=file]),.history-tools input,.history-tools select{border:1px solid #c8d2e0;border-radius:9px;background:#fff;color:var(--plagia-ink)}
+.callout,.reportcall{border-radius:12px}
+.researcher-panel{max-width:1100px;margin:32px auto 60px;padding:30px;scroll-margin-top:16px}
+.account-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.account-heading h2{font-size:clamp(26px,3vw,36px);margin:0 0 4px}
+.account-email{margin:0;font-size:13px;overflow-wrap:anywhere}
+.account-toolbar,.session-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.session-actions{justify-content:flex-end;margin:0 0 18px}
+.access-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:30px;align-items:start}
+.access-intro{padding:32px;border-radius:16px;background:#0b3268;color:#fff}
+.access-intro h3{font-size:25px;line-height:1.2;margin-bottom:16px}
+.access-intro p,.access-intro li{color:#e2eaf7}
+.access-intro li{margin:12px 0}
+.access-intro ul{padding-left:21px;margin:24px 0 0}
+.access-form{min-width:0}
+.account-mode{display:flex;background:#edf2f8;padding:4px;border-radius:12px;gap:4px}
+.account-mode button{flex:1;background:transparent;color:#52627a;border:0;padding:9px 12px}
+.account-mode button.selected{background:white;color:var(--plagia-navy);box-shadow:0 1px 5px #07265014}
+.access-form .google-login{max-width:none;border-radius:10px}
+.access-form .field{margin-top:15px}
+.history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 26px}
+.history-summary article{border:1px solid var(--plagia-line);border-radius:13px;padding:19px;background:#f7f9fc}
+.history-summary article small{display:block;color:#52627a;font-size:13px}
+.history-summary article strong{display:block;font-size:30px;line-height:1.3;color:var(--plagia-navy);font-variant-numeric:tabular-nums}
+.history-summary article:nth-child(2) strong{color:#267050}
+.history-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.history-tools label{display:flex;flex-direction:column;font-weight:600;gap:5px;font-size:13px}
+.history-tools .history-search{flex:1;min-width:180px}
+.history-tools input,.history-tools select{padding:10px 12px;width:100%;min-height:44px;font:inherit}
+.history-tools button{min-height:44px}
+.report-card{border-radius:13px;padding:20px;box-shadow:0 2px 9px #07265005}
+.report-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.report-card-heading>div{min-width:0;flex:1}
+.document-name{font-size:16px;color:var(--plagia-navy)}
+.report-card-heading p{margin:5px 0 10px}
+.report-status{display:inline-flex;border-radius:999px;font-weight:600;font-size:12px;padding:5px 10px}
+.report-status.released{color:#1b6648;background:#e8f5ed}
+.report-status.pending{color:#84551c;background:#fff3df}
+.history-empty{border:1px dashed #b8c7da;border-radius:14px;text-align:center;padding:35px 16px;background:#f8faff}
+.history-error{color:#a32c2b}
+.history-pagination{display:flex;justify-content:center;align-items:center;gap:15px;margin:20px 0}
+.profile-reminder{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.profile-reminder p{margin:0}
+@media(max-width:1000px){.modern-header{flex-wrap:wrap;gap:10px 18px}.modern-header .main-navigation{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.modern-header .main-navigation>*{flex-shrink:0}.header-actions{margin-left:auto}.hero{gap:30px}}
+@media(max-width:700px){.modern-header{padding:12px 16px}.modern-header .plagia-logo{width:126px}.header-actions{gap:6px}.header-actions .language-select{font-size:12px;gap:3px}.header-actions .account-nav{font-size:12px;padding:8px 10px}.modern-header .main-navigation{gap:1px}.modern-header .main-navigation>*{padding:8px;font-size:13px}.access-grid{grid-template-columns:1fr;gap:20px}.access-intro{padding:20px}.access-intro h3{font-size:21px}.researcher-panel{padding:18px;margin-top:20px}.history-summary{gap:7px}.history-summary article{padding:10px}.history-summary article small{font-size:11px}.history-summary article strong{font-size:25px}.history-tools label{flex:1;min-width:132px}.history-tools button{width:100%}.hero{min-height:auto;padding:36px 0}.hero h1{font-size:39px}.steps article{padding:15px}.steps .number{font-size:20px}}
+@media(max-width:380px){.modern-header .plagia-logo{width:102px}.header-actions .language-select{gap:0}.header-actions .language-select span{display:none}}
