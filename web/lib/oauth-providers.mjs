@@ -1,5 +1,5 @@
 // Explicit provider allowlist; never forward arbitrary provider or scope values.
-export const oauthProviders = Object.freeze(['google','facebook','github','azure','apple']);
+export const oauthProviders = Object.freeze(['google','github','azure','facebook']);
 export function isOAuthProvider(value) {
   return typeof value === 'string' && oauthProviders.includes(value);
 }
