@@ -1,4 +1,4 @@
-export type OAuthProvider = 'google'|'facebook'|'github'|'azure'|'apple';
+export type OAuthProvider = 'google'|'github'|'azure'|'facebook';
 export const oauthProviders: readonly OAuthProvider[];
 export function isOAuthProvider(value: unknown): value is OAuthProvider;
 export function enabledOAuthProviders(external: Record<string, unknown>|null|undefined): OAuthProvider[];
