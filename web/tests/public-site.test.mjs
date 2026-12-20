@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicSiteUrl,reportValidationUrl,legacyWorkerUrl,legacyEmailUrl} from '../lib/public-site.mjs';
+test('preserves existing URLs until the new domain is explicitly configured',()=>{assert.equal(publicSiteUrl(undefined),legacyWorkerUrl);assert.equal(publicSiteUrl(undefined,legacyEmailUrl),legacyEmailUrl);assert.equal(reportValidationUrl(undefined,'abc','pt'),legacyWorkerUrl+'/validar?codigo=abc&lang=pt')});
+test('normalizes only the configured HTTPS base path',()=>{assert.equal(publicSiteUrl('https://plagia.example.com/plagio/'),'https://plagia.example.com/plagio');for(const x of ['http://example.com/plagio','https://user:pass@example.com/plagio','https://example.com/','https://example.com/plagio?x=y','https://example.com/plagio#fragment','https://example.com/plagio/other'])assert.throws(()=>publicSiteUrl(x),/INVALID_AUTH_REDIRECT/)});
+test('new QR preserves the path and encodes the validation parameters',()=>{const u=new URL(reportValidationUrl('https://plagia.example.com/plagio','x&y','pt'));assert.equal(u.origin,'https://plagia.example.com');assert.equal(u.pathname,'/plagio/validar');assert.equal(u.searchParams.get('codigo'),'x&y');assert.equal(u.searchParams.get('lang'),'pt')});
