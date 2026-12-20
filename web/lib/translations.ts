@@ -1,4 +1,16 @@
 export const dictionary:Record<string,[string,string]>={
+  "Entrar com Facebook": ["Sign in with Facebook","Entrar con Facebook"],
+  "Entrar com GitHub": ["Sign in with GitHub","Entrar con GitHub"],
+  "Entrar com Microsoft": ["Sign in with Microsoft","Entrar con Microsoft"],
+  "Disponível em breve": ["Coming soon","Disponible próximamente"],
+  "Use o mesmo e-mail verificado para acessar seus relatórios.": ["Use the same verified email to access your reports.","Usa el mismo correo verificado para acceder a tus informes."],
+  "Ou entre com e-mail e senha. Após o login social, complete o WhatsApp e aceite os termos.": ["Or sign in with email and password. After social sign-in, complete your WhatsApp details and accept the terms.","O entra con correo y contraseña. Tras el acceso social, completa tu WhatsApp y acepta los términos."],
+  "Login social temporariamente indisponível.": ["Social sign-in temporarily unavailable.","Inicio de sesión social no disponible temporalmente."],
+  "Provedor de login inválido.": ["Invalid login provider.","Proveedor de inicio de sesión no válido."],
+  "Sessão de login expirada. Entre novamente.": ["Login session expired. Sign in again.","Sesión caducada. Vuelve a iniciar sesión."],
+  "O provedor precisa fornecer um e-mail verificado.": ["The provider must supply a verified email.","El proveedor debe proporcionar un correo verificado."],
+  "Não foi possível concluir o login social. Entre novamente.": ["Could not complete social sign-in. Sign in again.","No se pudo completar el inicio de sesión social. Inténtalo de nuevo."],
+  "Este provedor de login ainda não está habilitado.": ["This login provider is not enabled yet.","Este proveedor de inicio de sesión aún no está habilitado."],
   "Idioma": [
     "Language",
     "Idioma"
