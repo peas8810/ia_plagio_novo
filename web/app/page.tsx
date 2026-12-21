@@ -21,6 +21,7 @@ const terrainSamples=[
   {u:.58,v:.43,text:"Métodos reprodutíveis aumentam a confiança na pesquisa.",vector:[.76,-.09,.61,.28]},
   {u:.80,v:.70,text:"A análise espectral revela propriedades dos materiais.",vector:[-.18,.71,.24,-.45]}
 ];
+const terrainWords=[{pt:'TEXTO',en:'TEXT',es:'TEXTO'},{pt:'DADOS',en:'DATA',es:'DATOS'},{pt:'VETOR',en:'VECTOR',es:'VECTOR'}];
 const terrainPeaks=[...terrainSamples.map(s=>[s.u,s.v,1]),[.12,.17,.68],[.41,.32,.48],[.47,.84,.45],[.73,.20,.68],[.92,.42,.58],[.34,.54,.42],[.12,.91,.35]];
 function terrainHeight(u:number,v:number){
   const field=terrainPeaks.reduce((sum,[x,y,a])=>sum+a*Math.exp(-((u-x)**2+(v-y)**2)/.0034),0);
@@ -51,8 +52,9 @@ function ManuscriptPreview(){
   const {t,locale}=useLanguage();const [active,setActive]=useState(1);
   const sample=terrainSamples[active],base=terrainProject(sample.u,sample.v),tip=terrainProject(sample.u,sample.v,terrainHeight(sample.u,sample.v));
   const vector=sample.vector.map(v=>v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})).join('; ');
+  const words=terrainWords[active];const word=locale.startsWith("en")?words.en:locale.startsWith("es")?words.es:words.pt;
   return <aside className="preview semantic-preview" aria-label={t("Mapa semântico demonstrativo")}>
-    <div className="previewhead"><span>{t("MAPA SEMÂNTICO")}</span><span className="status">{t("Exemplo ilustrativo")}</span></div>
+    <div className="previewhead"><span>{t("MAPA SEMÂNTICO")}</span></div>
     <h3>{t("Do texto ao espaço vetorial")}</h3>
     <div className="semantic-layout">
       <div className="semantic-plot-wrap">
@@ -91,8 +93,14 @@ function ManuscriptPreview(){
         <div className="semantic-vector" key={'vector-'+active} aria-live="polite"><small>{t("Vetor ilustrativo")}</small><code>[{vector}]</code><div className="vector-stripes" aria-hidden="true">{sample.vector.map((v,i)=><i key={i} style={{background:v<0?'#7aa7f4':'#ffb66e',opacity:.25+Math.abs(v)*.75}}/>)}</div></div>
       </div>
     </div>
-    <p className="semantic-hint">{t("Explore os picos: cada trecho é convertido em um vetor numérico.")}</p>
-    <div className="semantic-disclaimer">{t("Demonstração conceitual: os vetores, alturas e a integral são ilustrativos; não representam uma análise real nem um cálculo quântico.")}</div>
+    <div className="terrain-decoder" role="img" key={'decoder-'+active+'-'+locale} aria-label={t("Codificação UTF-8")+': '+word}>
+      <div className="decoder-heading"><span>UTF-8</span><span>BIN <b>→</b> HEX <b>→</b> TXT</span></div>
+      <div className="decoder-cells" aria-hidden="true">{Array.from(word).map((letter,i)=>{const byte=new TextEncoder().encode(letter)[0];return <div className="decoder-cell" key={i} style={{animationDelay:(i*.12)+'s'}}>
+        <code className="decoder-bin" style={{animationDelay:(i*.12)+'s'}}>{byte.toString(2).padStart(8,'0')}</code>
+        <code className="decoder-hex" style={{animationDelay:(i*.12)+'s'}}>0x{byte.toString(16).toUpperCase().padStart(2,'0')}</code>
+        <strong className="decoder-letter" style={{animationDelay:(i*.12)+'s'}}>{letter}</strong>
+      </div>})}</div>
+    </div>
   </aside>;
 }
 
