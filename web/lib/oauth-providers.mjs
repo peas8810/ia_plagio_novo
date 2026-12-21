@@ -14,3 +14,10 @@ export function oauthParams(provider, redirect, challenge) {
   if (provider === 'github') q.set('scopes','user:email');
   return q;
 }
+
+// A provider is not unavailable until the server has returned a successful status.
+export function oauthProviderAvailability(phase, enabled, provider) {
+  if (phase === 'loading') return 'loading';
+  if (phase !== 'ready') return 'error';
+  return enabled.includes(provider) ? 'enabled' : 'unavailable';
+}
