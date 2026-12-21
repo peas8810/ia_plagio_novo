@@ -1,4 +1,6 @@
 export const dictionary:Record<string,[string,string]>={
+  "Bloco": ["Block","Bloque"],
+  "Explore os pontos do gráfico para ver cada bloco.": ["Explore the chart points to see each block.","Explora los puntos del gráfico para ver cada bloque."],
   "Bases científicas consultadas": ["Scientific sources consulted","Bases científicas consultadas"],
   "Acesso com uma conta existente": ["Sign in with an existing account","Accede con una cuenta existente"],
   "Acesso por e-mail": ["Sign in with email","Acceso por correo electrónico"],
