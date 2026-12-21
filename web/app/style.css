@@ -72,3 +72,39 @@ main{max-width:1440px;padding:0 clamp(18px,4vw,58px);min-width:0}.app-main{min-h
 @media(max-width:800px){.app-header{padding:12px 18px}.app-nav{display:flex;justify-content:flex-start;gap:8px 22px;flex-wrap:wrap}.app-nav a,.app-nav .navlink{font-size:13px;min-height:35px}.header-actions{gap:8px}.hero{grid-template-columns:1fr;gap:26px;min-height:auto;padding:36px 25px;border-radius:18px}.hero h1{font-size:clamp(39px,7.8vw,63px)}.hero-visual{min-height:0;padding:16px 0 8px}.quantum-orbits{max-width:500px}.preview{max-width:500px}.trust{flex-direction:column;align-items:flex-start;gap:13px;padding:20px 2px}.trust-label{max-width:none}.source-list{width:100%;justify-content:space-between;gap:10px 18px;font-size:16px}.section-heading{align-items:flex-start;flex-wrap:wrap}.home-cta{flex-direction:column;align-items:flex-start;padding:22px}.researcher-auth-grid{grid-template-columns:1fr;gap:24px}.researcher-social{padding:16px}.researcher-panel{margin:22px auto 44px}.security-section{gap:22px}.panel{padding:20px}.stage-home{padding-top:18px}.workspace{padding-top:26px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.app-header .brand .plagia-logo{width:128px}.app-header{gap:8px}.header-actions{margin-left:auto;gap:6px}.header-actions .language-select select{font-size:12px;padding:6px;max-width:100px}.header-cta{font-size:12px;padding:8px 10px}.app-nav{gap:4px 12px}.app-nav a,.app-nav .navlink{font-size:12px}.hero{padding:28px 17px}.hero h1{font-size:39px}.hero .actions>*{width:100%;text-align:center}.preview{padding:14px}.previewmetrics div{padding:8px 6px}.previewmetrics small{font-size:10px}.steps{grid-template-columns:1fr}.metric{padding:12px}.upload{padding:16px}.panel{padding:16px}.source-list{justify-content:flex-start}.researcher-email .actions button{width:100%}.reportcall{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.secondary{transition:none}}
+
+
+/* Interactive, illustrative manuscript observatory. No chart libraries needed. */
+.manuscript-preview{padding:clamp(16px,2.2vw,28px)}
+.manuscript-preview .previewhead{margin-bottom:18px}
+.manuscript-preview .interactive-metrics{align-items:stretch;margin:17px 0 16px;gap:8px}
+.manuscript-preview .interactive-metrics>div{display:flex;flex-direction:column;justify-content:center;padding:10px 11px;min-height:91px}
+.manuscript-preview .interactive-metrics small{color:#52677b;font-weight:550}
+.manuscript-preview .interactive-metrics>div:not(.diversity-metric) b{font-size:clamp(23px,2.3vw,32px)}
+.manuscript-preview .diversity-metric{align-items:center;gap:3px;background:#fffaf3;border-color:#f5e4d1}
+.diversity-ring{--ring:38%;width:57px;height:57px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(from -90deg,#ed943e 0%,#ffc681 var(--ring),#e8edf2 var(--ring),#e8edf2 100%);position:relative;isolation:isolate}
+.diversity-ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff;z-index:-1}
+.manuscript-preview .diversity-ring b{color:#934a12;font:750 17px/1 system-ui,sans-serif;letter-spacing:-.045em}
+.diversity-ring b span{font-size:10px}
+.lexical-card{background:radial-gradient(ellipse at 85% 0,#264b68 0,transparent 65%),linear-gradient(120deg,#0a233a,#123651);border:1px solid #284c68;border-radius:14px;position:relative;overflow:hidden;padding:15px 13px 11px;color:#e5f1f9}
+.lexical-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin:0 0 7px;padding:0 3px}
+.lexical-heading>span{font-size:12px;line-height:1.4;font-weight:650;max-width:175px;color:#e4eef6}
+.lexical-selected{display:flex;align-items:baseline;gap:8px;white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff20;border-radius:7px;padding:4px 7px}
+.lexical-selected small{font-size:10px;color:#c2d9e8;font-weight:550}
+.lexical-selected strong{color:#ffc18a;font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+.lexical-graph{display:flex;gap:4px;align-items:flex-start}
+.lexical-axis{height:128px;display:flex;flex-direction:column;justify-content:space-between;padding:8px 0 7px;font-size:9px;color:#bad0e1;flex:0 0 29px;text-align:right}
+.lexical-plot{height:128px;position:relative;flex:1;min-width:0;margin-bottom:18px}
+.lexical-svg{width:100%;height:100%;display:block;overflow:visible}
+.lexical-plot .lexical-point{position:absolute;min-height:0;width:25px;height:25px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:none}
+.lexical-plot .lexical-point span{width:7px;height:7px;border-radius:50%;background:#d5f3ff;border:1px solid #9ddaf0;box-shadow:0 0 8px #73c8ea8a;transition:transform .18s,background .18s}
+.lexical-plot .lexical-point.is-active{z-index:3}
+.lexical-plot .lexical-point.is-active span{transform:scale(1.45);background:#ffd2a4;border-color:#fff3dd;box-shadow:0 0 0 4px #ffc78d35,0 0 14px #ffbb80}
+.lexical-plot .lexical-point:focus-visible{outline:2px solid #ffe1b8;outline-offset:1px}
+.lexical-xlabels{position:absolute;top:100%;left:5%;right:5%;display:flex;justify-content:space-between;font-size:9px;color:#bed3e2;pointer-events:none}
+.hero .lexical-hint{font-size:10px;line-height:1.45;color:#bbd1e1;margin:0 0 0 3px}
+.manuscript-preview .previewfoot{margin-top:13px;font-size:11px}
+@media(max-width:480px){.manuscript-preview .interactive-metrics>div{padding:8px 6px;min-height:82px}.diversity-ring{width:48px;height:48px}.diversity-ring:before{inset:4px}.manuscript-preview .diversity-ring b{font-size:15px}.lexical-card{padding:12px 8px 10px}.lexical-heading>span{font-size:11px}.lexical-selected{gap:4px;padding:4px 5px}.lexical-selected strong{font-size:17px}.lexical-axis{flex-basis:27px;font-size:8px}.lexical-plot .lexical-point{width:19px;height:24px}.lexical-plot .lexical-point span{width:6px;height:6px}}
+@media(prefers-reduced-motion:reduce){.lexical-plot .lexical-point span{transition:none}}
+
+.lexical-xlabels{left:0;right:0;display:block;height:16px}.lexical-xlabels span{position:absolute;transform:translateX(-50%)}
