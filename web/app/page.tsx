@@ -1,5 +1,6 @@
 'use client';
 import DeepScanDocument from './DeepScanDocument';
+import SemanticSpectrum from './SemanticSpectrum';
 import {useState,useEffect,useMemo,useRef} from 'react';
 import ResearchAccount from './ResearchAccount';
 import WritingIndicator from './WritingIndicator';
@@ -22,35 +23,9 @@ const terrainSamples=[
   {u:.80,v:.70,text:"A análise espectral revela propriedades dos materiais.",vector:[-.18,.71,.24,-.45]}
 ];
 const terrainWords=[{pt:'TEXTO',en:'TEXT',es:'TEXTO'},{pt:'DADOS',en:'DATA',es:'DATOS'},{pt:'VETOR',en:'VECTOR',es:'VECTOR'}];
-const terrainPeaks=[...terrainSamples.map(s=>[s.u,s.v,1]),[.12,.17,.68],[.41,.32,.48],[.47,.84,.45],[.73,.20,.68],[.92,.42,.58],[.34,.54,.42],[.12,.91,.35]];
-function terrainHeight(u:number,v:number){
-  const field=terrainPeaks.reduce((sum,[x,y,a])=>sum+a*Math.exp(-((u-x)**2+(v-y)**2)/.0034),0);
-  const grain=.72+.28*Math.sin(u*119+v*87)*Math.cos(v*115-u*33);
-  return 3+Math.min(1,field*grain)*108+3*Math.abs(Math.sin(u*81+v*53));
-}
-function terrainProject(u:number,v:number,h=0){return {x:44+u*328+v*112,y:169-u*48+v*111-h};}
-const terrainPoint=(u:number,v:number,h=0)=>{const p=terrainProject(u,v,h);return p.x.toFixed(2)+','+p.y.toFixed(2);};
-function terrainColor(h:number,face:number){
-  const stops=[[0,[17,43,73]],[.18,[23,93,141]],[.43,[36,174,213]],[.65,[105,224,215]],[.82,[238,220,122]],[1,[255,142,66]]] as const;
-  const value=Math.min(1,h/112);let i=0;while(i<stops.length-2&&value>stops[i+1][0])i++;
-  const [a,ca]=stops[i],[b,cb]=stops[i+1],q=Math.max(0,Math.min(1,(value-a)/(b-a)));
-  const shade=face===0?.56:face===1?.78:1.08;
-  return 'rgb('+ca.map((c,j)=>Math.round(Math.min(255,(c+(cb[j]-c)*q)*shade))).join(',')+')';
-}
-function createTerrain(){
-  const cells=[] as {order:number;key:string;faces:string[];h:number}[];
-  const n=27,m=22;
-  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
-    const u=i/n,v=j/m,w=.82/n,d=.82/m,h=terrainHeight(u+w/2,v+d/2);
-    const a=terrainPoint(u,v,h),b=terrainPoint(u+w,v,h),c=terrainPoint(u+w,v+d,h),e=terrainPoint(u,v+d,h),bg=terrainPoint(u+w,v),cg=terrainPoint(u+w,v+d),eg=terrainPoint(u,v+d);
-    cells.push({order:v*111-u*48,key:i+'-'+j,h,faces:[b+' '+c+' '+cg+' '+bg,e+' '+c+' '+cg+' '+eg,a+' '+b+' '+c+' '+e]});
-  }
-  return cells.sort((a,b)=>a.order-b.order);
-}
-const terrainCells=createTerrain();
 function ManuscriptPreview(){
   const {t,locale}=useLanguage();const [active,setActive]=useState(1);
-  const sample=terrainSamples[active],base=terrainProject(sample.u,sample.v),tip=terrainProject(sample.u,sample.v,terrainHeight(sample.u,sample.v));
+  const sample=terrainSamples[active];
   const vector=sample.vector.map(v=>v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})).join('; ');
   const words=terrainWords[active];const word=locale.startsWith("en")?words.en:locale.startsWith("es")?words.es:words.pt;
   return <aside className="preview semantic-preview" aria-label={t("Mapa semântico demonstrativo")}>
@@ -63,28 +38,7 @@ function ManuscriptPreview(){
           <div className="terrain-math" aria-label={t("Integral de zero a um do produto das funções u e v")}><span className="integral-sign">∫<sup>1</sup><sub>0</sub></span><i>u(t)v(t)</i><span>dt</span></div>
           <small>u · v = ∑ uᵢvᵢ</small>
         </div>
-        <div className="terrain-plot">
-          <svg className="terrain-svg" viewBox="0 0 500 300" aria-hidden="true">
-            <defs>
-              <linearGradient id="plagia-terrain-base" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#1d4263"/><stop offset="1" stopColor="#0b2139"/></linearGradient>
-              <linearGradient id="plagia-terrain-beam" x1="0" x2="0" y1="1" y2="0"><stop stopColor="#61e2ff" stopOpacity=".18"/><stop offset="1" stopColor="#ffe1a0" stopOpacity=".85"/></linearGradient>
-              <radialGradient id="plagia-terrain-glow"><stop stopColor="#75def8" stopOpacity=".28"/><stop offset="1" stopColor="#75def8" stopOpacity="0"/></radialGradient>
-            </defs>
-            <ellipse cx="257" cy="201" rx="218" ry="91" fill="url(#plagia-terrain-glow)"/>
-            <polygon points={[terrainPoint(0,0),terrainPoint(1,0),terrainPoint(1,1),terrainPoint(0,1)].join(' ')} fill="url(#plagia-terrain-base)" stroke="#497695" strokeWidth="1.2"/>
-            <polygon points={[terrainPoint(0,1),terrainPoint(1,1),terrainPoint(1,1,-8),terrainPoint(0,1,-8)].join(' ')} fill="#091e35" stroke="#21425c"/>
-            <polygon points={[terrainPoint(1,0),terrainPoint(1,1),terrainPoint(1,1,-8),terrainPoint(1,0,-8)].join(' ')} fill="#102e49" stroke="#21425c"/>
-            {terrainCells.map(cell=><g key={cell.key}>{cell.faces.map((face,i)=><polygon key={i} points={face} fill={terrainColor(cell.h,i)}/>)}</g>)}
-            <g className="terrain-projection" key={'beam-'+active}>
-              <ellipse cx={base.x} cy={base.y} rx="13" ry="6" fill="none" stroke="#ffd096" strokeWidth="1.8"/>
-              <path d={'M '+(base.x-5)+' '+base.y+' L '+(tip.x-20)+' 8 L '+(tip.x+20)+' 8 L '+(base.x+5)+' '+base.y+' Z'} fill="url(#plagia-terrain-beam)" opacity=".58"/>
-              <line x1={tip.x} x2={tip.x} y1={tip.y} y2="8" stroke="#ffe0a7" strokeWidth="1.6" strokeDasharray="4 5"/>
-              <circle cx={tip.x} cy={tip.y} r="7" fill="#ffd49b" opacity=".25"/>
-              <circle cx={tip.x} cy={tip.y} r="3" fill="#fff3d9"/>
-            </g>
-          </svg>
-          {terrainSamples.map((s,i)=>{const p=terrainProject(s.u,s.v,terrainHeight(s.u,s.v));return <button type="button" className={'terrain-target'+(active===i?' is-active':'')} key={i} style={{left:p.x/5+'%',top:p.y/3+'%'}} aria-label={t("Trecho")+' '+(i+1)+': '+t(s.text)} aria-pressed={active===i} onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} onClick={()=>setActive(i)}><span>{String(i+1).padStart(2,'0')}</span></button>})}
-        </div>
+        <SemanticSpectrum samples={terrainSamples.map((s,i)=>({u:s.u,v:s.v,label:t("Trecho")+' '+(i+1)+': '+t(s.text)}))} active={active} onSelect={setActive}/>
         <div className="terrain-legend"><span>{t("Intensidade ilustrativa")}</span><i/><span>{t("Baixa")} – {t("Alta")}</span></div>
       </div>
       <div className="semantic-detail">
