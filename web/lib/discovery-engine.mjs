@@ -20,7 +20,7 @@ function work(doi,title,journal,y,abstract,url,provider,extra={}){
  return {doi,title:str(title)||'Sem título',journal:str(journal),year:year(y),abstract:plain(abstract),url,provider,...extra};
 }
 function mkURL(base,params){return base+'?'+new URLSearchParams(params)}
-async function lookup(name,query,limit,fetchJson,openAlexKey){
+async function lookup(name,query,limit,fetchJson){
  const n=String(limit);
  switch(name){
  case 'Crossref': {
@@ -29,7 +29,6 @@ async function lookup(name,query,limit,fetchJson,openAlexKey){
  }
  case 'OpenAlex': {
   const p={search:query,per_page:n,filter:'has_abstract:true',select:'id,doi,display_name,publication_year,primary_location,abstract_inverted_index'};
-  if(openAlexKey)p.api_key=openAlexKey;
   const d=await fetchJson(mkURL('https://api.openalex.org/works',p));
   return list(d.results).slice(0,limit).flatMap(m=>{const doi=doiOf(m.doi);const id=/^https:\/\/openalex\.org\/W\d+$/.test(m.id||'')?m.id:'';return doi||id?[work(doi||id,m.display_name,m.primary_location?.source?.display_name,m.publication_year,inverted(m.abstract_inverted_index),doi?doiUrl(doi):id,name)]:[]});
  }
@@ -60,7 +59,7 @@ async function enrich(w,fetchImpl){
  if(excerpt.length>=500){w.abstract=(w.abstract+' '+excerpt).slice(0,45000);w.textScope='body_excerpt'}
 }
 async function hashKey(value){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
-export function createDiscoveryEngine({fetchImpl=fetch,openAlexKey='',now=()=>Date.now()}={}){
+export function createDiscoveryEngine({fetchImpl=fetch,now=()=>Date.now()}={}){
  const cache=new Map(),pending=new Map();let cacheBytes=0;
  const drop=k=>{const old=cache.get(k);if(old){cacheBytes-=old.bytes;cache.delete(k)}};
  async function runJob(name,q,n){
@@ -70,7 +69,7 @@ export function createDiscoveryEngine({fetchImpl=fetch,openAlexKey='',now=()=>Da
   if(pending.has(key))return pending.get(key);
   const task=(async()=>{
    const fetchJson=async url=>{const res=await fetchImpl(url,{cache:'no-store',signal:AbortSignal.timeout(8500)});if(!res.ok)throw new Error('Provider unavailable: '+res.status);const reader=res.body?.getReader();if(!reader)throw Error('Empty provider response');let size=0,body='';const decoder=new TextDecoder();try{while(true){const c=await reader.read();if(c.done)break;size+=c.value.length;if(size>2500000){await reader.cancel();throw Error('Provider response too large')}body+=decoder.decode(c.value,{stream:true})}body+=decoder.decode()}finally{reader.releaseLock()}return JSON.parse(body)};
-   const data=await lookup(name,q,n,fetchJson,openAlexKey);const bytes=new TextEncoder().encode(JSON.stringify(data)).length;
+   const data=await lookup(name,q,n,fetchJson);const bytes=new TextEncoder().encode(JSON.stringify(data)).length;
    if(bytes<=CACHE_BYTES/2){while(cache.size>=MAX_ENTRIES||cacheBytes+bytes>CACHE_BYTES)drop(cache.keys().next().value);cache.set(key,{data,bytes,expires:now()+TTL});cacheBytes+=bytes}
    return data;
   })();pending.set(key,task);try{return await task}finally{pending.delete(key)}
