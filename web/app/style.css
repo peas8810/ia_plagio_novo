@@ -171,3 +171,11 @@ main{max-width:1440px;padding:0 clamp(18px,4vw,58px);min-width:0}.app-main{min-h
 @keyframes decoder-pulse{0%,22%,94%,100%{border-color:#4d8da366}28%,53%{border-color:#e3ab73aa}61%,90%{border-color:#83e9ffa0;box-shadow:inset 0 0 10px #68d6f325}}
 @media(max-width:520px){.decoder-cell>.decoder-bin{font-size:8px}.decoder-cell>.decoder-letter{font-size:22px}.decoder-cells{gap:3px}}
 @media(prefers-reduced-motion:reduce){.decoder-cell{height:auto;min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px;animation:none}.decoder-cell>code,.decoder-cell>strong{position:static;opacity:1;transform:none;animation:none!important}.decoder-cell>.decoder-letter{font-size:17px}.decoder-cell>.decoder-hex{font-size:10px}}
+
+/* Pointer-reactive isometric spectrum. No active animation while the surface is idle. */
+.spectrum-plot{touch-action:pan-y;cursor:crosshair}
+.spectrum-canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.spectrum-plot .terrain-target{cursor:pointer;z-index:2}
+.spectrum-plot .terrain-target.is-active span{transform:none}
+.spectrum-plot .terrain-target:hover span,.spectrum-plot .terrain-target:focus-visible span{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){.spectrum-plot .terrain-target span{transition:none}}
