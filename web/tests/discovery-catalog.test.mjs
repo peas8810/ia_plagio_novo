@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPublicCatalog,titleVector} from '../database/edge/discovery-cache.mjs';
+import {rerankRelevance,createDiscoveryEngine} from '../lib/discovery-engine.mjs';
+test('public catalog vector stable, accent normalized, 128 dimensions',()=>{const a=titleVector('Adsorção metais');assert.deepEqual(a,titleVector('adsorcao metais'));assert.equal(a.length,128);assert.ok(Math.abs(Math.hypot(...a)-1)<1e-6)});
+test('catalog transmits only allowlisted public metadata and sparse features',async()=>{let payload;const c=createPublicCatalog({url:'https://example.org',key:'test',fetchImpl:async(u,o)=>{payload=JSON.parse(o.body);return Response.json(1)}});await c.put([{doi:'10.1234/test',title:'Public title',journal:'Journal',year:2026,url:'https://doi.org/10.1234/test',provider:'Crossref',abstract:'DO NOT CACHE',author:'private@example.org',query:'secret'}]);assert.equal(payload.p_items.length,1);assert.deepEqual(Object.keys(payload.p_items[0]).sort(),['doi','embedding','journal','provider','title','url','year']);assert.ok(!JSON.stringify(payload).includes('DO NOT CACHE'))});
+test('reranker boosts coverage and ordered terms',()=>{assert.ok(rerankRelevance('metal water',{title:'metal water',abstract:''})>rerankRelevance('metal water',{title:'water metal',abstract:''}));assert.equal(rerankRelevance('metal water',{title:'quantum',abstract:''}),0)});
+test('invalid payload is not reported as a successful source',async()=>{const r=await createDiscoveryEngine({fetchImpl:async()=>Response.json({error:'unavailable'})})('energy');assert.ok(r.providers.every(x=>x.status==='unavailable'));assert.equal(r.works.length,0)});
