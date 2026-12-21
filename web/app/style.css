@@ -108,3 +108,52 @@ main{max-width:1440px;padding:0 clamp(18px,4vw,58px);min-width:0}.app-main{min-h
 @media(prefers-reduced-motion:reduce){.lexical-plot .lexical-point span{transition:none}}
 
 .lexical-xlabels{left:0;right:0;display:block;height:16px}.lexical-xlabels span{position:absolute;transform:translateX(-50%)}
+
+
+/* Semantic topography: an original interactive scientific illustration. */
+.semantic-hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(20px,3vw,46px);padding-inline:clamp(26px,3.8vw,58px)}
+.semantic-hero h1{font-size:clamp(40px,4.75vw,70px)}
+.semantic-hero .hero-visual{min-height:445px}
+.semantic-preview{max-width:680px;min-width:0;background:radial-gradient(ellipse at 60% 38%,#183e61,#081e36 72%);color:#e6f1fa;border:1px solid #52758e;border-top:1px solid #52758e;padding:clamp(14px,1.7vw,24px);border-radius:19px;box-shadow:0 28px 80px #0006,inset 0 1px 0 #ffffff1b;isolation:isolate}
+.semantic-preview .previewhead{color:#9fbfd5;margin-bottom:14px;letter-spacing:.12em}
+.semantic-preview .previewhead .status{background:#553f2d;color:#ffe0b5;border:1px solid #9a7147;font-size:10px}
+.semantic-preview h3{font-size:clamp(22px,2.1vw,31px);color:#f3f7fb;font-family:Georgia,serif;font-weight:400;margin-bottom:18px}
+.semantic-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.semantic-plot-wrap{min-width:0;border:1px solid #3b5b74;border-radius:12px;background:radial-gradient(ellipse at 50% 68%,#18517938,transparent 60%),repeating-linear-gradient(0deg,transparent 0 18px,#75b7e10a 18px 19px),repeating-linear-gradient(90deg,transparent 0 18px,#75b7e10a 18px 19px),#091d32;padding:9px 8px 8px}
+.terrain-equation{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:5px 2px 0;padding:9px 5px;background:linear-gradient(100deg,#18324a80,#26465b8c,#18324a80);border:1px solid #7596ae50;border-radius:8px;color:#e5f7ff;text-align:center;animation:terrain-equation-in .5s ease-out both}
+.terrain-equation>span{font-size:10px;color:#c2d8e8;font-weight:550;line-height:1.3}
+.terrain-math{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font:20px/1.1 Georgia,serif;letter-spacing:.01em;color:#ffdcac}
+.integral-sign{display:inline-block;position:relative;font-size:34px;line-height:1.15;margin-right:8px}
+.integral-sign sup,.integral-sign sub{position:absolute;font:11px Georgia,serif;left:13px}
+.integral-sign sup{top:1px}.integral-sign sub{bottom:1px}
+.terrain-equation>small{font:12px Georgia,serif;color:#9edce8}
+.terrain-plot{position:relative;width:100%;aspect-ratio:5/3;margin:0 auto}
+.terrain-svg{display:block;width:100%;height:100%;overflow:visible}
+.terrain-projection{transform-box:fill-box;transform-origin:bottom center;animation:terrain-rise .62s cubic-bezier(.2,.75,.2,1) both;filter:drop-shadow(0 0 5px #86d7ff6b)}
+.terrain-plot .terrain-target{position:absolute;display:grid;place-items:center;width:32px;height:32px;min-height:0;transform:translate(-50%,-50%);padding:0;background:transparent;border:0;border-radius:50%;box-shadow:none;z-index:2}
+.terrain-target span{display:grid;place-items:center;width:21px;height:21px;border:1px solid #bfedff;background:#15405b;color:#f2faff;border-radius:50%;font-size:10px;font-weight:750;box-shadow:0 0 11px #78d5f99c;transition:transform .24s,background .24s}
+.terrain-target.is-active{z-index:3}
+.terrain-target.is-active span,.terrain-target:hover span{color:#172a3f;background:#ffd395;border-color:#fff0c8;transform:translateY(-4px) scale(1.13);box-shadow:0 0 16px #ffce80cc}
+.terrain-target:focus-visible{outline:2px solid #ffe3b4;outline-offset:1px}
+.terrain-legend{display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 7px;font-size:9px;color:#abc4d8;padding-bottom:4px}
+.terrain-legend i{width:44px;height:5px;border-radius:8px;background:linear-gradient(90deg,#286699,#44bde1,#98e6c8,#f7ac58)}
+.semantic-detail{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero .semantic-label{font-size:11px;line-height:1.3;letter-spacing:.02em;color:#bdd9e7;font-weight:650;margin:1px 0 2px}
+.semantic-samples{display:grid;gap:6px}
+.semantic-samples .semantic-sample{min-height:0;width:100%;display:flex;align-items:flex-start;gap:7px;text-align:left;padding:8px 8px;background:#102d47;border:1px solid #3a5871;border-radius:8px;color:#dcebf5;font-size:11px;font-weight:500;line-height:1.38;overflow-wrap:anywhere;transition:background .2s,border-color .2s}
+.semantic-samples .semantic-sample>small{color:#96cee3;font-size:9px;font-weight:750;padding-top:1px}
+.semantic-samples .semantic-sample.selected,.semantic-samples .semantic-sample:hover{background:#254254;border-color:#ffd29a;color:#fff0d6}
+.semantic-samples .semantic-sample.selected>small{color:#ffd29a}
+.semantic-vector{padding:9px 8px;border:1px solid #56778e;border-radius:9px;background:#071b2f;animation:terrain-equation-in .4s ease-out both;overflow-wrap:anywhere}
+.semantic-vector>small{display:block;color:#a9c4d6;font-size:10px;font-weight:600;margin-bottom:3px}
+.semantic-vector code{display:block;color:#a8edee;font-size:10px;line-height:1.6;white-space:normal}
+.vector-stripes{display:flex;gap:4px;margin-top:7px}
+.vector-stripes i{flex:1;height:5px;border-radius:3px}
+.hero .semantic-hint{font-size:12px;color:#e0eaf3;margin:13px 0 4px}
+.semantic-disclaimer{font-size:10px;line-height:1.5;color:#a7c1d4;border-top:1px solid #577c9540;padding-top:8px;margin-top:7px}
+@keyframes terrain-rise{from{transform:scaleY(.12);opacity:.15}to{transform:scaleY(1);opacity:1}}
+@keyframes terrain-equation-in{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1120px){.semantic-hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);padding:38px 27px;gap:22px}.semantic-layout{grid-template-columns:1fr}.semantic-preview{max-width:530px}.semantic-samples{grid-template-columns:repeat(3,minmax(0,1fr))}.semantic-samples .semantic-sample{flex-direction:column;gap:2px}.terrain-plot{max-width:420px}.semantic-hero .hero-visual{min-height:0}}
+@media(max-width:800px){.semantic-hero{grid-template-columns:1fr;padding:34px 22px}.semantic-hero h1{font-size:clamp(39px,7.8vw,63px)}.semantic-preview{width:100%;max-width:600px}.semantic-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.semantic-samples{grid-template-columns:1fr}.semantic-samples .semantic-sample{flex-direction:row;gap:7px}}
+@media(max-width:520px){.semantic-layout{grid-template-columns:1fr;gap:10px}.semantic-hero{padding:25px 15px}.semantic-preview{padding:13px}.semantic-samples{grid-template-columns:1fr}.semantic-samples .semantic-sample{font-size:12px;padding:9px}.semantic-hint{margin-top:11px}.terrain-plot .terrain-target{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.terrain-projection,.terrain-equation,.semantic-vector{animation:none}.terrain-target span{transition:none}}
