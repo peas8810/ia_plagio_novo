@@ -1,4 +1,5 @@
 export const dictionary:Record<string,[string,string]>={
+  "Codificação UTF-8": ["UTF-8 encoding","Codificación UTF-8"],
   "Mapa semântico demonstrativo": ["Illustrative semantic map","Mapa semántico ilustrativo"],
   "MAPA SEMÂNTICO": ["SEMANTIC MAP","MAPA SEMÁNTICO"],
   "Do texto ao espaço vetorial": ["From text to vector space","Del texto al espacio vectorial"],
