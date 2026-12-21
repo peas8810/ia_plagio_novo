@@ -1,4 +1,7 @@
 export const dictionary:Record<string,[string,string]>={
+  "Bases científicas consultadas": ["Scientific sources consulted","Bases científicas consultadas"],
+  "Acesso com uma conta existente": ["Sign in with an existing account","Accede con una cuenta existente"],
+  "Acesso por e-mail": ["Sign in with email","Acceso por correo electrónico"],
   "Entrar com Facebook": ["Sign in with Facebook","Entrar con Facebook"],
   "Entrar com GitHub": ["Sign in with GitHub","Entrar con GitHub"],
   "Entrar com Microsoft": ["Sign in with Microsoft","Entrar con Microsoft"],
