@@ -1,4 +1,5 @@
 import {tokens,describe} from './stats.mjs';
+import {fingerprintComparison} from './fingerprint.mjs';
 // A literal match covers eight consecutive normalized tokens. Near-literal matches
 // require 11/12 identical tokens in order and count only actually matching positions.
 function coverageSpans(hit,exact){const spans=[];let start=0;while(start<hit.length){if(!hit[start]){start++;continue}const kind=exact[start]?'literal':'near_literal';let end=start+1;while(end<hit.length&&hit[end]&&!!exact[end]===!!exact[start])end++;spans.push({position:start+1,end,kind});start=end}return spans}
@@ -21,5 +22,8 @@ export function compare(text,sources){
  }
  const blocks=[];for(let i=0;i<w.length;i+=100){const b=covered.slice(i,i+100),matched=b.reduce((a,c)=>a+c,0);blocks.push({index:i/100+1,words:b.length,matched,percent:100*matched/b.length})}
  const matched=covered.reduce((a,c)=>a+c,0),literalMatched=literal.reduce((a,c)=>a+c,0);
- return {methodology:'5.0-deepscan',sourceResults,limited,words:w.length,matched,literalMatched,nearAdditional:matched-literalMatched,percent:w.length&&sourceResults.some(s=>s.status==='compared')?100*matched/w.length:null,sourcesCompared:sourceResults.filter(s=>s.status==='compared').length,distribution:describe(blocks.map(b=>b.percent)),blocks,evidence:evidence.sort((a,b)=>b.matchedWords-a.matchedWords)};
+ const top=evidence.slice().sort((a,b)=>b.matchedWords-a.matchedWords)[0],source=top&&sources.find(s=>s.doi?top.doi===s.doi:s.title===top.title);
+ const fingerprint=source&&top.matchedWords>=30?fingerprintComparison(text,source.text):null;
+ return {fingerprint,methodology:'5.0-deepscan',sourceResults,limited,words:w.length,matched,literalMatched,nearAdditional:matched-literalMatched,percent:w.length&&sourceResults.some(s=>s.status==='compared')?100*matched/w.length:null,sourcesCompared:sourceResults.filter(s=>s.status==='compared').length,distribution:describe(blocks.map(b=>b.percent)),blocks,evidence:evidence.sort((a,b)=>b.matchedWords-a.matchedWords)};
 }
+
