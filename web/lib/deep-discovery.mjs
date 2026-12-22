@@ -44,8 +44,43 @@ async function xmlFull(w,fetchImpl){if(!w.openAccess||!/^PMC\d+$/.test(w.pmcid||
  const text=textHTML(front+' '+body+' '+back);if(normalize(text).length<150)return null;
  return {text:text.slice(0,MAX_TEXT),scope:text.length>MAX_TEXT?'body_excerpt':'full_text',url:'https://europepmc.org/articles/'+w.pmcid};
 }
-function pdfMeta(html,base){for(const tag of html.match(/<meta\b[^>]{0,1500}>/gi)||[]){if(!/\bname\s*=\s*['"]citation_pdf_url['"]/i.test(tag))continue;const raw=tag.match(/\bcontent\s*=\s*['"]([^'"]+)['"]/i)?.[1];if(raw){try{return publicURL(new URL(raw,base).href)}catch{}}}return null}
+function attr(tag,name){return tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*["\']([^"\']+)["\']','i'))?.[1]?.replace(/&amp;/gi,'&')||''}
+function meta(html,name){for(const tag of html.match(/<meta\b[^>]{0,1500}>/gi)||[])if(attr(tag,'name').toLowerCase()===name)return attr(tag,'content');return ''}
+function pdfMeta(html,base){try{const raw=meta(html,'citation_pdf_url');return raw?publicURL(new URL(raw,base).href):null}catch{return null}}
+function articlePath(url){try{const u=new URL(url),m=u.pathname.match(/^(.*\/article)\/(?:view|download)\/(\d+)(?:\/\d+){0,3}\/?$/);return m?u.origin+m[1].replace(/\/(?:en|pt_BR|es|pt|en_US|es_ES)\/article$/,'/article')+'/'+m[2]:null}catch{return null}}
+function sameArticle(raw,base){try{const url=publicURL(new URL(raw,base).href,UJN);return url&&articlePath(url)===articlePath(base)?url:null}catch{return null}}
+function linksIn(html,base){return (html.match(/<a\b[^>]{0,2000}>[^]*?<\/a>/gi)||[]).flatMap(a=>{const u=sameArticle(attr(a.split('>')[0],'href'),base);return u?[{url:u,label:textHTML(a)}]:[]})}
+function articleLicense(html){return (html.match(/<(?:a|link)\b[^>]{0,1500}>/gi)||[]).some(tag=>attr(tag,'rel').toLowerCase().split(/\s+/).includes('license')&&cc(attr(tag,'href')))}
+async function ujnLanding(w,fetchImpl){
+ const landing=(w.links||[]).map(x=>publicURL(x,UJN)).find(x=>x&&/\/article\/view\/\d+\/?$/.test(new URL(x).pathname));
+ if(landing)return landing;
+ if(!doi(w.doi)||!/^10\.(?:61164|66104)\//.test(w.doi))return null;
+ // Resolve only a known UJN DOI; never follow arbitrary redirects.
+ const r=await fetchImpl(doiURL(w.doi),{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(3500)});
+ const target=r.status>=300&&r.status<400?publicURL(r.headers.get('location')||'',UJN):null;
+ return target&&/\/article\/view\/\d+\/?$/.test(new URL(target).pathname)?target:null;
+}
+async function ujnPDF(w,fetchImpl,parsePDF){
+ if(!parsePDF)return null;
+ const base=await ujnLanding(w,fetchImpl);if(!base)return null;
+ const html=await bounded(base,fetchImpl,{max:700000,ms:5000});
+ if(doi(meta(html,'citation_doi'))!==doi(w.doi)||!(w.licensed||articleLicense(html)))return null;
+ const direct=pdfMeta(html,base),links=linksIn(html,base).filter(x=>/\bpdf\b/i.test(x.label));
+ const candidates=[direct&&sameArticle(direct,base),...links.map(x=>x.url)].filter(Boolean);
+ for(const candidate of [...new Set(candidates)].slice(0,2))try{
+  let url=candidate,bytes=await bounded(url,fetchImpl,{max:MAX_PDF,ms:5000,kind:'bytes'});
+  if(new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-'){
+   const galley=new TextDecoder().decode(bytes),download=linksIn(galley,base).find(x=>/\/article\/download\//.test(x.url)&&/download|baixar/i.test(x.label));
+   if(!download)continue;url=download.url;bytes=await bounded(url,fetchImpl,{max:MAX_PDF,ms:5000,kind:'bytes'});
+  }
+  if(new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')continue;
+  const out=await parsePDF(bytes,MAX_PAGES);if(!out||typeof out.text!=='string'||normalize(out.text).length<150)continue;
+  return {text:out.text.slice(0,MAX_TEXT),scope:out.complete&&out.text.length<=MAX_TEXT?'full_text':'body_excerpt',url};
+ }catch{}
+ return null;
+}
 async function fetchPDF(w,fetchImpl,parsePDF,email){
+ if(parsePDF&&(/^10\.(?:61164|66104)\//.test(w.doi)||(w.links||[]).some(x=>publicURL(x,UJN)&&/\/article\/view\/\d+\/?$/.test(new URL(x).pathname))))try{const full=await ujnPDF(w,fetchImpl,parsePDF);if(full)return full}catch{}
  let links=w.licensed===true?(w.links||[]).filter(x=>publicURL(x)):[];let licensed=w.licensed===true;
  // Unpaywall is DOI-only; no private title/phrase or personal address sent.
  if(doi(w.doi)&&email)try{const oa=await bounded(api('https://api.unpaywall.org/v2/'+encodeURIComponent(w.doi).replace(/%2F/g,'/'),{email}),fetchImpl,{kind:'json',ms:4500,max:350000});if(oa.is_oa){const locations=[oa.best_oa_location,...(Array.isArray(oa.oa_locations)?oa.oa_locations:[])].filter(x=>x&&cc(x.license));for(const l of locations){if(publicURL(l.url_for_pdf))links.unshift(l.url_for_pdf);if(publicURL(l.url_for_landing_page))links.push(l.url_for_landing_page)}licensed=licensed||locations.length>0}}catch{}
@@ -67,7 +102,7 @@ export async function deepDiscovery(identity,{fetchImpl=fetch,parsePDF,unpaywall
  if(h.doi)jobs.push(['DOI direto',async()=>{const d=await bounded('https://api.crossref.org/works/'+encodeURIComponent(h.doi).replace(/%2F/g,'/'),fetchImpl,{kind:'json'});return [crossref(d.message)]}]);
  if(h.title){
   jobs.push(['Título Crossref',async()=>{const d=await bounded(api('https://api.crossref.org/works',{'query.title':h.title,rows:'5',select:'DOI,title,abstract,container-title,issued,link,resource,URL,license'}),fetchImpl,{kind:'json'});return d.message.items.map(crossref)}]);
-  jobs.push(['Acervo UJN (Crossref)',async()=>{const d=await bounded(api('https://api.crossref.org/works',{'query.title':h.title,rows:'5',filter:'prefix:10.61164',select:'DOI,title,abstract,container-title,issued,link,resource,URL,license'}),fetchImpl,{kind:'json'});return d.message.items.map(crossref)}]);
+  jobs.push(['Acervo UJN (Crossref)',async()=>{const d=await bounded(api('https://api.crossref.org/works',{'query.title':h.title,rows:'5',filter:'prefix:'+(h.doi.startsWith('10.66104/')?'10.66104':'10.61164'),select:'DOI,title,abstract,container-title,issued,link,resource,URL,license'}),fetchImpl,{kind:'json'});return d.message.items.map(crossref)}]);
  }
  if(h.title||h.doi||h.phrase)jobs.push(['Europe PMC · identidade',async()=>{const q=h.doi?'DOI:"'+h.doi+'"':h.phrase?'"'+h.phrase.replace(/["\\]/g,'')+'"':'TITLE:"'+h.title.replace(/["\\]/g,'')+'"';const d=await bounded(api('https://www.ebi.ac.uk/europepmc/webservices/rest/search',{query:q,resultType:'core',format:'json',pageSize:'5'}),fetchImpl,{kind:'json'});return d.resultList.result.map(epmc)}]);
  const rs=await Promise.allSettled(jobs.map(x=>x[1]()));const providers=rs.map((r,i)=>({name:jobs[i][0],status:r.status==='fulfilled'?'ok':'unavailable'}));
