@@ -18,7 +18,8 @@
     "pdfjs-dist": "4.10.38",
     "fflate": "0.8.2",
     "pdf-lib": "1.17.1",
-    "@opennextjs/cloudflare": "1.20.15"
+    "@opennextjs/cloudflare": "1.20.15",
+    "unpdf": "1.6.2"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
