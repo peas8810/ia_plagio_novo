@@ -1153,6 +1153,14 @@ export const dictionary:Record<string,[string,string]>={
     " I confirmed receipt of BRL 20.00 for this order in the bank statement.",
     " Confirmé en el extracto el ingreso de BRL 20,00 para este pedido."
   ],
+  "Ao registrar a confirmação, você declara que conferiu no extrato bancário o recebimento deste pedido.": [
+    "By recording the confirmation, you declare that you verified receipt of this order in the bank statement.",
+    "Al registrar la confirmación, declara haber comprobado en el extracto bancario la recepción de este pedido."
+  ],
+  "Confirmar recebimento e registrar": [
+    "Confirm receipt and record",
+    "Confirmar recepción y registrar"
+  ],
   "Registrar confirmação": [
     "Record confirmation",
     "Registrar confirmación"
