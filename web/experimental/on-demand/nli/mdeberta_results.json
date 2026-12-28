@@ -1,0 +1,1594 @@
+{
+  "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "device": "CPU",
+  "pairs": 90,
+  "directions": 180,
+  "load_seconds": 4.254,
+  "inference_seconds": 10.085,
+  "peak_rss_mib": 754.0,
+  "summary": {
+    "exact": {
+      "n": 12,
+      "neutral_relation": 4,
+      "desired_signal": 5,
+      "possible_equivalence": 5,
+      "inconclusive": 3
+    },
+    "paraphrase": {
+      "n": 12,
+      "neutral_relation": 12,
+      "desired_signal": 0
+    },
+    "en": {
+      "n": 12,
+      "possible_equivalence": 11,
+      "desired_signal": 11,
+      "neutral_relation": 1
+    },
+    "es": {
+      "n": 12,
+      "possible_equivalence": 12,
+      "desired_signal": 12
+    },
+    "same_topic": {
+      "n": 12,
+      "neutral_relation": 11,
+      "desired_signal": 11,
+      "false_equivalence_signal": 0,
+      "inconclusive": 1
+    },
+    "unrelated": {
+      "n": 12,
+      "neutral_relation": 12,
+      "desired_signal": 12,
+      "false_equivalence_signal": 0
+    },
+    "contradictions": {
+      "n": 12,
+      "possible_contradiction": 6,
+      "desired_signal": 6,
+      "inconclusive": 4,
+      "possible_equivalence": 2
+    },
+    "asymmetric": {
+      "n": 6,
+      "inconclusive": 6,
+      "desired_signal": 0,
+      "false_equivalence_signal": 0
+    }
+  },
+  "details": [
+    {
+      "id": "water",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.2956788740491744,
+        "neutral": 0.5223942447628439,
+        "contradiction": 0.1819268811879817
+      },
+      "reverse": {
+        "entailment": 0.2956788740491744,
+        "neutral": 0.5223942447628439,
+        "contradiction": 0.1819268811879817
+      }
+    },
+    {
+      "id": "water",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.26983007038591955,
+        "neutral": 0.6841475430534372,
+        "contradiction": 0.0460223865606433
+      },
+      "reverse": {
+        "entailment": 0.1389485796789906,
+        "neutral": 0.7926783131149986,
+        "contradiction": 0.06837310720601082
+      }
+    },
+    {
+      "id": "water",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.8809597061139666,
+        "neutral": 0.11710506067040659,
+        "contradiction": 0.0019352332156268486
+      },
+      "reverse": {
+        "entailment": 0.9714217201012163,
+        "neutral": 0.028080155056606833,
+        "contradiction": 0.0004981248421767294
+      }
+    },
+    {
+      "id": "water",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.976178144754253,
+        "neutral": 0.023533506977410693,
+        "contradiction": 0.0002883482683363546
+      },
+      "reverse": {
+        "entailment": 0.9780081401192726,
+        "neutral": 0.021126350164797667,
+        "contradiction": 0.0008655097159296061
+      }
+    },
+    {
+      "id": "water",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.04364699852524222,
+        "neutral": 0.5745690706070655,
+        "contradiction": 0.38178393086769236
+      },
+      "reverse": {
+        "entailment": 0.005590706250862792,
+        "neutral": 0.9789393092807187,
+        "contradiction": 0.015469984468418541
+      }
+    },
+    {
+      "id": "water",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.007390229429030136,
+        "neutral": 0.9863278864032603,
+        "contradiction": 0.006281884167709538
+      },
+      "reverse": {
+        "entailment": 0.007255422536353636,
+        "neutral": 0.9801975669359839,
+        "contradiction": 0.012547010527662461
+      }
+    },
+    {
+      "id": "education",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.6149440371570563,
+        "neutral": 0.3787797579883893,
+        "contradiction": 0.006276204854554545
+      },
+      "reverse": {
+        "entailment": 0.6149440371570563,
+        "neutral": 0.3787797579883893,
+        "contradiction": 0.006276204854554545
+      }
+    },
+    {
+      "id": "education",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0054398428103560595,
+        "neutral": 0.9916096832163941,
+        "contradiction": 0.0029504739732498907
+      },
+      "reverse": {
+        "entailment": 0.00412556439601091,
+        "neutral": 0.9940413650854008,
+        "contradiction": 0.001833070518588293
+      }
+    },
+    {
+      "id": "education",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9215860567291789,
+        "neutral": 0.07570217118642909,
+        "contradiction": 0.002711772084392084
+      },
+      "reverse": {
+        "entailment": 0.8399728465864413,
+        "neutral": 0.15851542445788264,
+        "contradiction": 0.0015117289556759487
+      }
+    },
+    {
+      "id": "education",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9905861138324282,
+        "neutral": 0.009057477504675275,
+        "contradiction": 0.00035640866289666
+      },
+      "reverse": {
+        "entailment": 0.9825063804510571,
+        "neutral": 0.01719500916530213,
+        "contradiction": 0.00029861038364062316
+      }
+    },
+    {
+      "id": "education",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.010814071870873437,
+        "neutral": 0.9863578251483687,
+        "contradiction": 0.0028281029807579257
+      },
+      "reverse": {
+        "entailment": 0.0010657821906206908,
+        "neutral": 0.9979995820452197,
+        "contradiction": 0.0009346357641595952
+      }
+    },
+    {
+      "id": "education",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.00901597296775643,
+        "neutral": 0.984386612044958,
+        "contradiction": 0.006597414987285517
+      },
+      "reverse": {
+        "entailment": 0.005281829996016088,
+        "neutral": 0.9918051604186011,
+        "contradiction": 0.0029130095853827803
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.7111951114093716,
+        "neutral": 0.2864931968293725,
+        "contradiction": 0.002311691761255744
+      },
+      "reverse": {
+        "entailment": 0.7111951114093716,
+        "neutral": 0.2864931968293725,
+        "contradiction": 0.002311691761255744
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0309534046906992,
+        "neutral": 0.9607329145717375,
+        "contradiction": 0.008313680737563263
+      },
+      "reverse": {
+        "entailment": 0.04395564436788604,
+        "neutral": 0.929129140665601,
+        "contradiction": 0.02691521496651279
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9328158048260842,
+        "neutral": 0.061109785478668764,
+        "contradiction": 0.006074409695247137
+      },
+      "reverse": {
+        "entailment": 0.7081545207587302,
+        "neutral": 0.2706529158720384,
+        "contradiction": 0.02119256336923151
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9826999296341965,
+        "neutral": 0.016433313544469665,
+        "contradiction": 0.0008667568213337125
+      },
+      "reverse": {
+        "entailment": 0.9753771570068945,
+        "neutral": 0.023927786131878213,
+        "contradiction": 0.0006950568612272038
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.006797635714369573,
+        "neutral": 0.9689915550644679,
+        "contradiction": 0.02421080922116242
+      },
+      "reverse": {
+        "entailment": 0.009534777029246948,
+        "neutral": 0.9747175815737166,
+        "contradiction": 0.015747641397036383
+      }
+    },
+    {
+      "id": "solar",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.007857703447323958,
+        "neutral": 0.9893048152149029,
+        "contradiction": 0.0028374813377731864
+      },
+      "reverse": {
+        "entailment": 0.023054405524176032,
+        "neutral": 0.9653736618011566,
+        "contradiction": 0.011571932674667456
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9186451939245902,
+        "neutral": 0.08033526938859421,
+        "contradiction": 0.0010195366868156217
+      },
+      "reverse": {
+        "entailment": 0.9186451939245902,
+        "neutral": 0.08033526938859421,
+        "contradiction": 0.0010195366868156217
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.004543994149061278,
+        "neutral": 0.9929820037832389,
+        "contradiction": 0.0024740020676996817
+      },
+      "reverse": {
+        "entailment": 0.006783730780370072,
+        "neutral": 0.9908307680436986,
+        "contradiction": 0.0023855011759312734
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9548423496424667,
+        "neutral": 0.04285101614302496,
+        "contradiction": 0.0023066342145084792
+      },
+      "reverse": {
+        "entailment": 0.8449732977242405,
+        "neutral": 0.1533172820268134,
+        "contradiction": 0.0017094202489461887
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.964879610502127,
+        "neutral": 0.03472303696968894,
+        "contradiction": 0.0003973525281842309
+      },
+      "reverse": {
+        "entailment": 0.9662777447827862,
+        "neutral": 0.03325493349165009,
+        "contradiction": 0.0004673217255636473
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.02720685116154639,
+        "neutral": 0.8694803180856268,
+        "contradiction": 0.10331283075282685
+      },
+      "reverse": {
+        "entailment": 0.0029464163919246,
+        "neutral": 0.9606994306647965,
+        "contradiction": 0.03635415294327889
+      }
+    },
+    {
+      "id": "soil",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.01141567628976457,
+        "neutral": 0.9432715885965579,
+        "contradiction": 0.04531273511367742
+      },
+      "reverse": {
+        "entailment": 0.01123840066648742,
+        "neutral": 0.949508858064349,
+        "contradiction": 0.03925274126916353
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.30147513033651696,
+        "neutral": 0.6056204497606519,
+        "contradiction": 0.09290441990283127
+      },
+      "reverse": {
+        "entailment": 0.30147513033651696,
+        "neutral": 0.6056204497606519,
+        "contradiction": 0.09290441990283127
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.005281004073341579,
+        "neutral": 0.9921135780776392,
+        "contradiction": 0.0026054178490191597
+      },
+      "reverse": {
+        "entailment": 0.021945998765178415,
+        "neutral": 0.9714037131892634,
+        "contradiction": 0.006650288045558
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.7730905613011324,
+        "neutral": 0.22147477441398553,
+        "contradiction": 0.005434664284882055
+      },
+      "reverse": {
+        "entailment": 0.6345137017540181,
+        "neutral": 0.3624672192545635,
+        "contradiction": 0.0030190789914184045
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9817534969608961,
+        "neutral": 0.017693677356023157,
+        "contradiction": 0.0005528256830807712
+      },
+      "reverse": {
+        "entailment": 0.9727100143119694,
+        "neutral": 0.02666341740989993,
+        "contradiction": 0.0006265682781308166
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.049962187806155495,
+        "neutral": 0.5689435400459341,
+        "contradiction": 0.3810942721479104
+      },
+      "reverse": {
+        "entailment": 0.005686757515610071,
+        "neutral": 0.9882930754971042,
+        "contradiction": 0.006020166987285701
+      }
+    },
+    {
+      "id": "transport",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.003254785087966702,
+        "neutral": 0.9937264990937126,
+        "contradiction": 0.0030187158183206534
+      },
+      "reverse": {
+        "entailment": 0.012833248055574948,
+        "neutral": 0.9809281180191682,
+        "contradiction": 0.006238633925257015
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.306559711774853,
+        "neutral": 0.6626138964765302,
+        "contradiction": 0.030826391748616688
+      },
+      "reverse": {
+        "entailment": 0.306559711774853,
+        "neutral": 0.6626138964765302,
+        "contradiction": 0.030826391748616688
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.04226517663854691,
+        "neutral": 0.9438953503474822,
+        "contradiction": 0.01383947301397084
+      },
+      "reverse": {
+        "entailment": 0.11014264832621476,
+        "neutral": 0.8842969591086033,
+        "contradiction": 0.0055603925651820235
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.13065601900574994,
+        "neutral": 0.8588337493362534,
+        "contradiction": 0.010510231657996721
+      },
+      "reverse": {
+        "entailment": 0.23162060809713356,
+        "neutral": 0.7610406904353219,
+        "contradiction": 0.007338701467544658
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9703139522926711,
+        "neutral": 0.028522922152455957,
+        "contradiction": 0.0011631255548729196
+      },
+      "reverse": {
+        "entailment": 0.9833119949385547,
+        "neutral": 0.01587756492383164,
+        "contradiction": 0.0008104401376135658
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.009422396211741905,
+        "neutral": 0.7135368297127074,
+        "contradiction": 0.27704077407555067
+      },
+      "reverse": {
+        "entailment": 0.004628333755940708,
+        "neutral": 0.9780965230405464,
+        "contradiction": 0.017275143203512873
+      }
+    },
+    {
+      "id": "fermentation",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.00612708359325287,
+        "neutral": 0.9694085129184666,
+        "contradiction": 0.024464403488280568
+      },
+      "reverse": {
+        "entailment": 0.0025928930222192605,
+        "neutral": 0.9851205845595221,
+        "contradiction": 0.012286522418258635
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.16763289839537285,
+        "neutral": 0.6546981629405509,
+        "contradiction": 0.17766893866407618
+      },
+      "reverse": {
+        "entailment": 0.16763289839537285,
+        "neutral": 0.6546981629405509,
+        "contradiction": 0.17766893866407618
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.10457158361992869,
+        "neutral": 0.8884816652147437,
+        "contradiction": 0.00694675116532759
+      },
+      "reverse": {
+        "entailment": 0.024514332580263073,
+        "neutral": 0.9718064786898454,
+        "contradiction": 0.003679188729891688
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9705081053794306,
+        "neutral": 0.028203476651068263,
+        "contradiction": 0.0012884179695013594
+      },
+      "reverse": {
+        "entailment": 0.9725244194034158,
+        "neutral": 0.026868794664995563,
+        "contradiction": 0.0006067859315885257
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.993713483461606,
+        "neutral": 0.0060743085374910105,
+        "contradiction": 0.0002122080009029365
+      },
+      "reverse": {
+        "entailment": 0.9941234004058492,
+        "neutral": 0.0056819417926465875,
+        "contradiction": 0.00019465780150409532
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.006199062343698856,
+        "neutral": 0.04328458818479591,
+        "contradiction": 0.9505163494715052
+      },
+      "reverse": {
+        "entailment": 0.003392689602747639,
+        "neutral": 0.9851467472342632,
+        "contradiction": 0.011460563162989084
+      }
+    },
+    {
+      "id": "ecology",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.00257162984307566,
+        "neutral": 0.9960044290473483,
+        "contradiction": 0.0014239411095760962
+      },
+      "reverse": {
+        "entailment": 0.003142539015624532,
+        "neutral": 0.9901930930952983,
+        "contradiction": 0.0066643678890771175
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.6715814382909038,
+        "neutral": 0.323005858295339,
+        "contradiction": 0.0054127034137572225
+      },
+      "reverse": {
+        "entailment": 0.6715814382909038,
+        "neutral": 0.323005858295339,
+        "contradiction": 0.0054127034137572225
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.05416936654708613,
+        "neutral": 0.8562331179792351,
+        "contradiction": 0.08959751547367885
+      },
+      "reverse": {
+        "entailment": 0.250230887003698,
+        "neutral": 0.7465341139692834,
+        "contradiction": 0.0032349990270185355
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.8809710102696616,
+        "neutral": 0.11716397471052073,
+        "contradiction": 0.0018650150198178139
+      },
+      "reverse": {
+        "entailment": 0.7941301723173017,
+        "neutral": 0.20478258874528038,
+        "contradiction": 0.001087238937417782
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9967234296493563,
+        "neutral": 0.0030795178720517884,
+        "contradiction": 0.00019705247859187958
+      },
+      "reverse": {
+        "entailment": 0.977756153755266,
+        "neutral": 0.021122894178925232,
+        "contradiction": 0.0011209520658087412
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.008476573565599107,
+        "neutral": 0.9809471129579712,
+        "contradiction": 0.010576313476429499
+      },
+      "reverse": {
+        "entailment": 0.0029181587919671855,
+        "neutral": 0.9910734661841671,
+        "contradiction": 0.006008375023865684
+      }
+    },
+    {
+      "id": "battery",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.025492572208843156,
+        "neutral": 0.9566640943852721,
+        "contradiction": 0.017843333405884863
+      },
+      "reverse": {
+        "entailment": 0.007902208238410953,
+        "neutral": 0.9885207103656387,
+        "contradiction": 0.0035770813959503035
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.37234102550310305,
+        "neutral": 0.4772950114687594,
+        "contradiction": 0.15036396302813756
+      },
+      "reverse": {
+        "entailment": 0.37234102550310305,
+        "neutral": 0.4772950114687594,
+        "contradiction": 0.15036396302813756
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.060855027582561665,
+        "neutral": 0.9281443405524723,
+        "contradiction": 0.011000631864966047
+      },
+      "reverse": {
+        "entailment": 0.23504026863138489,
+        "neutral": 0.7386186928707432,
+        "contradiction": 0.026341038497871817
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.923257990910915,
+        "neutral": 0.07373711354190714,
+        "contradiction": 0.0030048955471778374
+      },
+      "reverse": {
+        "entailment": 0.9537566585192535,
+        "neutral": 0.044571432454621376,
+        "contradiction": 0.0016719090261250718
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9739199574051571,
+        "neutral": 0.025068899448837157,
+        "contradiction": 0.001011143146005606
+      },
+      "reverse": {
+        "entailment": 0.9856492576331344,
+        "neutral": 0.013723093115411393,
+        "contradiction": 0.000627649251454351
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.09812856603386157,
+        "neutral": 0.7813662739208423,
+        "contradiction": 0.12050516004529614
+      },
+      "reverse": {
+        "entailment": 0.04767256882174485,
+        "neutral": 0.9175522337831908,
+        "contradiction": 0.034775197395064295
+      }
+    },
+    {
+      "id": "archives",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.006533103070452047,
+        "neutral": 0.9902368612749757,
+        "contradiction": 0.003230035654572198
+      },
+      "reverse": {
+        "entailment": 0.015072591516405954,
+        "neutral": 0.9569463531974838,
+        "contradiction": 0.027981055286110258
+      }
+    },
+    {
+      "id": "business",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.49315375330261757,
+        "neutral": 0.4458857723108584,
+        "contradiction": 0.060960474386523945
+      },
+      "reverse": {
+        "entailment": 0.49315375330261757,
+        "neutral": 0.4458857723108584,
+        "contradiction": 0.060960474386523945
+      }
+    },
+    {
+      "id": "business",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.17855830502404513,
+        "neutral": 0.7930432789092402,
+        "contradiction": 0.028398416066714706
+      },
+      "reverse": {
+        "entailment": 0.03682158945909133,
+        "neutral": 0.949575537994799,
+        "contradiction": 0.01360287254610956
+      }
+    },
+    {
+      "id": "business",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.7470034851572765,
+        "neutral": 0.2427411308603871,
+        "contradiction": 0.010255383982336424
+      },
+      "reverse": {
+        "entailment": 0.6378222283628467,
+        "neutral": 0.35208286656273863,
+        "contradiction": 0.010094905074414516
+      }
+    },
+    {
+      "id": "business",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9372980553109574,
+        "neutral": 0.05766528046446674,
+        "contradiction": 0.0050366642245759695
+      },
+      "reverse": {
+        "entailment": 0.920583364772953,
+        "neutral": 0.06719529228121855,
+        "contradiction": 0.012221342945828509
+      }
+    },
+    {
+      "id": "business",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.058920110397712964,
+        "neutral": 0.9234776126885824,
+        "contradiction": 0.017602276913704747
+      },
+      "reverse": {
+        "entailment": 0.0013010988443893012,
+        "neutral": 0.9965079593300044,
+        "contradiction": 0.002190941825606384
+      }
+    },
+    {
+      "id": "business",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.002006455445560679,
+        "neutral": 0.9712451991759132,
+        "contradiction": 0.026748345378526068
+      },
+      "reverse": {
+        "entailment": 0.014509205362946854,
+        "neutral": 0.9463225559193577,
+        "contradiction": 0.03916823871769558
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.4134963191528509,
+        "neutral": 0.44472960789104826,
+        "contradiction": 0.14177407295610087
+      },
+      "reverse": {
+        "entailment": 0.4134963191528509,
+        "neutral": 0.44472960789104826,
+        "contradiction": 0.14177407295610087
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.07943560573492382,
+        "neutral": 0.915999714494697,
+        "contradiction": 0.00456467977037917
+      },
+      "reverse": {
+        "entailment": 0.009233851691128392,
+        "neutral": 0.9892326822077623,
+        "contradiction": 0.001533466101109342
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.8058365096056778,
+        "neutral": 0.1888551624817841,
+        "contradiction": 0.00530832791253826
+      },
+      "reverse": {
+        "entailment": 0.7071913715239065,
+        "neutral": 0.29138144730896326,
+        "contradiction": 0.0014271811671302868
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.981889400990722,
+        "neutral": 0.01782357049676641,
+        "contradiction": 0.0002870285125116831
+      },
+      "reverse": {
+        "entailment": 0.96357846947296,
+        "neutral": 0.03610595205657493,
+        "contradiction": 0.00031557847046509424
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.018686925379089732,
+        "neutral": 0.971024104989584,
+        "contradiction": 0.010288969631326207
+      },
+      "reverse": {
+        "entailment": 0.0011689709962603026,
+        "neutral": 0.9970580500505177,
+        "contradiction": 0.0017729789532218488
+      }
+    },
+    {
+      "id": "conservation",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.04036526941661635,
+        "neutral": 0.9491237169913032,
+        "contradiction": 0.010511013592080619
+      },
+      "reverse": {
+        "entailment": 0.01933093644946933,
+        "neutral": 0.9701945127927462,
+        "contradiction": 0.010474550757784576
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "exact",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.8353641042110991,
+        "neutral": 0.16347073615978916,
+        "contradiction": 0.0011651596291117206
+      },
+      "reverse": {
+        "entailment": 0.8353641042110991,
+        "neutral": 0.16347073615978916,
+        "contradiction": 0.0011651596291117206
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "paraphrase",
+      "expected": "equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.20859816349578267,
+        "neutral": 0.7883718734921322,
+        "contradiction": 0.0030299630120850783
+      },
+      "reverse": {
+        "entailment": 0.059419947830582354,
+        "neutral": 0.9397692351336961,
+        "contradiction": 0.0008108170357215224
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "en",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9656575138096599,
+        "neutral": 0.032906113221803576,
+        "contradiction": 0.0014363729685366133
+      },
+      "reverse": {
+        "entailment": 0.9240767288640385,
+        "neutral": 0.0735281861345023,
+        "contradiction": 0.0023950850014591396
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "es",
+      "expected": "equivalence",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9923911411071297,
+        "neutral": 0.007021102780093783,
+        "contradiction": 0.0005877561127765348
+      },
+      "reverse": {
+        "entailment": 0.9948095080805015,
+        "neutral": 0.004754462622522129,
+        "contradiction": 0.00043602929697617157
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "same_topic",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.004451998060870004,
+        "neutral": 0.9933445838206612,
+        "contradiction": 0.002203418118468997
+      },
+      "reverse": {
+        "entailment": 0.0010181847942778552,
+        "neutral": 0.9967211122239806,
+        "contradiction": 0.002260702981741645
+      }
+    },
+    {
+      "id": "robotics",
+      "kind": "unrelated",
+      "expected": "non_equivalence",
+      "relation": "neutral_relation",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.008389175392839326,
+        "neutral": 0.9856347252142595,
+        "contradiction": 0.00597609939290109
+      },
+      "reverse": {
+        "entailment": 0.003951879135108923,
+        "neutral": 0.9935769853196584,
+        "contradiction": 0.0024711355452328035
+      }
+    },
+    {
+      "id": "1",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0038362212517965414,
+        "neutral": 0.012539160192731734,
+        "contradiction": 0.9836246185554717
+      },
+      "reverse": {
+        "entailment": 0.0029797606455168363,
+        "neutral": 0.009611819529360938,
+        "contradiction": 0.9874084198251222
+      }
+    },
+    {
+      "id": "2",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.001325970445541926,
+        "neutral": 0.010087619878134361,
+        "contradiction": 0.9885864096763237
+      },
+      "reverse": {
+        "entailment": 0.0008365599245910404,
+        "neutral": 0.0022511967024843216,
+        "contradiction": 0.9969122433729245
+      }
+    },
+    {
+      "id": "3",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.005045646468752893,
+        "neutral": 0.0045701932564879795,
+        "contradiction": 0.9903841602747591
+      },
+      "reverse": {
+        "entailment": 0.00513660135291598,
+        "neutral": 0.007752698619585845,
+        "contradiction": 0.9871107000274982
+      }
+    },
+    {
+      "id": "4",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0006746154959765232,
+        "neutral": 0.010310912884318001,
+        "contradiction": 0.9890144716197055
+      },
+      "reverse": {
+        "entailment": 0.0023584764877410827,
+        "neutral": 0.12299547634151477,
+        "contradiction": 0.8746460471707441
+      }
+    },
+    {
+      "id": "5",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.09766294344354425,
+        "neutral": 0.47581733342006083,
+        "contradiction": 0.426519723136395
+      },
+      "reverse": {
+        "entailment": 0.16215557790590973,
+        "neutral": 0.7668951871215708,
+        "contradiction": 0.07094923497251952
+      }
+    },
+    {
+      "id": "6",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.7064569337091186,
+        "neutral": 0.24443358156881062,
+        "contradiction": 0.04910948472207078
+      },
+      "reverse": {
+        "entailment": 0.9061121343772248,
+        "neutral": 0.07749138978882385,
+        "contradiction": 0.01639647583395134
+      }
+    },
+    {
+      "id": "7",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0038039518704887,
+        "neutral": 0.01195768181514059,
+        "contradiction": 0.9842383663143708
+      },
+      "reverse": {
+        "entailment": 0.0027261525155366935,
+        "neutral": 0.007438237867576448,
+        "contradiction": 0.9898356096168869
+      }
+    },
+    {
+      "id": "8",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.1918346746910512,
+        "neutral": 0.5972896647512977,
+        "contradiction": 0.21087566055765106
+      },
+      "reverse": {
+        "entailment": 0.507171197792262,
+        "neutral": 0.45635301951369733,
+        "contradiction": 0.036475782694040504
+      }
+    },
+    {
+      "id": "9",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_equivalence",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9236675058046908,
+        "neutral": 0.05585317476323334,
+        "contradiction": 0.020479319432075867
+      },
+      "reverse": {
+        "entailment": 0.9144064975733419,
+        "neutral": 0.08412148286624324,
+        "contradiction": 0.0014720195604148564
+      }
+    },
+    {
+      "id": "10",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "possible_contradiction",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.0021422111817923457,
+        "neutral": 0.006522804772667904,
+        "contradiction": 0.9913349840455399
+      },
+      "reverse": {
+        "entailment": 0.00496411472150977,
+        "neutral": 0.013753411290831196,
+        "contradiction": 0.9812824739876589
+      }
+    },
+    {
+      "id": "11",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.07838592941902857,
+        "neutral": 0.8949400005030771,
+        "contradiction": 0.026674070077894234
+      },
+      "reverse": {
+        "entailment": 0.45466444572590986,
+        "neutral": 0.5081762035992522,
+        "contradiction": 0.03715935067483788
+      }
+    },
+    {
+      "id": "12",
+      "kind": "contradictions",
+      "expected": "contradiction",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9560155593254733,
+        "neutral": 0.02689492920737625,
+        "contradiction": 0.017089511467150383
+      },
+      "reverse": {
+        "entailment": 0.09414906663506802,
+        "neutral": 0.04511320551541134,
+        "contradiction": 0.8607377278495206
+      }
+    },
+    {
+      "id": "1",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9253796878559085,
+        "neutral": 0.06447289811917287,
+        "contradiction": 0.010147414024918722
+      },
+      "reverse": {
+        "entailment": 0.002450596851832679,
+        "neutral": 0.9952917779333748,
+        "contradiction": 0.0022576252147924825
+      }
+    },
+    {
+      "id": "2",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9557299257120432,
+        "neutral": 0.0404077745955904,
+        "contradiction": 0.003862299692366476
+      },
+      "reverse": {
+        "entailment": 0.0034185421495485356,
+        "neutral": 0.9950684452098437,
+        "contradiction": 0.0015130126406076928
+      }
+    },
+    {
+      "id": "3",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9358266733068904,
+        "neutral": 0.060779060087704465,
+        "contradiction": 0.003394266605405168
+      },
+      "reverse": {
+        "entailment": 0.004006161225253597,
+        "neutral": 0.9944254973389505,
+        "contradiction": 0.0015683414357960661
+      }
+    },
+    {
+      "id": "4",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.919793696206387,
+        "neutral": 0.07717151296970001,
+        "contradiction": 0.003034790823912913
+      },
+      "reverse": {
+        "entailment": 0.0045128226193427885,
+        "neutral": 0.9918321304409229,
+        "contradiction": 0.003655046939734325
+      }
+    },
+    {
+      "id": "5",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.9383449432599779,
+        "neutral": 0.05900945014918062,
+        "contradiction": 0.002645606590841527
+      },
+      "reverse": {
+        "entailment": 0.0009440637469808022,
+        "neutral": 0.9981165072415094,
+        "contradiction": 0.0009394290115099917
+      }
+    },
+    {
+      "id": "6",
+      "kind": "asymmetric",
+      "expected": "non_equivalence",
+      "relation": "inconclusive",
+      "status": "ok",
+      "forward": {
+        "entailment": 0.8077288652147179,
+        "neutral": 0.18553624716701303,
+        "contradiction": 0.006734887618269013
+      },
+      "reverse": {
+        "entailment": 0.005319157275160751,
+        "neutral": 0.9917335999501516,
+        "contradiction": 0.0029472427746874484
+      }
+    }
+  ],
+  "limitations": "Small authored controls; two-direction argmax agreement with fixed 0.15 score margin, not calibrated. Neutral is not evidence of independence or originality."
+}

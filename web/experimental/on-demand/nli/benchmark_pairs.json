@@ -1,0 +1,24 @@
+{
+ "contradictions":[
+ ["O biochar reteve chumbo em água a pH seis.","O biochar não reteve chumbo em água a pH seis."],
+ ["As sessões semanais melhoraram a compreensão de narrativas.","Weekly sessions did not improve narrative comprehension."],
+ ["A cobertura ventilada reduziu a temperatura dos módulos ao meio-dia.","La cubierta ventilada aumentó la temperatura de los módulos al mediodía."],
+ ["A concentração de nitrogênio mineral permaneceu estável.","A concentração de nitrogênio mineral mudou significativamente."],
+ ["As faixas exclusivas diminuíram o tempo médio de viagem dos ônibus.","Dedicated bus lanes increased the average bus travel time."],
+ ["O pão fermentado por dezoito horas permaneceu com massa final semelhante à fermentação curta.","El pan fermentado durante dieciocho horas tuvo una masa final significativamente diferente del pan de fermentación corta."],
+ ["A diversidade de insetos aquáticos aumentou depois da restauração das margens.","A diversidade de insetos aquáticos diminuiu depois da restauração das margens."],
+ ["A troca do eletrólito reduziu a perda de capacidade após cem ciclos.","The electrolyte replacement increased capacity loss after one hundred cycles."],
+ ["A luz difusa melhorou o reconhecimento de caracteres sem alterar a resolução.","La luz difusa empeoró el reconocimiento de caracteres sin modificar la resolución."],
+ ["As sobras de pão diminuíram depois de ajustar a produção.","As sobras de pão aumentaram depois de ajustar a produção."],
+ ["A embalagem retardou o escurecimento das fatias de maçã.","The packaging accelerated browning of the apple slices."],
+ ["O segundo sensor reduziu as colisões com obstáculos fixos.","El segundo sensor aumentó las colisiones con obstáculos fijos."]
+ ],
+ "asymmetric":[
+ ["O biochar reteve chumbo em água a pH seis após duas horas.","O biochar reteve chumbo em água."],
+ ["A leitura compartilhada semanal melhorou a compreensão de narrativas em uma turma do ensino fundamental.","A leitura compartilhada melhorou a compreensão de narrativas."],
+ ["A cobertura ventilada reduziu a temperatura dos módulos e aumentou a energia elétrica entregue.","The ventilated roof reduced module temperature."],
+ ["A restauração das margens aumentou a diversidade de insetos e não alterou o fluxo sazonal da água.","La restauración de las orillas aumentó la diversidad de insectos."],
+ ["O robô com dois sensores colidiu menos com obstáculos e consumiu mais energia.","O robô com dois sensores colidiu menos com obstáculos."],
+ ["A padaria reduziu sobras de pão sem mudar o volume de clientes.","The bakery reduced bread leftovers."]
+ ]
+}

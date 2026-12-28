@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-28",
+  "mdeberta": {
+    "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "device": "CPU",
+    "pairs": 90,
+    "directions": 180,
+    "load_seconds": 4.254,
+    "inference_seconds": 10.085,
+    "peak_rss_mib": 754.0,
+    "summary": {
+      "exact": {
+        "n": 12,
+        "neutral_relation": 4,
+        "desired_signal": 5,
+        "possible_equivalence": 5,
+        "inconclusive": 3
+      },
+      "paraphrase": {
+        "n": 12,
+        "neutral_relation": 12,
+        "desired_signal": 0
+      },
+      "en": {
+        "n": 12,
+        "possible_equivalence": 11,
+        "desired_signal": 11,
+        "neutral_relation": 1
+      },
+      "es": {
+        "n": 12,
+        "possible_equivalence": 12,
+        "desired_signal": 12
+      },
+      "same_topic": {
+        "n": 12,
+        "neutral_relation": 11,
+        "desired_signal": 11,
+        "false_equivalence_signal": 0,
+        "inconclusive": 1
+      },
+      "unrelated": {
+        "n": 12,
+        "neutral_relation": 12,
+        "desired_signal": 12,
+        "false_equivalence_signal": 0
+      },
+      "contradictions": {
+        "n": 12,
+        "possible_contradiction": 6,
+        "desired_signal": 6,
+        "inconclusive": 4,
+        "possible_equivalence": 2
+      },
+      "asymmetric": {
+        "n": 6,
+        "inconclusive": 6,
+        "desired_signal": 0,
+        "false_equivalence_signal": 0
+      }
+    },
+    "limitations": "Small authored controls; two-direction argmax agreement with fixed 0.15 score margin, not calibrated. Neutral is not evidence of independence or originality."
+  },
+  "minilm": {
+    "model": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "revision": "0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+    "device": "CPU",
+    "pairs": 90,
+    "directions": 180,
+    "load_seconds": 4.494,
+    "inference_seconds": 3.143,
+    "peak_rss_mib": 833.4,
+    "summary": {
+      "exact": {
+        "n": 12,
+        "possible_equivalence": 12,
+        "desired_signal": 12
+      },
+      "paraphrase": {
+        "n": 12,
+        "possible_contradiction": 3,
+        "desired_signal": 1,
+        "inconclusive": 6,
+        "neutral_relation": 2,
+        "possible_equivalence": 1
+      },
+      "en": {
+        "n": 12,
+        "possible_equivalence": 12,
+        "desired_signal": 12
+      },
+      "es": {
+        "n": 12,
+        "possible_equivalence": 11,
+        "desired_signal": 11,
+        "inconclusive": 1
+      },
+      "same_topic": {
+        "n": 12,
+        "possible_contradiction": 2,
+        "desired_signal": 3,
+        "false_equivalence_signal": 0,
+        "neutral_relation": 1,
+        "inconclusive": 9
+      },
+      "unrelated": {
+        "n": 12,
+        "inconclusive": 5,
+        "desired_signal": 6,
+        "false_equivalence_signal": 1,
+        "neutral_relation": 6,
+        "possible_equivalence": 1
+      },
+      "contradictions": {
+        "n": 12,
+        "possible_contradiction": 7,
+        "desired_signal": 7,
+        "possible_equivalence": 2,
+        "inconclusive": 3
+      },
+      "asymmetric": {
+        "n": 6,
+        "inconclusive": 6,
+        "desired_signal": 0,
+        "false_equivalence_signal": 0
+      }
+    },
+    "limitations": "Small authored controls; two-direction argmax agreement with fixed 0.15 score margin, not calibrated. Neutral is not evidence of independence or originality."
+  },
+  "first_sentence_probe": {
+    "summary": {
+      "source": {
+        "inconclusive": 8,
+        "possible_equivalence": 3,
+        "neutral_relation": 1
+      },
+      "paraphrase": {
+        "neutral_relation": 11,
+        "inconclusive": 1
+      },
+      "en": {
+        "possible_equivalence": 9,
+        "inconclusive": 2,
+        "neutral_relation": 1
+      },
+      "es": {
+        "inconclusive": 1,
+        "possible_equivalence": 11
+      },
+      "hard": {
+        "neutral_relation": 12
+      }
+    },
+    "seconds": 7.587265644000013
+  },
+  "real_article_controls": [
+    {
+      "doi": "10.1002/glia.70293",
+      "literal_matched": 101,
+      "words": 101,
+      "relation": "neutral_relation",
+      "local_elapsed_ms": 11792
+    },
+    {
+      "doi": "10.1111/cob.70129",
+      "literal_matched": 101,
+      "words": 101,
+      "relation": "neutral_relation",
+      "local_elapsed_ms": 8236
+    }
+  ],
+  "note": "No NLI verdict and no production release. Both pretrained variants failed Portuguese paraphrase controls. No model selected for production."
+}

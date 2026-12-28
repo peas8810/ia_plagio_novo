@@ -1,0 +1,12 @@
+{
+ "repository":"MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+ "revision":"0a71e92a985b6e1ad1828cf67ce9c459639c1dca",
+ "license":"MIT",
+ "variant":"official ONNX FP32 (experimental alternative)",
+ "labels":["entailment","neutral","contradiction"],
+ "max_tokens":512,
+ "files":[
+  {"source":"onnx/model.onnx","name":"model.onnx","size":428127016,"sha256":"79f8cda2b1230585a95ea0514a6f1bd21c5c986ba0529bb3261213a3e195fa6e"},
+  {"source":"onnx/tokenizer.json","name":"tokenizer.json","size":17082854,"sha256":"b2116c05e7305eea30394284760789681c5b3440dd4cd9a8c77539da68f9e8a6"}
+ ]
+}
