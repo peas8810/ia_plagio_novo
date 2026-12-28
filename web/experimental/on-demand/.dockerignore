@@ -1,0 +1,7 @@
+**
+!private-encoder.py
+!neural/
+!neural/encoder.py
+!neural/model_manifest.json
+!neural/requirements.lock.txt
+!neural/Dockerfile

@@ -19,7 +19,7 @@ function windows(text){
  if(!w.length)return [];
  const width=120, possible=Math.max(0,w.length-width);
  const offsets=[...new Set([0,Math.floor(possible/3),Math.floor(2*possible/3),possible])].slice(0,MAX_VECTOR_WINDOWS);
- return offsets.map(i=>w.slice(i,i+width).join(' ').slice(0,4000));
+ return offsets.map(i=>({startWord:i+1,endWord:Math.min(i+width,w.length),text:w.slice(i,i+width).join(' ').slice(0,4000)}));
 }
 function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 export function lexicalVectors(texts){
@@ -30,14 +30,14 @@ export function lexicalVectors(texts){
   const norm=Math.hypot(...v);return Array.from(v,n=>norm?n/norm:0);
  });
 }
-function normalizedVectors(rows,count){
+function normalizedVectors(rows,count,requireNonZero=false){
  if(!Array.isArray(rows)||rows.length!==count)throw Error('invalid vector count');
  const d=rows[0]?.length;
  if(!Number.isInteger(d)||d<2||d>4096)throw Error('invalid vector dimension');
- return rows.map(r=>{if(!Array.isArray(r)||r.length!==d||!r.every(x=>typeof x==='number'&&Number.isFinite(x)))throw Error('invalid vector');const n=Math.hypot(...r);if(!Number.isFinite(n))throw Error('invalid norm');return r.map(x=>n?x/n:0)});
+ return rows.map(r=>{if(!Array.isArray(r)||r.length!==d||!r.every(x=>typeof x==='number'&&Number.isFinite(x)))throw Error('invalid vector');const n=Math.hypot(...r);if(!Number.isFinite(n)||requireNonZero&&n===0)throw Error('invalid norm');return r.map(x=>n?x/n:0)});
 }
 function cosine(a,b){return a.reduce((sum,x,i)=>sum+x*b[i],0)}
-function maxCos(a,b){let best=-1;for(const x of a)for(const y of b)best=Math.max(best,cosine(x,y));return Math.max(-1,Math.min(1,best))}
+function maxCos(a,b){let best=-Infinity,di=-1,si=-1;for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){const c=cosine(a[i],b[j]);if(c>best){best=c;di=i;si=j}}return {priority:Math.max(-1,Math.min(1,best)),di,si}}
 function cleanWorks(input){
  const map=new Map();
  for(const w of input.slice(0,MAX_WORKS*2)){
@@ -76,18 +76,19 @@ export async function analyzeOnDemand({text,approvedQuery,externalConsent=false}
  const candidates=cleanWorks([...additions,...local.works,...external.works]);
  const comparable=candidates.filter(c=>c.scope!=='metadata'&&tokens(c.text).length>=8);
  const documentWindows=windows(text), groups=comparable.map(c=>windows(c.text));
- const input=[...documentWindows,...groups.flat()];
+ const input=[...documentWindows,...groups.flat()].map(w=>w.text);
  let embedding={method:'lexical_hash_512',neural:false,status:'baseline'};
  let vectors;
  if(input.length&&embedBatch){
-  try{vectors=normalizedVectors(await embedBatch(input),input.length);embedding={method:encoderName,neural:true,status:'configured_encoder'}}catch{embedding={...embedding,status:'encoder_unavailable_fallback'}}
+  try{vectors=normalizedVectors(await embedBatch(input),input.length,true);embedding={method:encoderName,neural:true,status:'configured_encoder',dimensions:vectors[0].length}}catch{embedding={...embedding,status:'encoder_unavailable_fallback'}}
  }
  if(!vectors&&input.length)vectors=normalizedVectors(lexicalVectors(input),input.length);
  const docVectors=(vectors||[]).slice(0,documentWindows.length);let offset=documentWindows.length;
  const grams=eightGramSet(text);
  const ranked=comparable.map((c,i)=>{
   const v=vectors.slice(offset,offset+groups[i].length);offset+=groups[i].length;
-  return {...c,priority:maxCos(docVectors,v),literalSeed:literalSeed(c.text,grams)};
+  const match=maxCos(docVectors,v),d=documentWindows[match.di],src=groups[i][match.si];
+  return {...c,priority:match.priority,literalSeed:literalSeed(c.text,grams),semanticWindow:d&&src?{document:{startWord:d.startWord,endWord:d.endWord},source:{startWord:src.startWord,endWord:src.endWord}}:null};
  }).sort((a,b)=>Number(b.literalSeed)-Number(a.literalSeed)||b.priority-a.priority||a.doi.localeCompare(b.doi));
  // All retrieved texts within the fixed total budget are compared; literal evidence is
  // prioritized in the event of budget exhaustion, never thresholded by vector scores.
@@ -96,5 +97,5 @@ export async function analyzeOnDemand({text,approvedQuery,externalConsent=false}
  const result=compared.length?compare(text,compared.map(c=>({title:c.title,doi:c.doi,url:c.url,text:c.text}))):null;
  const lookup=new Map(compared.map(c=>[c.doi,c]));
  const evidence=(result?.evidence||[]).map(e=>({...e,textScope:lookup.get(e.doi)?.scope,provider:lookup.get(e.doi)?.provider,license:lookup.get(e.doi)?.license,bodyScope:lookup.get(e.doi)?.bodyScope,vectorPriority:lookup.get(e.doi)?.priority}));
- return {method:'on_demand_shadow_v1',embedding,external:external.state,local:local.state,providers:[...local.providers,...external.providers],coverage:{fullTextAttempts:hydrated.length,fullTextRecovered:additions.length,retrieved:candidates.length,metadataOnly:candidates.filter(c=>c.scope==='metadata').length,insufficientText:candidates.length-comparable.length-candidates.filter(c=>c.scope==='metadata').length,comparable:comparable.length,compared:compared.length,fullTexts:compared.filter(c=>c.scope==='full_text').length,excerpts:compared.filter(c=>c.scope==='body_excerpt').length,abstracts:compared.filter(c=>c.scope==='abstract').length,clipped:compared.filter(c=>c.clipped).length,truncatedByBudget:ranked.length-compared.length,candidateLimitReached:local.works.length+external.works.length>MAX_WORKS},candidateRanking:ranked.map(({doi,title,provider,scope,priority,literalSeed})=>({doi,title,provider,textScope:scope,priority,literalSeed})),similarity:result?{...result,evidence}:null,limitations:['Not a plagiarism verdict. Vector priority is not a similarity percentage.','Search coverage depends on accessible source texts and provider availability.','No evidence is not evidence of originality.']};
+ return {method:'on_demand_shadow_v1',embedding,external:external.state,local:local.state,providers:[...local.providers,...external.providers],coverage:{fullTextAttempts:hydrated.length,fullTextRecovered:additions.length,retrieved:candidates.length,metadataOnly:candidates.filter(c=>c.scope==='metadata').length,insufficientText:candidates.length-comparable.length-candidates.filter(c=>c.scope==='metadata').length,comparable:comparable.length,compared:compared.length,fullTexts:compared.filter(c=>c.scope==='full_text').length,excerpts:compared.filter(c=>c.scope==='body_excerpt').length,abstracts:compared.filter(c=>c.scope==='abstract').length,clipped:compared.filter(c=>c.clipped).length,truncatedByBudget:ranked.length-compared.length,candidateLimitReached:local.works.length+external.works.length>MAX_WORKS},candidateRanking:ranked.map(({doi,title,provider,scope,priority,literalSeed})=>({doi,title,provider,textScope:scope,priority,literalSeed})),semanticReview:embedding.neural?ranked.filter(c=>c.semanticWindow).slice(0,10).map(c=>({doi:c.doi,title:c.title,textScope:c.scope,cosine:c.priority,window:c.semanticWindow,classification:'candidate_for_human_review'})):[],similarity:result?{...result,evidence}:null,limitations:['Not a plagiarism verdict. Vector priority is not a similarity percentage.','Search coverage depends on accessible source texts and provider availability.','No evidence is not evidence of originality.','Semantic similarity may be high for unrelated or contradictory statements; sampled windows do not cover all passages.']};
 }
