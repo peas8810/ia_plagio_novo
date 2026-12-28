@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-28",
+  "neural": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "variant": "official ONNX qint8 AVX512 VNNI",
+    "device": "CPU",
+    "dimension": 384,
+    "groups": 12,
+    "retrieval_candidates": 24,
+    "queries": 36,
+    "embeddings": 60,
+    "load_seconds": 4.03,
+    "encode_seconds": 0.609,
+    "texts_per_second": 98.459,
+    "cosine_summary": {
+      "literal": {
+        "n": 12,
+        "mean": 0.997528,
+        "min": 0.996717,
+        "max": 0.998231
+      },
+      "paraphrase": {
+        "n": 12,
+        "mean": 0.91741,
+        "min": 0.902551,
+        "max": 0.937193
+      },
+      "en": {
+        "n": 12,
+        "mean": 0.862153,
+        "min": 0.83388,
+        "max": 0.90861
+      },
+      "es": {
+        "n": 12,
+        "mean": 0.917513,
+        "min": 0.886309,
+        "max": 0.948978
+      },
+      "hard": {
+        "n": 12,
+        "mean": 0.926008,
+        "min": 0.905518,
+        "max": 0.962892
+      },
+      "unrelated": {
+        "n": 12,
+        "mean": 0.888204,
+        "min": 0.870025,
+        "max": 0.905051
+      },
+      "contradictory": {
+        "n": 3,
+        "mean": 0.984305,
+        "min": 0.979894,
+        "max": 0.989436
+      }
+    },
+    "retrieval_top1": {
+      "paraphrase": 10,
+      "en": 10,
+      "es": 11
+    },
+    "retrieval_top3": {
+      "paraphrase": 12,
+      "en": 12,
+      "es": 12
+    },
+    "correct_source_beats_same_topic_negative": {
+      "paraphrase": 10,
+      "en": 10,
+      "es": 11
+    },
+    "details": [
+      {
+        "id": "water",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.936186,
+        "same_topic_negative": 0.915997
+      },
+      {
+        "id": "water",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.90861,
+        "same_topic_negative": 0.852188
+      },
+      {
+        "id": "water",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.948978,
+        "same_topic_negative": 0.89149
+      },
+      {
+        "id": "education",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.902551,
+        "same_topic_negative": 0.881355
+      },
+      {
+        "id": "education",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.856927,
+        "same_topic_negative": 0.844734
+      },
+      {
+        "id": "education",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.92817,
+        "same_topic_negative": 0.907152
+      },
+      {
+        "id": "solar",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.921621,
+        "same_topic_negative": 0.907817
+      },
+      {
+        "id": "solar",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.848544,
+        "same_topic_negative": 0.843515
+      },
+      {
+        "id": "solar",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.895848,
+        "same_topic_negative": 0.894235
+      },
+      {
+        "id": "soil",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.902993,
+        "same_topic_negative": 0.882446
+      },
+      {
+        "id": "soil",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.849308,
+        "same_topic_negative": 0.834148
+      },
+      {
+        "id": "soil",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.895458,
+        "same_topic_negative": 0.87178
+      },
+      {
+        "id": "transport",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.914194,
+        "same_topic_negative": 0.907175
+      },
+      {
+        "id": "transport",
+        "kind": "en",
+        "rank": 2,
+        "positive": 0.83388,
+        "same_topic_negative": 0.837328
+      },
+      {
+        "id": "transport",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.914209,
+        "same_topic_negative": 0.888244
+      },
+      {
+        "id": "fermentation",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.91885,
+        "same_topic_negative": 0.903397
+      },
+      {
+        "id": "fermentation",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.850043,
+        "same_topic_negative": 0.831291
+      },
+      {
+        "id": "fermentation",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.928337,
+        "same_topic_negative": 0.902422
+      },
+      {
+        "id": "ecology",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.905523,
+        "same_topic_negative": 0.889295
+      },
+      {
+        "id": "ecology",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.857035,
+        "same_topic_negative": 0.845875
+      },
+      {
+        "id": "ecology",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.911129,
+        "same_topic_negative": 0.901333
+      },
+      {
+        "id": "battery",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.937193,
+        "same_topic_negative": 0.905691
+      },
+      {
+        "id": "battery",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.878135,
+        "same_topic_negative": 0.856933
+      },
+      {
+        "id": "battery",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.922539,
+        "same_topic_negative": 0.898813
+      },
+      {
+        "id": "archives",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.904824,
+        "same_topic_negative": 0.891043
+      },
+      {
+        "id": "archives",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.870146,
+        "same_topic_negative": 0.828761
+      },
+      {
+        "id": "archives",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.933086,
+        "same_topic_negative": 0.884027
+      },
+      {
+        "id": "business",
+        "kind": "paraphrase",
+        "rank": 1,
+        "positive": 0.930658,
+        "same_topic_negative": 0.928435
+      },
+      {
+        "id": "business",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.876547,
+        "same_topic_negative": 0.852107
+      },
+      {
+        "id": "business",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.929867,
+        "same_topic_negative": 0.897898
+      },
+      {
+        "id": "conservation",
+        "kind": "paraphrase",
+        "rank": 2,
+        "positive": 0.91886,
+        "same_topic_negative": 0.924888
+      },
+      {
+        "id": "conservation",
+        "kind": "en",
+        "rank": 2,
+        "positive": 0.841351,
+        "same_topic_negative": 0.85088
+      },
+      {
+        "id": "conservation",
+        "kind": "es",
+        "rank": 2,
+        "positive": 0.886309,
+        "same_topic_negative": 0.895903
+      },
+      {
+        "id": "robotics",
+        "kind": "paraphrase",
+        "rank": 2,
+        "positive": 0.915465,
+        "same_topic_negative": 0.917201
+      },
+      {
+        "id": "robotics",
+        "kind": "en",
+        "rank": 1,
+        "positive": 0.875313,
+        "same_topic_negative": 0.869956
+      },
+      {
+        "id": "robotics",
+        "kind": "es",
+        "rank": 1,
+        "positive": 0.916227,
+        "same_topic_negative": 0.910075
+      }
+    ],
+    "limitations": "Authored synthetic examples, not a production accuracy estimate. Cosine is not plagiarism probability; contradictory pairs may score high."
+  },
+  "lexical": {
+    "method": "lexical_hash_512",
+    "queries": 36,
+    "candidates": 24,
+    "retrieval_top1": {
+      "paraphrase": 1,
+      "en": 2,
+      "es": 8
+    },
+    "retrieval_top3": {
+      "paraphrase": 2,
+      "en": 3,
+      "es": 12
+    }
+  },
+  "scale": {
+    "windows": 416,
+    "dimensions": 384,
+    "min_words": 79,
+    "max_words": 90,
+    "load_seconds": 3.536,
+    "encode_seconds": 7.052,
+    "peak_rss_mib": 549.1
+  },
+  "node_tests": {
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "environment": "local working snapshot (prior phase tests plus real model integration)"
+  },
+  "licensed_literal_controls": [
+    {
+      "doi": "10.1002/glia.70293",
+      "matched": 101,
+      "words": 101,
+      "top_source_correct": true,
+      "sampled_cosine": 0.8802731282369368
+    },
+    {
+      "doi": "10.1111/cob.70129",
+      "matched": 101,
+      "words": 101,
+      "top_source_correct": true,
+      "sampled_cosine": 0.9102726365499433
+    }
+  ]
+}
