@@ -6,3 +6,5 @@ export function createDiscoveryEngine(options?:{fetchImpl?:typeof fetch;now?:()=
 export function lexicalRelevance(query:string,work:Pick<Work,'title'|'abstract'>):number;
 
 
+export function rerankRelevance(query:string,work:Pick<Work,'title'|'abstract'>,idf?:Map<string,number>):number;
+export function rankCandidates<T extends {score:number;work:Pick<Work,'title'|'abstract'>}>(query:string,corpus:T[]):Array<T & {rank:number}>;

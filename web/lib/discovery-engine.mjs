@@ -61,21 +61,40 @@ async function lookup(name,query,limit,fetchJson){
 }
 // Sparse lexical vectors: normalized term frequency, no learned semantic embedding.
 function terms(text){return String(text).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]}
-export function lexicalRelevance(query,work){
- const q=[...new Set(terms(query))];if(!q.length)return 0;
- const title=new Set(terms(work.title)),body=new Set(terms(work.abstract));
- // Weighted binary vectors over the query vocabulary. Cosine with coverage penalty.
- let dot=0,norm=0;for(const t of q){const v=(title.has(t)?2:0)+(body.has(t)?1:0);dot+=v;norm+=v*v}
+// Tokenize each candidate once, then retain only compact query-specific features.
+function queryFeatures(q,work,includePairs=true){
+ const title=terms(work.title),body=terms(work.abstract),t=new Set(title),b=new Set(body);
+ const flags=q.map(x=>(t.has(x)?2:0)|(b.has(x)?1:0));
+ if(!includePairs)return {flags,pairs:0};
+ const wanted=new Set(q.slice(0,-1).map((x,i)=>x+' '+q[i+1])),found=new Set();
+ // Include the terminal pair as in v31 to keep scores bit-for-bit compatible.
+ for(const seq of [title,body])for(let i=0;i<seq.length;i++){
+  const pair=seq[i]+' '+seq[i+1];if(wanted.has(pair))found.add(pair);
+ }
+ return {flags,pairs:found.size};
+}
+function lexicalScore(q,flags){
+ if(!q.length)return 0;
+ let dot=0,norm=0;for(const v of flags){dot+=v;norm+=v*v}
  return norm?dot*dot/(q.length*norm):0;
 }
-export function rerankRelevance(query,work,idf=new Map()){
- const q=[...new Set(terms(query))];if(!q.length)return 0;
- const title=terms(work.title),body=terms(work.abstract),t=new Set(title),b=new Set(body);
- const weight=x=>idf.get(x)||1;let sum=0,matched=0;
- for(const x of q){const w=weight(x);sum+=w;matched+=w*(t.has(x)?1:b.has(x)?0.65:0)}
- const adjacent=new Set([...title.map((x,i)=>x+' '+title[i+1]),...body.map((x,i)=>x+' '+body[i+1])]);
- const pairs=q.slice(0,-1).filter((x,i)=>adjacent.has(x+' '+q[i+1])).length;
+function rerankScore(q,{flags,pairs},idf){
+ if(!q.length)return 0;
+ let sum=0,matched=0;for(let i=0;i<q.length;i++){const w=idf.get(q[i])||1;sum+=w;matched+=w*(flags[i]&2?1:flags[i]&1?0.65:0)}
  return Math.min(1,0.8*matched/sum+0.2*pairs/Math.max(1,q.length-1));
+}
+export function lexicalRelevance(query,work){
+ const q=[...new Set(terms(query))];return lexicalScore(q,queryFeatures(q,work,false).flags);
+}
+export function rerankRelevance(query,work,idf=new Map()){
+ const q=[...new Set(terms(query))];return rerankScore(q,queryFeatures(q,work),idf);
+}
+// Same score, tie-breaker and public result shape; no learned embeddings implied.
+export function rankCandidates(query,corpus){
+ const q=[...new Set(terms(query))],df=Array(q.length).fill(0);
+ const features=corpus.map(v=>{const f=queryFeatures(q,v.work);f.flags.forEach((flag,i)=>{if(flag)df[i]++});return f});
+ const idf=new Map(q.map((x,i)=>[x,1+Math.log((corpus.length+1)/(df[i]+1))]));
+ return corpus.map((v,i)=>({...v,rank:v.score+0.008*lexicalScore(q,features[i].flags)+0.012*rerankScore(q,features[i],idf)}));
 }
 async function enrich(w,fetchImpl){
  const res=await fetchImpl('https://www.ebi.ac.uk/europepmc/webservices/rest/'+w.pmcid+'/fullTextXML',{signal:AbortSignal.timeout(6500),cache:'no-store'});
@@ -121,9 +140,7 @@ export function createDiscoveryEngine({fetchImpl=fetch,now=()=>Date.now()}={}){
     if(w.openAccess&&w.pmcid){best.openAccess=true;best.pmcid=w.pmcid}
    });
   });
-  const corpus=[...merged.values()],idf=new Map();
-  for(const q of new Set(terms(primary))){let df=0;for(const v of corpus)if(new Set(terms(v.work.title+' '+v.work.abstract)).has(q))df++;idf.set(q,1+Math.log((corpus.length+1)/(df+1)))}
-  const ranked=corpus.map(v=>({...v,rank:v.score+0.008*lexicalRelevance(primary,v.work)+0.012*rerankRelevance(primary,v.work,idf)}));
+  const ranked=rankCandidates(primary,[...merged.values()]);
   const works=ranked.sort((a,b)=>b.rank-a.rank||Number(!!b.work.abstract)-Number(!!a.work.abstract)).slice(0,MAX_RESULTS).map(v=>({...v.work,provider:[...v.providers].join(' + ')}));
   await Promise.allSettled(works.filter(w=>w.openAccess&&w.pmcid).slice(0,3).map(w=>enrich(w,fetchImpl)));
   return {works:works.map(w=>({...w,textScope:w.textScope||(w.abstract?'abstract':'metadata')})),providers:[...status].map(([name,status])=>({name,status})),scope:'metadata_abstracts_and_available_open_access_excerpts'};
