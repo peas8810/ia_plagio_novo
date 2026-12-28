@@ -1,0 +1,33 @@
+import { PGlite } from '@electric-sql/pglite';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const db=new PGlite(); const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+await db.exec("create role anon; create role authenticated; create role service_role bypassrls; create table public.reports(id int); insert into public.reports values(1);");
+await db.exec(fs.readFileSync(new URL('../database/migrations/20261228011604_plagia_corpus_phase2.sql',import.meta.url),'utf8'));
+const body='Pesquisa de integridade científica e identificação de similaridade documental. '.repeat(20).trim();
+const record={doi:'10.1234/test',title:'Teste',journal:'Revista',authors:['Autora'],year:2025,language:'pt',provider:'UJN/OJS',source_url:'https://example.org/1',fulltext_url:'https://example.org/1.pdf',license:'https://creativecommons.org/licenses/by/4.0/',license_evidence:'synthetic',raw_sha256:hash(body),content_sha256:hash(body),scope:'pdf_text',text:body,chunks:[{ordinal:0,start_char:0,end_char:[...body].length,text:body,sha256:hash(body)}]};
+const ingest=async r=>(await db.query('select plagia_corpus.ingest_document($1::jsonb) as result',[JSON.stringify(r)])).rows[0].result;
+let tests=0;const check=async(name,fn)=>{await fn();tests++;console.log('PASS',name)};
+await check('schema and legacy unchanged',async()=>assert.equal((await db.query('select count(*)::int as n from public.reports')).rows[0].n,1));
+await check('insert',async()=>assert.equal(await ingest(record),'indexed'));
+await check('idempotent',async()=>assert.equal(await ingest(record),'already_indexed'));
+await check('DOI alias content dedup',async()=>{await ingest({...record,doi:'10.1234/alias'});assert.equal((await db.query('select count(*)::int n from plagia_corpus.contents')).rows[0].n,1)});
+await check('modified DOI blocked',async()=>{let text=body+' outro';await assert.rejects(ingest({...record,text,content_sha256:hash(text)}),/doi_changed_review_required/)});
+await check('restricted license blocked',async()=>await assert.rejects(ingest({...record,doi:'10.1234/restricted',license:'https://creativecommons.org/licenses/by-nc/4.0/'})));
+await check('bad offset blocked',async()=>await assert.rejects(ingest({...record,doi:'10.1234/bad',chunks:[{...record.chunks[0],start_char:1}]}),/invalid_chunk/));
+await check('atomic failure',async()=>assert.equal((await db.query('select count(*)::int n from plagia_corpus.documents')).rows[0].n,2));
+for (const role of ['anon','authenticated']) await check(role+' denied',async()=>{await db.exec('set role '+role);try{await assert.rejects(db.query('select * from plagia_corpus.contents'));await assert.rejects(db.query("select * from plagia_corpus.search_chunks('pesquisa',1)"));}finally{await db.exec('reset role')}});
+await check('service read only + lexical result',async()=>{await db.exec('set role service_role');try{assert.equal((await db.query("select * from plagia_corpus.search_chunks('integridade científica',5)")).rows.length,1);await assert.rejects(ingest(record));assert.equal((await db.query("select * from plagia_corpus.search_chunks('integridade',51)")).rows.length,0)}finally{await db.exec('reset role')}});
+if(process.argv[2]){const rows=fs.readFileSync(process.argv[2],'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);for(const r of rows){await ingest(r);assert.equal(await ingest(r),'already_indexed')}console.log('REAL',rows.length,'documents',rows.reduce((n,r)=>n+r.chunks.length,0),'chunks');}
+await check('catalog separate and private',async()=>{await db.exec("insert into plagia_corpus.catalog(doi,title,journal,authors,source_url,license_url,license_evidence,abstracts,oai_record_id,datestamp) values('10.1234/catalog','Example','Journal','[\"Author\"]','https://example.org','https://creativecommons.org/licenses/by/4.0/','OAI rights','[\"Abstract\"]','oai:test','2025-01-01')");await db.exec('set role anon');try{await assert.rejects(db.query('select * from plagia_corpus.catalog'))}finally{await db.exec('reset role')}});
+await check('legacy PMC seed actual SQL',async()=>{
+ await db.exec('create schema ieia_research; create table ieia_research.historical_samples (doi text,pmcid text,language text,publication_year int,title text,attribution jsonb,license_url text,license_statement text,source_url text,body_text text,body_sha256 text)');
+ let b='Pesquisa em ciência e saúde internacional 😀. '.repeat(90).trim();
+ await db.query('insert into ieia_research.historical_samples values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11)',['10.1234/pmc','PMC123','pt',2025,'Example',JSON.stringify([{given:'A',family:'B'}]),record.license,record.license,'https://pmc.ncbi.nlm.nih.gov/article',b,hash(b)]);
+ const sql=fs.readFileSync(new URL('./seed_historical.sql',import.meta.url),'utf8');
+ const result=await db.query(sql);assert.equal(result.rows[0].result,'indexed');
+ assert.equal((await db.query(sql)).rows[0].result,'already_indexed');
+ assert.equal((await db.query('select count(*)::int n from ieia_research.historical_samples')).rows[0].n,1);
+});
+console.log('PASS',tests,'checks');await db.close();
