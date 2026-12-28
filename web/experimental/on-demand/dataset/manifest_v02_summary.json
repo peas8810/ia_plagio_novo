@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "created": "2026-12-28",
+  "policy": "candidate_dataset_not_training_ready",
+  "journal_articles": 152,
+  "journal_families": 152,
+  "published_abstracts": 420,
+  "synthetic_groups": 156,
+  "source_records": 2191,
+  "pairs": 3000,
+  "pairs_by_label": {
+    "verbatim": 420,
+    "parallel_abstract_candidate": 400,
+    "paraphrase_candidate": 311,
+    "different_source_candidate": 651,
+    "translation_candidate": 312,
+    "contradiction_candidate": 300,
+    "same_topic_candidate": 156,
+    "partial_entailment_candidate": 231,
+    "independent_candidate": 144,
+    "intra_abstract_candidate": 75
+  },
+  "pairs_by_split": {
+    "train": 2070,
+    "validation": 716,
+    "holdout": 214
+  },
+  "articles_by_journal": {
+    "REMUNOM": 99,
+    "RJNM": 28,
+    "RSV": 10,
+    "JIRRS": 15
+  },
+  "published_abstracts_by_language": {
+    "pt": 137,
+    "en": 151,
+    "es": 132
+  },
+  "source_families_by_split": {
+    "train": 116,
+    "validation": 29,
+    "holdout": 25
+  },
+  "checks": {
+    "family_cross_split": 0,
+    "exact_content_cross_split": 0,
+    "duplicate_pairs": 0,
+    "unlicensed_sources": 0,
+    "approved_pairs": 0
+  },
+  "base_version": "0.1.0",
+  "added_pairs": 1446,
+  "new_pairs_by_method": {
+    "templated_fictional_semantic_candidate": 1296,
+    "licensed_excerpt_vs_full_abstract": 75,
+    "licensed_distinct_sentences_same_abstract": 75
+  },
+  "new_pairs_by_label": {
+    "paraphrase_candidate": 288,
+    "translation_candidate": 288,
+    "contradiction_candidate": 288,
+    "partial_entailment_candidate": 219,
+    "same_topic_candidate": 144,
+    "independent_candidate": 144,
+    "intra_abstract_candidate": 75
+  },
+  "new_pairs_by_split": {
+    "train": 989,
+    "validation": 457
+  },
+  "template_families": {
+    "increase": "train",
+    "null": "train",
+    "ranking": "train",
+    "condition": "train",
+    "correlation": "validation",
+    "scope": "validation"
+  },
+  "holdout_preserved": true,
+  "limitations": [
+    "Template-generated scenarios are correlated, not independent scientific evidence.",
+    "Proposed labels are not human ground truth.",
+    "Cross-language semantic duplicates not fully ruled out.",
+    "No new external articles or approved labels."
+  ]
+}
