@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "created": "2026-12-28",
+  "policy": "candidate_dataset_not_training_ready",
+  "journal_articles": 152,
+  "journal_families": 152,
+  "published_abstracts": 420,
+  "synthetic_groups": 12,
+  "source_records": 526,
+  "pairs": 1554,
+  "pairs_by_label": {
+    "verbatim": 420,
+    "parallel_abstract_candidate": 400,
+    "paraphrase_candidate": 23,
+    "different_source_candidate": 651,
+    "translation_candidate": 24,
+    "contradiction_candidate": 12,
+    "same_topic_candidate": 12,
+    "partial_entailment_candidate": 12
+  },
+  "pairs_by_split": {
+    "train": 1081,
+    "validation": 259,
+    "holdout": 214
+  },
+  "articles_by_journal": {
+    "REMUNOM": 99,
+    "RJNM": 28,
+    "RSV": 10,
+    "JIRRS": 15
+  },
+  "published_abstracts_by_language": {
+    "pt": 137,
+    "en": 151,
+    "es": 132
+  },
+  "source_families_by_split": {
+    "train": 112,
+    "validation": 27,
+    "holdout": 25
+  },
+  "checks": {
+    "family_cross_split": 0,
+    "exact_content_cross_split": 0,
+    "duplicate_pairs": 0,
+    "unlicensed_sources": 0,
+    "approved_pairs": 0
+  }
+}
