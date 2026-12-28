@@ -3,6 +3,7 @@
 import {researchQuery} from '../../lib/research-query.mjs';
 import {compare} from '../../lib/similarity.mjs';
 import {tokens} from '../../lib/stats.mjs';
+import {reviewCandidates} from './nli/review.mjs';
 const MAX_TEXT=100000, MAX_WORKS=180, MAX_SOURCE=100000, MAX_TOTAL=2000000, DIM=512, MAX_VECTOR_WINDOWS=4;
 const scopeOrder={metadata:0,abstract:1,body_excerpt:2,full_text:3};
 const validScope=x=>Object.hasOwn(scopeOrder,x)?x:'metadata';
@@ -63,7 +64,7 @@ async function safeSearch(fn,q){
  if(typeof fn!=='function')return {works:[],providers:[],state:'not_configured'};
  try{const r=await fn(q);if(!Array.isArray(r?.works))throw Error('invalid result');const providers=Array.isArray(r.providers)?r.providers.map(x=>({name:String(x.name||'').slice(0,100),status:String(x.status||'unknown').slice(0,24)})):[];return {works:r.works,providers,state:providers.length&&providers.every(p=>p.status!=='ok')?'unavailable':'completed'}}catch{return {works:[],providers:[],state:'unavailable'}}
 }
-export async function analyzeOnDemand({text,approvedQuery,externalConsent=false},{discover,localSearch,hydrateWork,embedBatch,encoderName='configured private encoder'}={}){
+export async function analyzeOnDemand({text,approvedQuery,externalConsent=false},{discover,localSearch,hydrateWork,embedBatch,nliBatch,encoderName='configured private encoder'}={}){
  if(typeof text!=='string'||text.length<30||text.length>MAX_TEXT)throw Error('invalid document');
  // Terms sent to external discovery must be exactly the explicitly approved query.
  const query=externalConsent===true?approvedTerms(approvedQuery):null;
@@ -88,14 +89,15 @@ export async function analyzeOnDemand({text,approvedQuery,externalConsent=false}
  const ranked=comparable.map((c,i)=>{
   const v=vectors.slice(offset,offset+groups[i].length);offset+=groups[i].length;
   const match=maxCos(docVectors,v),d=documentWindows[match.di],src=groups[i][match.si];
-  return {...c,priority:match.priority,literalSeed:literalSeed(c.text,grams),semanticWindow:d&&src?{document:{startWord:d.startWord,endWord:d.endWord},source:{startWord:src.startWord,endWord:src.endWord}}:null};
+  return {...c,priority:match.priority,literalSeed:literalSeed(c.text,grams),nliPair:d&&src?[d.text,src.text]:null,semanticWindow:d&&src?{document:{startWord:d.startWord,endWord:d.endWord},source:{startWord:src.startWord,endWord:src.endWord}}:null};
  }).sort((a,b)=>Number(b.literalSeed)-Number(a.literalSeed)||b.priority-a.priority||a.doi.localeCompare(b.doi));
  // All retrieved texts within the fixed total budget are compared; literal evidence is
  // prioritized in the event of budget exhaustion, never thresholded by vector scores.
  const compared=[];let budget=MAX_TOTAL;
  for(const c of ranked){if(c.text.length>budget)continue;compared.push(c);budget-=c.text.length}
  const result=compared.length?compare(text,compared.map(c=>({title:c.title,doi:c.doi,url:c.url,text:c.text}))):null;
+ const nliReview=await reviewCandidates(ranked,nliBatch,embedding.neural);
  const lookup=new Map(compared.map(c=>[c.doi,c]));
  const evidence=(result?.evidence||[]).map(e=>({...e,textScope:lookup.get(e.doi)?.scope,provider:lookup.get(e.doi)?.provider,license:lookup.get(e.doi)?.license,bodyScope:lookup.get(e.doi)?.bodyScope,vectorPriority:lookup.get(e.doi)?.priority}));
- return {method:'on_demand_shadow_v1',embedding,external:external.state,local:local.state,providers:[...local.providers,...external.providers],coverage:{fullTextAttempts:hydrated.length,fullTextRecovered:additions.length,retrieved:candidates.length,metadataOnly:candidates.filter(c=>c.scope==='metadata').length,insufficientText:candidates.length-comparable.length-candidates.filter(c=>c.scope==='metadata').length,comparable:comparable.length,compared:compared.length,fullTexts:compared.filter(c=>c.scope==='full_text').length,excerpts:compared.filter(c=>c.scope==='body_excerpt').length,abstracts:compared.filter(c=>c.scope==='abstract').length,clipped:compared.filter(c=>c.clipped).length,truncatedByBudget:ranked.length-compared.length,candidateLimitReached:local.works.length+external.works.length>MAX_WORKS},candidateRanking:ranked.map(({doi,title,provider,scope,priority,literalSeed})=>({doi,title,provider,textScope:scope,priority,literalSeed})),semanticReview:embedding.neural?ranked.filter(c=>c.semanticWindow).slice(0,10).map(c=>({doi:c.doi,title:c.title,textScope:c.scope,cosine:c.priority,window:c.semanticWindow,classification:'candidate_for_human_review'})):[],similarity:result?{...result,evidence}:null,limitations:['Not a plagiarism verdict. Vector priority is not a similarity percentage.','Search coverage depends on accessible source texts and provider availability.','No evidence is not evidence of originality.','Semantic similarity may be high for unrelated or contradictory statements; sampled windows do not cover all passages.']};
+ return {method:'on_demand_shadow_v1',embedding,external:external.state,local:local.state,providers:[...local.providers,...external.providers],coverage:{fullTextAttempts:hydrated.length,fullTextRecovered:additions.length,retrieved:candidates.length,metadataOnly:candidates.filter(c=>c.scope==='metadata').length,insufficientText:candidates.length-comparable.length-candidates.filter(c=>c.scope==='metadata').length,comparable:comparable.length,compared:compared.length,fullTexts:compared.filter(c=>c.scope==='full_text').length,excerpts:compared.filter(c=>c.scope==='body_excerpt').length,abstracts:compared.filter(c=>c.scope==='abstract').length,clipped:compared.filter(c=>c.clipped).length,truncatedByBudget:ranked.length-compared.length,candidateLimitReached:local.works.length+external.works.length>MAX_WORKS},candidateRanking:ranked.map(({doi,title,provider,scope,priority,literalSeed})=>({doi,title,provider,textScope:scope,priority,literalSeed})),semanticReview:embedding.neural?ranked.filter(c=>c.semanticWindow).slice(0,10).map(c=>({doi:c.doi,title:c.title,textScope:c.scope,cosine:c.priority,window:c.semanticWindow,classification:'candidate_for_human_review'})):[],nliReview,similarity:result?{...result,evidence}:null,limitations:['Not a plagiarism verdict. Vector priority is not a similarity percentage.','Search coverage depends on accessible source texts and provider availability.','No evidence is not evidence of originality.','Semantic similarity may be high for unrelated or contradictory statements; sampled windows do not cover all passages.','NLI relations are uncalibrated review signals, not evidence of plagiarism or factual correctness.']};
 }

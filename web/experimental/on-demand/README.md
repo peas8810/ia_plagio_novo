@@ -26,3 +26,6 @@ From web:
 Before a real rollout, benchmark against labeled literal, paraphrase, translation, bibliography/citation, and independent topic matches; evaluate fulltext availability, recall@k/precision, false positives, latency and cost, consent and data retention. Run preview/report in coordinated shadow mode: existing Next web and Supabase paid report calculate independently, so do not change one alone. No merge/deploy until staging and paid-report flow tests pass. 
 
 Live body retrieval follow-up: both bounded adapter attempts returned unavailable; a separate HTTP 200 diagnostic on PMC13842612 successfully parsed the real JATS body and verified its DOI/CC BY 4.0 license. This establishes parser behavior, not reliable live retrieval. Provider timeouts must remain visible; do not turn missing full text into a false originality claim.
+
+## Phase 4 — second network
+An optional offline bidirectional cross-encoder now runs after successful E5 inference, bounded to eight candidate window pairs. See [nli/README.md](nli/README.md). Real model tests exposed major Portuguese-paraphrase and contradiction errors. NLI is an experimental review aid, not a plagiarism decision; it never modifies literal match coverage. Both production routes remain untouched.
