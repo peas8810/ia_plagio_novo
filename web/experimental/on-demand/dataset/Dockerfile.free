@@ -1,0 +1,8 @@
+# Optional local CPU-only container. No API credentials required.
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-free.txt .
+RUN pip install --no-cache-dir -r requirements-free.txt
+COPY free_review.py review.py build.py ./
+ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONUNBUFFERED=1
+ENTRYPOINT ["python","free_review.py"]
