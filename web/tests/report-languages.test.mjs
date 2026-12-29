@@ -34,3 +34,19 @@ for(const [lang,low,moderate,high] of [['pt','Baixos indícios de plágio','Ind�
  f.metrics.comparison.percent=15;f.metrics.comparison.matched=15;content=extract(await PDFDocument.load(await reportPDF(f,lang)));
  assert.ok(content.includes(moderate));assert.ok(/15[.,]00% - /.test(content));
 });
+
+test('reference mean includes verified zeroes but excludes unavailable sources, and stays distinct from overall coverage',()=>{
+ const {referenceScreening}=load('report-screening');
+ const sourceResults=[{title:'One',doi:'one',status:'compared',percent:0,matchedWords:0},{title:'Two',doi:'two',status:'compared',percent:20,matchedWords:20},{title:'Three',doi:'three',status:'insufficient_text',percent:0}];
+ const c={words:100,percent:20,sourcesCompared:2,sourceResults};
+ const b=[{title:'One',doi:'one',compared:true},{title:'Two',doi:'two',compared:true},{title:'Three',doi:'three',compared:false},{title:'Four',doi:'four',compared:false}];
+ const r=referenceScreening(c,b,[]);assert.equal(r.compared,2);assert.equal(r.unavailable,2);assert.equal(r.average,10);assert.equal(r.rows[2].percent,null);assert.equal(r.rows[3].percent,null);
+ assert.equal(referenceScreening({...c,sourcesCompared:3},b,[]).average,null);
+ assert.equal(referenceScreening({words:100,sourcesCompared:2},b,[{title:'Two',doi:'two',matchedWords:20}]).average,null);
+});
+test('PDF demo shows each reference, mean, coverage and no official verification',async()=>{
+ const f=structuredClone(fixture);f.metrics.comparison.sourcesCompared=2;f.metrics.comparison.percent=20;f.metrics.comparison.sourceResults=[{title:'First reference',doi:'first',status:'compared',percent:0},{title:'Second reference',doi:'second',status:'compared',percent:20},{title:'Insufficient text',status:'insufficient_text',percent:null}];f.metrics.bibliography=[];f.evidence=[];const prior=qrLinks.length;
+ const content=extract(await PDFDocument.load(await reportPDF(f,'pt',{demonstration:true})));
+ for(const x of ['First reference','Second reference','Insufficient text','Média final das referências: 10,00%','Cobertura global sem duplicidade: 20,00%','DEMONSTRATIVO - SEM VALIDADE DOCUMENTAL','Código de validação: não emitido'])assert.ok(content.includes(x),x);
+ assert.equal(qrLinks.length,prior);
+});
