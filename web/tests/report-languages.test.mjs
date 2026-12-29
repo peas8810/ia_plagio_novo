@@ -9,3 +9,28 @@ for(const [lang,title,verify] of [['pt','Relatório técnico de integridade text
 test('unsupported report languages default to Portuguese',()=>{assert.equal(language('fr'),'pt');assert.equal(language(null),'pt');assert.equal(language('en'),'en');assert.equal(language('es'),'es')});
 
 for(const lang of ['pt','en','es'])test('DeepScan v5 PDF '+lang+' includes all six ranges, source locations, web status and verification',async()=>{const f=structuredClone(fixture);f.methodology_version='5.0-deepscan';f.metrics.comparison.limited=true;f.metrics.bibliography.push({title:'Extracted web source',journal:'example.org',provider:'Tavily Web',url:'https://example.org/article',compared:true,textScope:'web_extracted',doi:'WEB:https://example.org/article'});f.metrics.bibliography.push({title:'Unavailable web source',journal:'example.org',provider:'Tavily Web',url:'https://example.org/missing',compared:false,textScope:'web_extracted',downloadStatus:'no_text'});f.evidence[0]={...f.evidence[0],commonWords:30,longestRun:24,grouping:'high',omittedRanges:1,nearLimited:true,ranges:Array.from({length:6},(_,i)=>({position:i*10+1,end:i*10+8,sourcePosition:i*10+101,sourceEnd:i*10+108,document:'deep evidence '+String(i+1),source:'source evidence '+String(i+1),kind:'literal',truncated:false}))};const pdf=await PDFDocument.load(await reportPDF(f,lang));const content=extract(pdf);assert.ok(content.includes('deep evidence 6'));assert.ok(content.includes('[151-158]'));assert.ok(content.includes('Unavailable web source'));assert.ok(content.includes(code));assert.ok(content.includes('5.0-deepscan'));assert.ok(qrLinks.some(url=>url.endsWith('codigo='+code+'&lang='+lang)));});
+
+const {similarityScreen,writingRegularity}=load('report-screening');
+test('screening bands, thresholds and abstention',()=>{
+ const c={words:100,sourcesCompared:1};
+ for(const [p,band] of [[0,'low'],[9.99,'low'],[10,'moderate'],[24.99,'moderate'],[25,'high'],[49.99,'high'],[50,'very_high'],[99.99,'very_high'],[100,'total']]){const s=similarityScreen({...c,percent:p},'pt');assert.equal(s.band,band);assert.equal(s.showPercent,p>=10)}
+ for(const p of [null,NaN,Infinity,-1,101])assert.equal(similarityScreen({...c,percent:p},'pt').band,'unknown');
+ assert.equal(similarityScreen({...c,percent:0,sourcesCompared:0},'pt').band,'unknown');
+ assert.equal(similarityScreen({...c,percent:0,words:0},'pt').band,'unknown');
+});
+test('IEIA regularity is strictly descriptive and abstains if sample or metrics missing',()=>{
+ const wp={version:'0.1-experimental',words:300,sentences:15,features:{sentenceCV:20}};
+ assert.equal(writingRegularity(wp,'pt').band,'high');
+ wp.features.sentenceCV=20.01;assert.equal(writingRegularity(wp,'pt').band,'moderate');
+ wp.features.sentenceCV=40;assert.equal(writingRegularity(wp,'pt').band,'moderate');
+ wp.features.sentenceCV=40.01;assert.equal(writingRegularity(wp,'pt').band,'low');
+ for(const f of [null,{sentenceCV:NaN},{sentenceCV:-1}])assert.equal(writingRegularity({...wp,features:f},'pt'),null);
+ assert.equal(writingRegularity({...wp,words:299},'pt'),null);
+});
+for(const [lang,low,moderate,high] of [['pt','Baixos indícios de plágio','Indícios moderados de plágio','Alta regularidade de extensão das frases'],['en','Low indications of plagiarism','Moderate indications of plagiarism','High sentence-length regularity'],['es','Bajos indicios de plagio','Indicios moderados de plagio','Alta regularidad de extensión de las frases']])test('PDF screening and IEIA scale '+lang,async()=>{
+ const f=structuredClone(fixture);f.metrics.comparison.percent=0;f.metrics.comparison.matched=0;f.metrics.comparison.literalMatched=0;f.metrics.comparison.nearAdditional=0;f.evidence=[];f.metrics.writingProfile={version:'0.1-experimental',words:300,sentences:15,reason:'not_calibrated',features:{sentenceCV:10,sentenceMean:20,repeatedFivegrams:0,blocks:3}};
+ let content=extract(await PDFDocument.load(await reportPDF(f,lang)));
+ assert.ok(content.includes(low));assert.ok(content.includes(high));assert.ok(!content.includes('0.00% - '+low)&&!content.includes('0,00% - '+low));
+ f.metrics.comparison.percent=15;f.metrics.comparison.matched=15;content=extract(await PDFDocument.load(await reportPDF(f,lang)));
+ assert.ok(content.includes(moderate));assert.ok(/15[.,]00% - /.test(content));
+});
