@@ -50,3 +50,23 @@ test('PDF demo shows each reference, mean, coverage and no official verification
  for(const x of ['First reference','Second reference','Insufficient text','Média final das referências: 10,00%','Cobertura global sem duplicidade: 20,00%','DEMONSTRATIVO - SEM VALIDADE DOCUMENTAL','Código de validação: não emitido'])assert.ok(content.includes(x),x);
  assert.equal(qrLinks.length,prior);
 });
+
+test('approved receipt automatically generates and archives the production reference PDF without human action',async()=>{
+ const {createPdfExports}=await import('../database/edge/pdf-export.mjs');
+ const f=structuredClone(fixture);f.metrics.comparison.sourcesCompared=2;f.metrics.comparison.percent=20;f.metrics.comparison.matched=20;f.metrics.comparison.sourceResults=[{title:'First reference',status:'compared',percent:0,matchedWords:0},{title:'Second reference',status:'compared',percent:20,matchedWords:20}];f.metrics.bibliography=[];f.evidence=[];
+ let approved=false,stored=null,uploads=0,rendered=0;const objects=new Map();
+ const db=async(path,method,body)=>{
+  if(path.startsWith('reports?'))return [f];
+  if(path.includes('receipt_access'))return approved;
+  if(path.includes('issue_verification'))return f.verification;
+  if(path.startsWith('report_exports?')){if(method==='POST'){stored=body;return [stored]}return stored?[stored]:[]}
+  throw Error(path);
+ };
+ const exports=createPdfExports({db,storage:{get:async p=>objects.get(p),put:async(p,b)=>{uploads++;objects.set(p,b)}},render:async(r,lang)=>{rendered++;return reportPDF(r,lang)},sleep:async()=>{}});
+ assert.equal(await exports.ensure(f.id,'test-user'),null);assert.equal(rendered,0);
+ approved=true;const bytes=await exports.ensure(f.id,'test-user');assert.ok(bytes);const content=extract(await PDFDocument.load(bytes));
+ for(const label of ['First reference','Second reference','Média final das referências: 10,00%','Cobertura global sem duplicidade: 20,00%',code])assert.ok(content.includes(label),label);
+ assert.ok(!content.includes('DEMONSTRATIVO - SEM VALIDADE DOCUMENTAL'));
+ assert.ok(stored.pdf_sha256);assert.equal(stored.pdf_sha256.length,64);assert.equal(uploads,1);
+ assert.deepEqual(await exports.ensure(f.id,'test-user'),bytes);assert.equal(uploads,1);assert.equal(rendered,1);
+});
