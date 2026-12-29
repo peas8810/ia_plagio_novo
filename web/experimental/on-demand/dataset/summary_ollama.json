@@ -1,0 +1,107 @@
+{
+  "release": "0.6",
+  "ollama_version": "0.40.26",
+  "execution": "CPU and local HTTP, no cloud",
+  "paid_api_cost_brl": 0,
+  "dataset_total": 3000,
+  "literal_exact": 420,
+  "holdout": 214,
+  "full_semantic_review_completed": false,
+  "compact_quotes": {
+    "total_pairs": 3000,
+    "counts": {
+      "train|pending_model_reviews": 1773,
+      "holdout|pending_model_reviews": 157,
+      "validation|pending_model_reviews": 647,
+      "train|verified_literal_rule": 294,
+      "validation|verified_literal_rule": 69,
+      "holdout|verified_literal_rule": 57,
+      "train|abstained_or_disagreement": 3
+    },
+    "model_digests": {
+      "granite3.3:2b": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+      "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    },
+    "holdout_isolated": true,
+    "human_ground_truth": false,
+    "production_authorized": false
+  },
+  "compact_anchors": {
+    "total_pairs": 3000,
+    "counts": {
+      "train|pending_model_reviews": 1775,
+      "holdout|pending_model_reviews": 157,
+      "validation|pending_model_reviews": 647,
+      "train|verified_literal_rule": 294,
+      "validation|verified_literal_rule": 69,
+      "holdout|verified_literal_rule": 57,
+      "train|abstained_or_disagreement": 1
+    },
+    "model_digests": {
+      "granite3.3:2b": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+      "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    },
+    "holdout_isolated": true,
+    "human_ground_truth": false,
+    "production_authorized": false
+  },
+  "stronger_anchors": {
+    "total_pairs": 3000,
+    "counts": {
+      "train|pending_model_reviews": 1767,
+      "holdout|pending_model_reviews": 157,
+      "validation|pending_model_reviews": 647,
+      "train|verified_literal_rule": 294,
+      "validation|verified_literal_rule": 69,
+      "holdout|verified_literal_rule": 57,
+      "train|abstained_or_disagreement": 6,
+      "train|machine_consensus": 1,
+      "train|disagreement_with_literal_rule": 2
+    },
+    "model_digests": {
+      "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+      "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+    },
+    "holdout_isolated": true,
+    "human_ground_truth": false,
+    "production_authorized": false
+  },
+  "stronger_diagnostic": {
+    "models": {
+      "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+      "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+    },
+    "valid_a": 9,
+    "valid_b": 9,
+    "paired": 9,
+    "agreed": 3,
+    "disagreed": 6,
+    "uncertain_agreement": 0,
+    "synthetic_candidate_check": {
+      "n": 5,
+      "both_match": 1,
+      "contradictions": 1,
+      "false_equivalence": 0
+    },
+    "labels_a": {
+      "contradiction": 1,
+      "exclude": 1,
+      "same_topic": 3,
+      "verbatim": 3,
+      "paraphrase": 1
+    },
+    "labels_b": {
+      "contradiction": 2,
+      "same_topic": 1,
+      "verbatim": 3,
+      "translation": 2,
+      "independent": 1
+    },
+    "note": "Generated candidate labels only; no independent scientific accuracy claimed."
+  },
+  "stronger_elapsed_seconds": 289.4,
+  "automated_tests_passed": 11,
+  "training_second_network": "blocked, insufficient diverse validated weak labels",
+  "training_third_network": "not started, requires document-level data",
+  "production_modified": false
+}
