@@ -1,0 +1,319 @@
+{
+  "version": "0.8",
+  "paid_api_cost_brl": 0,
+  "checkpoint_snapshot": {
+    "campaign": {
+      "eligible": 1209,
+      "votes": 64,
+      "paired": 24,
+      "statuses": {
+        "pending": 1185,
+        "diagnostic_disagreement": 11,
+        "diagnostic_agreement": 13
+      },
+      "model_digests": {
+        "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+        "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "runtime_seconds": 489.75481779,
+      "complete": false,
+      "production_authorized": false,
+      "scientific_validation": false
+    },
+    "calibration": {
+      "selected": 60,
+      "paired": 14,
+      "agreements": 10,
+      "both_correct": 8,
+      "by_model": {
+        "qwen3:4b": {
+          "valid": 14,
+          "correct": 11,
+          "false_equivalence_on_contradiction": 0,
+          "by_label": {
+            "C": {
+              "valid": 4,
+              "correct": 4
+            },
+            "I": {
+              "valid": 2,
+              "correct": 1
+            },
+            "E": {
+              "valid": 4,
+              "correct": 4
+            },
+            "P": {
+              "valid": 2,
+              "correct": 0
+            },
+            "T": {
+              "valid": 2,
+              "correct": 2
+            }
+          }
+        },
+        "granite3.3:8b": {
+          "valid": 14,
+          "correct": 8,
+          "false_equivalence_on_contradiction": 1,
+          "by_label": {
+            "C": {
+              "valid": 4,
+              "correct": 3
+            },
+            "I": {
+              "valid": 2,
+              "correct": 0
+            },
+            "E": {
+              "valid": 4,
+              "correct": 4
+            },
+            "P": {
+              "valid": 2,
+              "correct": 0
+            },
+            "T": {
+              "valid": 2,
+              "correct": 1
+            }
+          }
+        }
+      },
+      "model_digests": {
+        "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+        "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "holdout_used": false,
+      "complete": false,
+      "exploratory_quality_gate": false,
+      "distillation_authorized": false,
+      "production_authorized": false,
+      "reason": "Categorical votes lack independently verified evidence; even a passing control gate does not authorize official training."
+    },
+    "candidate_regression": true,
+    "old_accuracy": 0.9041916167664671,
+    "new_accuracy": 0.7125748502994012,
+    "old_false_equivalence": 24,
+    "new_false_equivalence": 48,
+    "additional_authored_validation_diagnostic": {
+      "v07": {
+        "n": 12,
+        "correct": 7,
+        "false_equivalence_on_contradiction": 0
+      },
+      "v08": {
+        "n": 12,
+        "correct": 11,
+        "false_equivalence_on_contradiction": 0
+      }
+    },
+    "retained_experimental_model": "v07",
+    "official_training_authorized": false,
+    "production_authorized": false,
+    "reasons": [
+      "Categorical votes are diagnostic only, lack independently verified source evidence.",
+      "Neither coverage nor model agreement proves academic integrity.",
+      "The frozen holdout remains outside training.",
+      "Dual review coverage incomplete.",
+      "Expanded control gate not passed or incomplete.",
+      "The candidate relation network regressed on the existing validation set."
+    ]
+  },
+  "training_experimental": {
+    "relation_refinement": {
+      "train_n": 1200,
+      "validation_n": 501,
+      "labels_train": {
+        "contradiction": 199,
+        "equivalent": 699,
+        "partial": 103,
+        "neutral": 199
+      },
+      "labels_validation": {
+        "neutral": 96,
+        "contradiction": 96,
+        "equivalent": 261,
+        "partial": 48
+      },
+      "family_overlap": 0,
+      "holdout_predictions": 0,
+      "classification_report": {
+        "equivalent": {
+          "precision": 0.6638655462184874,
+          "recall": 0.9080459770114943,
+          "f1-score": 0.7669902912621359,
+          "support": 261.0
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 96.0
+        },
+        "partial": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 48.0
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 96.0
+        },
+        "accuracy": 0.7125748502994012,
+        "macro avg": {
+          "precision": 0.7909663865546218,
+          "recall": 0.6020114942528736,
+          "f1-score": 0.6500809061488673,
+          "support": 501.0
+        },
+        "weighted avg": {
+          "precision": 0.7769838474311881,
+          "recall": 0.7125748502994012,
+          "f1-score": 0.7029630060267814,
+          "support": 501.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          237,
+          0,
+          24,
+          0
+        ],
+        [
+          48,
+          48,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          24,
+          0
+        ],
+        [
+          48,
+          0,
+          0,
+          48
+        ]
+      ],
+      "label_order": [
+        "equivalent",
+        "contradiction",
+        "partial",
+        "neutral"
+      ],
+      "false_equivalence_on_contradiction": 48,
+      "diagnostic_only": true,
+      "production_authorized": false,
+      "thresholds": {
+        "0.8": {
+          "accepted": 429,
+          "correct": 333,
+          "contradiction_as_equivalent": 24
+        },
+        "0.9": {
+          "accepted": 405,
+          "correct": 309,
+          "contradiction_as_equivalent": 24
+        },
+        "0.95": {
+          "accepted": 405,
+          "correct": 309,
+          "contradiction_as_equivalent": 24
+        }
+      },
+      "added_authored_train_controls": 42,
+      "validation_is_previous_v07_set": true
+    },
+    "document_excerpt_fusion": {
+      "train_n": 588,
+      "validation_n": 138,
+      "family_overlap": 0,
+      "holdout_n": 0,
+      "metrics": {
+        "insufficient_evidence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 69.0
+        },
+        "verified_excerpt_found": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 69.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 138.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 138.0
+        }
+      },
+      "guarded_metrics": {
+        "insufficient_evidence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 69.0
+        },
+        "verified_excerpt_found": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 69.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 138.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 138.0
+        }
+      },
+      "purpose": "document_excerpt_evidence_routing_only",
+      "limitation": "The target is exact excerpt retrieval by construction, not semantic plagiarism, misconduct, or editorial judgement.",
+      "production_authorized": false
+    },
+    "reproduced_authored_controls_nonholdout": 54,
+    "production_authorized": false,
+    "official_transformer_finetuning": false
+  },
+  "retrieval_stress": {
+    "queries": 66,
+    "candidate_count_per_query": 68,
+    "hit_at_1": 1.0,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mean_reciprocal_rank": 1.0,
+    "holdout_used": false,
+    "production_authorized": false,
+    "limitation": "Closed validation-abstract retrieval test; same article family is a retrieval target, not a plagiarism finding."
+  },
+  "tests_passed": 25,
+  "production_modified": false,
+  "official_transformer_finetuning": false,
+  "campaign_started": true,
+  "checkpoint_is_live": false
+}
