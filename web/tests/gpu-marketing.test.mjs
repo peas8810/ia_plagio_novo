@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const page=readFileSync(new URL('../app/page.tsx',import.meta.url),'utf8');
+const css=readFileSync(new URL('../app/style.css',import.meta.url),'utf8');
+const translations=readFileSync(new URL('../lib/translations.ts',import.meta.url),'utf8');
+const block=page.slice(page.indexOf('<section className="gpu-marketing"'),page.indexOf('<section id="metodologia"'));
+test('GPU section is exclusively in the home stage, after scientific databases and before methodology',()=>{assert.equal(page.match(/className="gpu-marketing"/g)?.length,1);assert.ok(page.indexOf("stage==='home'&&<>")<page.indexOf('className="trust"'));assert.ok(page.indexOf('className="trust"')<page.indexOf('className="gpu-marketing"'));assert.ok(page.indexOf('className="gpu-marketing"')<page.indexOf('<section id="metodologia"'));assert.ok(page.indexOf('<section id="metodologia"')<page.indexOf("stage==='analysis'&&<section"));});
+test('marketing distinguishes GPU experiments from production and attributes catalog size',()=>{assert.match(block,/NVIDIA <span>Tesla T4/);assert.match(block,/320 milhões\+/);assert.match(block,/Trabalhos no catálogo OpenAlex/);assert.match(block,/Os testes em GPU são experimentais/);assert.match(block,/não significam que todos os documentos do catálogo tenham sido analisados/);assert.doesNotMatch(block,/<img|<svg|https?:|powered by|parceria/i);});
+test('all visible Portuguese marketing strings have English and Spanish dictionary entries',()=>{const strings=[...block.matchAll(/t\("([^"]+)"\)/g)].map(m=>m[1]);assert.equal(strings.length,9);for(const s of strings){const line=translations.split('\n').find(l=>l.trimStart().startsWith(JSON.stringify(s)+':'));assert.ok(line,s);const values=JSON.parse(line.slice(line.indexOf(':')+1).trim().replace(/,$/,''));assert.equal(values.length,2);assert.ok(values.every(v=>typeof v==='string'&&v.length>0&&v!==s));}});
+test('new design has scoped responsive layout and accessible heading',()=>{assert.match(block,/aria-labelledby="gpu-marketing-title"/);assert.match(block,/id="gpu-marketing-title"/);assert.match(block,/aria-hidden="true"/);assert.match(css,/\.gpu-marketing\{display:grid/);assert.match(css,/@media\(max-width:800px\)\{\.gpu-marketing\{grid-template-columns:1fr/);});

@@ -1,4 +1,13 @@
 export const dictionary:Record<string,[string,string]>={
+  "INTELIGÊNCIA ARTIFICIAL E COMPUTAÇÃO ACELERADA": ["ARTIFICIAL INTELLIGENCE AND ACCELERATED COMPUTING","INTELIGENCIA ARTIFICIAL Y COMPUTACIÓN ACELERADA"],
+  "Busca científica em escala global.": ["Scientific search on a global scale.","Búsqueda científica a escala global."],
+  "Redes neurais testadas em GPU NVIDIA.": ["Neural networks tested on NVIDIA GPUs.","Redes neuronales probadas en GPU NVIDIA."],
+  "O PlagIA consulta algumas das maiores bases científicas abertas do mundo e desenvolve redes neurais para identificar similaridades textuais e semânticas.": ["PlagIA queries some of the world's largest open scholarly databases and develops neural networks to identify textual and semantic similarities.","PlagIA consulta algunas de las mayores bases científicas abiertas del mundo y desarrolla redes neuronales para identificar similitudes textuales y semánticas."],
+  "320 milhões+": ["320 million+","320 millones+"],
+  "Trabalhos no catálogo OpenAlex": ["Works in the OpenAlex catalog","Trabajos en el catálogo OpenAlex"],
+  "Testes de treinamento e desempenho": ["Training and performance tests","Pruebas de entrenamiento y rendimiento"],
+  "GPU utilizada nos testes experimentais das redes neurais do PlagIA.": ["GPU used in experimental testing of PlagIA's neural networks.","GPU utilizada en las pruebas experimentales de las redes neuronales de PlagIA."],
+  "O volume informado refere-se ao catálogo OpenAlex. Os testes em GPU são experimentais e não significam que todos os documentos do catálogo tenham sido analisados.": ["The stated volume refers to the OpenAlex catalog. GPU tests are experimental and do not imply that every document in the catalog has been analyzed.","El volumen indicado se refiere al catálogo OpenAlex. Las pruebas en GPU son experimentales y no significan que se hayan analizado todos los documentos del catálogo."],
   "Atualizado em": ["Updated at","Actualizado a las"],
   "horário de Brasília": ["Brasília time","hora de Brasilia"],
   "Consultando dados…": ["Loading data…","Consultando datos…"],
