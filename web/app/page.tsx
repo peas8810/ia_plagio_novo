@@ -30,7 +30,7 @@ function ManuscriptPreview(){
   const vector=sample.vector.map(v=>v.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})).join('; ');
   const words=terrainWords[active];const word=locale.startsWith("en")?words.en:locale.startsWith("es")?words.es:words.pt;
   return <aside className="preview semantic-preview" aria-label={t("Mapa semântico demonstrativo")}>
-    <div className="previewhead"><span>{t("MAPA SEMÂNTICO")}</span></div>
+    <div className="previewhead semantic-preview-heading"><span>{t("MAPA SEMÂNTICO")}</span><div className="semantic-gpu-badge" role="img" aria-label={t("GPU utilizada nos testes experimentais das redes neurais do PlagIA.")}><span className="semantic-gpu-icon" aria-hidden="true">GPU</span><span className="semantic-gpu-copy" aria-hidden="true"><b>NVIDIA</b><strong>Tesla T4</strong><small>{t("GPU experimental")}</small></span></div></div>
     <h3>{t("Do texto ao espaço vetorial")}</h3>
     <div className="semantic-layout">
       <div className="semantic-plot-wrap">

@@ -1,4 +1,5 @@
 export const dictionary:Record<string,[string,string]>={
+  "GPU experimental": ["Experimental GPU","GPU experimental"],
   "INTELIGÊNCIA ARTIFICIAL E COMPUTAÇÃO ACELERADA": ["ARTIFICIAL INTELLIGENCE AND ACCELERATED COMPUTING","INTELIGENCIA ARTIFICIAL Y COMPUTACIÓN ACELERADA"],
   "Busca científica em escala global.": ["Scientific search on a global scale.","Búsqueda científica a escala global."],
   "Redes neurais testadas em GPU NVIDIA.": ["Neural networks tested on NVIDIA GPUs.","Redes neuronales probadas en GPU NVIDIA."],
